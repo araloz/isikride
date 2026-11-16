@@ -1,0 +1,9 @@
+# Paketler - npm install ile yeniden oluşur
+node_modules/
+
+# Gizli ayarlar (şifreler vb.)
+.env
+
+# İşletim sistemi çöpleri
+.DS_Store
+Thumbs.db
