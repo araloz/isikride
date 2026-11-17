@@ -1,0 +1,17 @@
+import express from "express";
+import healthRoutes from "./routes/health.js";
+import authRoutes from "./routes/auth.js";
+import {notFound, errorHandler} from "./middleware/errorHandlers.js";
+
+export const app = express();
+app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.send("Merhaba, IşıkRide!");
+});
+
+app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
