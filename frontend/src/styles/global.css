@@ -1,0 +1,322 @@
+/* ---------- Temel ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Sayfa düzeni (mobil öncelikli) ---------- */
+.page {
+  max-width: var(--max-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.loading-screen {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  color: var(--color-text-muted);
+}
+
+.card {
+  position: relative;
+  margin: -32px 16px 0;
+  padding: 24px 20px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.card-title {
+  margin: 0 0 20px;
+  font-size: 1.25rem;
+}
+
+.page-footnote {
+  margin: 20px 16px 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Login / Register başlığı ---------- */
+.auth-header {
+  padding: 40px 24px 64px;
+  text-align: center;
+  color: #ffffff;
+  background: var(--color-navy);
+}
+
+@media (min-width: 441px) {
+  .auth-header,
+  .profile-header {
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+}
+
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  background: #ffffff;
+  border-radius: 16px;
+}
+
+.auth-header-title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.auth-header-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-on-navy-muted);
+}
+
+/* ---------- Form alanları ---------- */
+.field {
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.field-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.field-box:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.field-box--success {
+  border-color: var(--color-success);
+}
+
+.field-box--error {
+  border-color: var(--color-error);
+}
+
+.field-icon {
+  color: var(--color-text-muted);
+}
+
+.field-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.field-hint--success {
+  color: var(--color-success);
+}
+
+.field-hint--error {
+  color: var(--color-error);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--color-primary);
+}
+
+.error-box {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Butonlar ---------- */
+.btn {
+  width: 100%;
+  padding: 14px;
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  color: #ffffff;
+  background: var(--color-primary);
+  border: none;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn--outline {
+  color: var(--color-error);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: var(--color-error-bg);
+}
+
+.switch-link {
+  margin: 20px 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Profil ---------- */
+.profile-header {
+  padding: 40px 24px 64px;
+  text-align: center;
+  color: #ffffff;
+  background: var(--color-navy);
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  background: var(--color-primary-light);
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.profile-meta {
+  margin: 6px 0 12px;
+  font-size: 0.85rem;
+  color: var(--color-on-navy-muted);
+  word-break: break-word;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-success);
+  background: var(--color-success-bg);
+  border-radius: 999px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 8px;
+  text-align: center;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.stat-value--small {
+  font-size: 1rem;
+}
+
+.stat-value--empty {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.star {
+  color: var(--color-star);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
