@@ -2,6 +2,7 @@ import express from "express";
 import healthRoutes from "./routes/health.js";
 import authRoutes from "./routes/auth.js";
 import {notFound, errorHandler} from "./middleware/errorHandlers.js";
+import rideRoutes from "./routes/rides.js";
 
 export const app = express();
 app.use(express.json());
@@ -12,6 +13,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/rides", rideRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
