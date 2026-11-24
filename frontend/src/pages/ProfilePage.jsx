@@ -1,25 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import Button from "../components/Button.jsx";
-
-// "Fatma Rabia Özden" → "FÖ" (ilk ve son kelimenin baş harfi)
-function getInitials(fullName) {
-  const words = fullName.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "?";
-  const first = words[0][0];
-  const last = words.length > 1 ? words[words.length - 1][0] : "";
-  return (first + last).toLocaleUpperCase("tr-TR");
-}
-
-// "2026-11-18T..." → "18 Kasım 2026"
-function formatDate(value) {
-  if (!value) return "-";
-  return new Date(value).toLocaleDateString("tr-TR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
-}
+import BottomNav from "../components/BottomNav.jsx";
+import { formatDate, getInitials } from "../utils/format.js";
 
 // S10 - Profil ekranı
 export default function ProfilePage() {
@@ -34,7 +17,7 @@ export default function ProfilePage() {
   const hasRating = user.avgRating !== null && !Number.isNaN(user.avgRating);
 
   return (
-    <div className="page">
+    <div className="page page--with-nav">
       <header className="profile-header">
         <div className="avatar" aria-hidden="true">{getInitials(user.fullName)}</div>
         <h1 className="profile-name">{user.fullName}</h1>
@@ -66,6 +49,8 @@ export default function ProfilePage() {
           Çıkış Yap
         </Button>
       </main>
+
+      <BottomNav />
     </div>
   );
 }

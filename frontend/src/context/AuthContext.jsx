@@ -14,6 +14,8 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   // Açılışta token varsa kullanıcı yüklenene kadar true kalır.
   const [loading, setLoading] = useState(Boolean(getToken()));
+  // Açılışta sunucuya ulaşılamadıysa true olur (token SİLİNMEZ).
+  const [serverUnreachable, setServerUnreachable] = useState(false);
 
   function logout() {
     removeToken();
@@ -21,16 +23,29 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
-  // Uygulama açılınca: token varsa kullanıcıyı backend'den getir.
-  useEffect(() => {
-    setUnauthorizedHandler(logout);
-
-    if (!getToken()) return;
+  // Token ile kullanıcıyı backend'den getirir.
+  // Sadece 401 (token geçersiz) oturumu kapatır. Diğer hatalarda
+  // (backend kapalı, ağ yok...) token'ı koruyup "Tekrar dene" ekranı gösteririz.
+  function loadUser() {
+    setLoading(true);
+    setServerUnreachable(false);
     authApi
       .getMe()
       .then(setUser)
-      .catch(logout)
+      .catch((error) => {
+        if (error.status === 401) {
+          logout();
+        } else {
+          setServerUnreachable(true);
+        }
+      })
       .finally(() => setLoading(false));
+  }
+
+  // Uygulama açılınca: token varsa kullanıcıyı yükle.
+  useEffect(() => {
+    setUnauthorizedHandler(logout);
+    if (getToken()) loadUser();
   }, []);
 
   async function login(email, password) {
@@ -56,6 +71,8 @@ export function AuthProvider({ children }) {
     user,
     token,
     loading,
+    serverUnreachable,
+    retry: loadUser,
     isLoggedIn: Boolean(token && user),
     login,
     logout,

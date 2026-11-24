@@ -45,7 +45,7 @@ export default function RegisterPage() {
         email: form.email.trim(),
         password: form.password
       });
-      navigate("/profile", { replace: true });
+      navigate("/", { replace: true });
     } catch (err) {
       setError(err.message);
       setSubmitting(false);

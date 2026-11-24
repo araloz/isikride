@@ -2,22 +2,32 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import GuestRoute from "./components/GuestRoute.jsx";
-import LoadingScreen from "./components/LoadingScreen.jsx";
+import ServerErrorScreen from "./components/ServerErrorScreen.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
-
-// "/" adresi: giriş yapılmışsa profile, değilse login sayfasına yönlendir.
-function HomeRedirect() {
-  const { isLoggedIn, loading } = useAuth();
-  if (loading) return <LoadingScreen />;
-  return <Navigate to={isLoggedIn ? "/profile" : "/login"} replace />;
-}
+import HomePage from "./pages/HomePage.jsx";
+import PostRidePage from "./pages/PostRidePage.jsx";
+import RideDetailPage from "./pages/RideDetailPage.jsx";
 
 export default function App() {
+  const { serverUnreachable, retry } = useAuth();
+
+  // Açılışta backend'e ulaşılamadıysa oturumu kapatmadan bekleme ekranı göster.
+  if (serverUnreachable) {
+    return <ServerErrorScreen onRetry={retry} />;
+  }
+
   return (
     <Routes>
-      <Route path="/" element={<HomeRedirect />} />
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <HomePage />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/login"
         element={
@@ -39,6 +49,22 @@ export default function App() {
         element={
           <ProtectedRoute>
             <ProfilePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/rides/new"
+        element={
+          <ProtectedRoute>
+            <PostRidePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/rides/:id"
+        element={
+          <ProtectedRoute>
+            <RideDetailPage />
           </ProtectedRoute>
         }
       />

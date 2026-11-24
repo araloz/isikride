@@ -14,6 +14,15 @@ export function removeToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+// Hata nesnesine HTTP durum kodunu ekler; böylece çağıran taraf
+// 401 (oturum geçersiz), 404 (bulunamadı) gibi durumları ayırt edebilir.
+// Ağ hatasında (sunucu kapalı vb.) status 0 olur.
+function createApiError(message, status) {
+  const error = new Error(message);
+  error.status = status;
+  return error;
+}
+
 // 401 gelince oturumu kapatacak fonksiyon. AuthContext bunu ayarlar.
 let onUnauthorized = null;
 
@@ -40,7 +49,7 @@ export async function apiFetch(path, { method = "GET", body } = {}) {
       body: body !== undefined ? JSON.stringify(body) : undefined
     });
   } catch {
-    throw new Error("Sunucuya ulaşılamadı. Bağlantını kontrol et.");
+    throw createApiError("Sunucuya ulaşılamadı. Bağlantını kontrol et.", 0);
   }
 
   // Gövde boş ya da JSON değilse null kalır.
@@ -53,7 +62,7 @@ export async function apiFetch(path, { method = "GET", body } = {}) {
       removeToken();
       if (onUnauthorized) onUnauthorized();
     }
-    throw new Error(data?.error || "Beklenmeyen bir hata oluştu.");
+    throw createApiError(data?.error || "Beklenmeyen bir hata oluştu.", response.status);
   }
 
   return data;

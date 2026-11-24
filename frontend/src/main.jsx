@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import App from "./App.jsx";
+// Leaflet haritalarının kendi stilleri (bizim stillerden ÖNCE yüklenmeli).
+import "leaflet/dist/leaflet.css";
 import "./styles/variables.css";
 import "./styles/global.css";
 

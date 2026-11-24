@@ -320,3 +320,736 @@ a:hover {
   font-size: 0.75rem;
   color: var(--color-text-muted);
 }
+
+/* ---------- Ortak yardımcılar ---------- */
+.page--with-nav {
+  /* Alttaki sabit menünün içeriği örtmemesi için boşluk */
+  padding-bottom: 96px;
+}
+
+.muted-text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.page-message {
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.center-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: var(--max-width);
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.center-screen-icon {
+  font-size: 2.4rem;
+  color: var(--color-error);
+}
+
+.center-screen-title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.center-screen-text {
+  margin: 0 0 8px;
+  color: var(--color-text-muted);
+}
+
+.btn--secondary {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border: none;
+}
+
+.link-button {
+  padding: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.link-button--danger {
+  color: var(--color-error);
+}
+
+.chip-button {
+  flex-shrink: 0;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.chip-button[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--color-primary);
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tag--success {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.tag--error {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+.avatar--small,
+.avatar--medium {
+  flex-shrink: 0;
+  margin: 0;
+  border: none;
+}
+
+.avatar--small {
+  width: 26px;
+  height: 26px;
+  font-size: 0.7rem;
+}
+
+.avatar--medium {
+  width: 48px;
+  height: 48px;
+  font-size: 1.05rem;
+}
+
+.toast {
+  position: fixed;
+  bottom: 88px;
+  left: 50%;
+  z-index: 1100;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  color: #ffffff;
+  background: var(--color-navy);
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+  white-space: nowrap;
+}
+
+/* ---------- Alt menü ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  max-width: var(--max-width);
+  transform: translateX(-50%);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.bottom-nav-item:hover {
+  text-decoration: none;
+}
+
+.bottom-nav-item--active {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.bottom-nav-item--soon {
+  opacity: 0.55;
+}
+
+.bottom-nav-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* ---------- Harita ---------- */
+.map-box {
+  /* z-index: 0 → Leaflet'in iç katmanları (z-index 400+) bu kutunun dışına
+     taşmaz; alt menü ve diğer öğeler haritanın üstünde kalır. */
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.map-point {
+  stroke: #ffffff;
+  stroke-width: 3;
+  fill-opacity: 1;
+}
+
+.map-point--origin {
+  fill: var(--color-success);
+}
+
+.map-point--stop {
+  fill: var(--color-primary);
+}
+
+.map-point--destination {
+  fill: var(--color-error);
+}
+
+.map-route-line {
+  stroke: var(--color-navy);
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
+  stroke-opacity: 0.8;
+}
+
+/* ---------- Ana sayfa (S03) ---------- */
+.home-map {
+  position: relative;
+  height: 45vh;
+  min-height: 260px;
+}
+
+.home-map .map-box {
+  border-radius: 0;
+}
+
+/* "Nereye?" arama kutusu Leaflet'in +/− düğmelerini kapatmasın:
+   düğmeleri kutunun altına it. */
+.home-map .leaflet-top {
+  top: 72px;
+}
+
+.search-bar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.search-bar-text {
+  font-weight: 700;
+}
+
+.search-bar-hint {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -20px;
+  padding: 10px 16px 16px;
+  background: var(--color-bg);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 12px;
+  background: var(--color-border-strong);
+  border-radius: 999px;
+}
+
+.sheet-title {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.sheet-count {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.empty-state {
+  padding: 24px 16px;
+  text-align: center;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.empty-state p {
+  margin: 0 0 16px;
+  color: var(--color-text-muted);
+}
+
+.trip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-card {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  font-weight: 400;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.trip-card:hover {
+  text-decoration: none;
+  box-shadow: 0 0 0 2px var(--color-primary-light), var(--shadow-card);
+}
+
+.trip-card-time {
+  display: flex;
+  flex-direction: column;
+  min-width: 56px;
+}
+
+.trip-card-hour {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.trip-card-day {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.trip-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.trip-card-route {
+  margin: 0 0 8px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.trip-card-driver {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.trip-card-driver-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-card-rating {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.trip-card-rating--new {
+  color: var(--color-text-muted);
+}
+
+.trip-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- İlan ver (S08) ---------- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  color: #ffffff;
+  background: var(--color-navy);
+}
+
+@media (min-width: 441px) {
+  .top-bar {
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+}
+
+.top-bar-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.back-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0 0 3px;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.back-button--floating {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  color: var(--color-navy);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.form-card {
+  margin: 16px;
+  padding: 20px 16px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field-row .field {
+  min-width: 0;
+}
+
+.form-warning {
+  margin: -8px 0 16px;
+}
+
+.form-hint {
+  text-align: center;
+}
+
+.select,
+.textarea {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+}
+
+.select:focus,
+.textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.textarea {
+  display: block;
+  resize: vertical;
+}
+
+.counter {
+  text-align: right;
+}
+
+.place-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.place-picker-head .field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.place-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.place-dot--origin {
+  background: var(--color-success);
+}
+
+.place-dot--stop {
+  background: var(--color-primary);
+}
+
+.place-dot--destination {
+  background: var(--color-error);
+}
+
+.place-picker-row {
+  display: flex;
+  gap: 8px;
+}
+
+.place-picker .field-hint {
+  margin: 8px 0 6px;
+}
+
+.place-picker-name {
+  margin-top: 8px;
+}
+
+.add-stop-button {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: none;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stepper-button {
+  width: 40px;
+  height: 40px;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.stepper-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stepper-value {
+  min-width: 24px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.warning-box {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-star);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Yolculuk detayı (S05) ---------- */
+.detail-map {
+  position: relative;
+}
+
+.detail-map .map-box {
+  border-radius: 0;
+}
+
+/* Haritanın üstündeki "‹" geri butonu Leaflet'in +/− düğmelerini kapatmasın:
+   düğmeleri butonun altına it (12px boşluk + 36px buton + 8px). */
+.detail-map .leaflet-top {
+  top: 56px;
+}
+
+.detail-card {
+  position: relative;
+  margin-top: -24px;
+}
+
+.detail-summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.detail-time {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.detail-day {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.timeline {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 16px 28px;
+}
+
+/* Noktaları birbirine bağlayan dikey çizgi */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: -2px;
+  left: 6px;
+  width: 2px;
+  background: var(--color-border-strong);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--color-border-strong);
+}
+
+.timeline-item--origin .timeline-dot {
+  background: var(--color-success);
+}
+
+.timeline-item--stop .timeline-dot {
+  background: var(--color-primary);
+}
+
+.timeline-item--destination .timeline-dot {
+  background: var(--color-error);
+}
+
+.timeline-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.timeline-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.driver-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.driver-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.driver-rating {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.detail-line {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.detail-card .btn {
+  margin-top: 8px;
+}

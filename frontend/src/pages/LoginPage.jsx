@@ -23,7 +23,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await login(email.trim(), password);
-      navigate("/profile", { replace: true });
+      navigate("/", { replace: true });
     } catch (err) {
       setError(err.message);
       setSubmitting(false);
