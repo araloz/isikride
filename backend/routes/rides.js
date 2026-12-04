@@ -4,6 +4,7 @@ import { logAction } from "../utils/audit.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import { requireVerified } from "../middleware/requireVerified.js";
 import { validateRide } from "../utils/rideValidation.js";
+import { parseSearchQuery } from "../utils/searchValidation.js";
 import { RIDE_TRANSITIONS, RIDE_STATUS_LABELS } from "../utils/rideTransitions.js";
 import { RIDE_START_WINDOW_MINUTES } from "../utils/constants.js";
 
@@ -78,21 +79,82 @@ router.post("/", requireVerified, async (req, res) => {
 });
 
 // GET /api/rides → yaklaşan aktif yolculuklar (UC-03)
+// GET /api/rides?fromLat=&fromLng=&toLat=&toLng=&radiusKm=&date=&timeFrom=&timeTo=&seats=&minRating=&sort=&limit=&offset=
+// Hiç filtre verilmezse: yaklaşan ilk 50 ilan (eskisi gibi). Bütün filtreler isteğe bağlı (Mockup S04).
 router.get("/", async (req, res) => {
+  const parsed = parseSearchQuery(req.query);
+  if (parsed.error) {
+    return res.status(400).json({ error: parsed.error });
+  }
+  const f = parsed.filters;
+
+  // Dinamik sorgu: sadece verilen filtreler WHERE'e eklenir. Değerler HER ZAMAN $1, $2... ile gider.
+  const params = [];
+  const param = (value) => {
+    params.push(value);
+    return `$${params.length}`;
+  };
+  const conditions = ["r.status IN ('active', 'full')", "r.departure_time > now()"];
+  const extraColumns = [];
+
+  // Kalkış noktası ya da ARA DURAKLARDAN biri aranan yere yakın mı?
+  if (f.from) {
+    const lat = param(f.from.lat);
+    const lng = param(f.from.lng);
+    const distance = `LEAST(
+      approx_distance_km(r.origin_lat, r.origin_lng, ${lat}, ${lng}),
+      (SELECT min(approx_distance_km(w.latitude, w.longitude, ${lat}, ${lng}))
+         FROM route_waypoints w WHERE w.ride_id = r.id))`;
+    extraColumns.push(`round((${distance})::numeric, 1) AS from_distance_km`);
+    conditions.push(`${distance} <= ${param(f.radiusKm)}`);
+  }
+
+  // Varış noktası ya da ARA DURAKLARDAN biri aranan yere yakın mı?
+  if (f.to) {
+    const lat = param(f.to.lat);
+    const lng = param(f.to.lng);
+    const distance = `LEAST(
+      approx_distance_km(r.dest_lat, r.dest_lng, ${lat}, ${lng}),
+      (SELECT min(approx_distance_km(w.latitude, w.longitude, ${lat}, ${lng}))
+         FROM route_waypoints w WHERE w.ride_id = r.id))`;
+    extraColumns.push(`round((${distance})::numeric, 1) AS to_distance_km`);
+    conditions.push(`${distance} <= ${param(f.radiusKm)}`);
+  }
+
+  // Gün ve saat Türkiye saatine göre karşılaştırılır (veritabanında UTC duruyor).
+  const localTime = "(r.departure_time AT TIME ZONE 'Europe/Istanbul')";
+  if (f.date) conditions.push(`${localTime}::date = ${param(f.date)}`);
+  if (f.timeFrom) conditions.push(`${localTime}::time >= ${param(f.timeFrom)}`);
+  if (f.timeTo) conditions.push(`${localTime}::time <= ${param(f.timeTo)}`);
+  if (f.seats) conditions.push(`r.available_seats >= ${param(f.seats)}`);
+  if (f.minRating) conditions.push(`u.avg_rating >= ${param(f.minRating)}`);
+
+  const orderBy = {
+    departure: "r.departure_time",
+    rating: "u.avg_rating DESC NULLS LAST, r.departure_time",
+    seats: "r.available_seats DESC, r.departure_time",
+  }[f.sort];
+
+  // Bir fazlasını iste: gelirse "daha fazla sonuç var" (hasMore) demektir.
   const result = await pool.query(
     `SELECT r.id, r.origin_name, r.origin_lat, r.origin_lng,
             r.destination_name, r.dest_lat, r.dest_lng,
             r.departure_time, r.total_seats, r.available_seats, r.status,
             u.id AS driver_id, u.full_name AS driver_name, u.avg_rating AS driver_rating
+            ${extraColumns.map((column) => `, ${column}`).join("")}
      FROM rides r
      JOIN users u ON u.id = r.driver_id
-     WHERE r.status IN ('active', 'full')
-       AND r.departure_time > now()
-     ORDER BY r.departure_time
-     LIMIT 50`,
+     WHERE ${conditions.join(" AND ")}
+     ORDER BY ${orderBy}
+     LIMIT ${param(f.limit + 1)} OFFSET ${param(f.offset)}`,
+    params,
   );
 
-  res.json({ rides: result.rows });
+  const hasMore = result.rows.length > f.limit;
+  res.json({
+    rides: result.rows.slice(0, f.limit),
+    page: { limit: f.limit, offset: f.offset, hasMore },
+  });
 });
 
 
