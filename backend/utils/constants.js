@@ -4,3 +4,7 @@ export const BOOKING_TIMEOUT_MS = BOOKING_TIMEOUT_MINUTES * 60 * 1000;
 
 export const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+
+// Timeout worker'ın süresi dolmuş istekleri tarama aralığı (15 saniye).
+export const TIMEOUT_SWEEP_INTERVAL_MS = 15 * 1000;

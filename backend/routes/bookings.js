@@ -2,6 +2,7 @@ import { Router } from "express";
 import { pool } from "../db.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import { BOOKING_TIMEOUT_MS, UUID_REGEX } from "../utils/constants.js";
+import { releaseSeats } from "../utils/seats.js";
 
 const router = Router();
 
@@ -112,6 +113,133 @@ router.get("/mine", async (req, res) => {
   );
 
   res.json({ bookings: result.rows });
+});
+
+// Bir isteği, yolculuğun sürücüsüyle birlikte getirir ve KİLİTLER.
+// (Worker ya da diğer kişi aynı anda aynı isteği değiştirmesin.)
+async function lockBooking(client, bookingId) {
+  const result = await client.query(
+    `SELECT b.id, b.ride_id, b.passenger_id, b.seats_requested, b.status, b.expires_at,
+            r.driver_id, r.departure_time
+     FROM bookings b
+     JOIN rides r ON r.id = b.ride_id
+     WHERE b.id = $1
+     FOR UPDATE OF b`,
+    [bookingId],
+  );
+  return result.rows[0];
+}
+
+// Sürücünün onay/red ortak mantığı (UC-05).
+// newStatus: "confirmed" ya da "rejected"
+async function driverRespond(req, res, newStatus) {
+  const { id } = req.params;
+  if (!UUID_REGEX.test(id)) {
+    return res.status(404).json({ error: "İstek bulunamadı." });
+  }
+
+  const client = await pool.connect();
+
+  async function rollbackWith(status, message) {
+    await client.query("ROLLBACK");
+    return res.status(status).json({ error: message });
+  }
+
+  try {
+    await client.query("BEGIN");
+    const booking = await lockBooking(client, id);
+
+    if (!booking) {
+      return rollbackWith(404, "İstek bulunamadı.");
+    }
+    // Yetki: sadece ilanın sahibi yanıtlayabilir.
+    if (booking.driver_id !== req.user.id) {
+      return rollbackWith(403, "Bu isteği sadece ilan sahibi yanıtlayabilir.");
+    }
+    if (booking.status !== "pending") {
+      return rollbackWith(409, "Bu istek artık beklemede değil.");
+    }
+    if (new Date(booking.expires_at) <= new Date()) {
+      return rollbackWith(409, "Yanıt süresi doldu; istek otomatik iptal ediliyor.");
+    }
+
+    const updated = await client.query(
+      `UPDATE bookings SET status = $2, responded_at = now()
+       WHERE id = $1
+       RETURNING *`,
+      [id, newStatus],
+    );
+
+    // Reddedilirse ayrılan koltuk geri verilir.
+    if (newStatus === "rejected") {
+      await releaseSeats(client, booking.ride_id, booking.seats_requested);
+    }
+
+    await client.query("COMMIT");
+    const message = newStatus === "confirmed" ? "İstek onaylandı." : "İstek reddedildi.";
+    res.json({ message, booking: updated.rows[0] });
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+// POST /api/bookings/:id/approve → sürücü onaylar
+router.post("/:id/approve", (req, res) => driverRespond(req, res, "confirmed"));
+
+// POST /api/bookings/:id/reject → sürücü reddeder
+router.post("/:id/reject", (req, res) => driverRespond(req, res, "rejected"));
+
+// POST /api/bookings/:id/cancel → yolcu vazgeçer
+router.post("/:id/cancel", async (req, res) => {
+  const { id } = req.params;
+  if (!UUID_REGEX.test(id)) {
+    return res.status(404).json({ error: "İstek bulunamadı." });
+  }
+
+  const client = await pool.connect();
+
+  async function rollbackWith(status, message) {
+    await client.query("ROLLBACK");
+    return res.status(status).json({ error: message });
+  }
+
+  try {
+    await client.query("BEGIN");
+    const booking = await lockBooking(client, id);
+
+    if (!booking) {
+      return rollbackWith(404, "İstek bulunamadı.");
+    }
+    // Yetki: sadece isteği gönderen yolcu iptal edebilir.
+    if (booking.passenger_id !== req.user.id) {
+      return rollbackWith(403, "Bu isteği sadece gönderen kişi iptal edebilir.");
+    }
+    if (booking.status !== "pending" && booking.status !== "confirmed") {
+      return rollbackWith(409, "Bu istek zaten sonuçlanmış.");
+    }
+    if (new Date(booking.departure_time) <= new Date()) {
+      return rollbackWith(409, "Yolculuk kalktıktan sonra iptal edilemez.");
+    }
+
+    const updated = await client.query(
+      `UPDATE bookings SET status = 'cancelled_by_user', responded_at = now()
+       WHERE id = $1
+       RETURNING *`,
+      [id],
+    );
+    await releaseSeats(client, booking.ride_id, booking.seats_requested);
+
+    await client.query("COMMIT");
+    res.json({ message: "İsteğin iptal edildi.", booking: updated.rows[0] });
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
 });
 
 export default router;

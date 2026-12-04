@@ -78,6 +78,42 @@ router.get("/", async (req, res) => {
   res.json({ rides: result.rows });
 });
 
+
+// GET /api/rides/mine → sürücü olarak ilanlarım + gelen istekler (S09)
+// DİKKAT: "/:id" route'undan ÖNCE tanımlanmalı, yoksa "mine" bir id sanılır.
+router.get("/mine", async (req, res) => {
+  const ridesResult = await pool.query(
+    `SELECT id, origin_name, destination_name, departure_time,
+            total_seats, available_seats, status
+     FROM rides
+     WHERE driver_id = $1
+     ORDER BY departure_time DESC`,
+    [req.user.id],
+  );
+
+  const bookingsResult = await pool.query(
+    `SELECT b.id, b.ride_id, b.status, b.seats_requested, b.pickup_point, b.passenger_notes,
+            b.requested_at, b.expires_at, b.responded_at,
+            u.full_name AS passenger_name, u.avg_rating AS passenger_rating
+     FROM bookings b
+     JOIN rides r ON r.id = b.ride_id
+     JOIN users u ON u.id = b.passenger_id
+     WHERE r.driver_id = $1
+     ORDER BY b.requested_at`,
+    [req.user.id],
+  );
+
+  // Her ilanın altına kendi isteklerini yerleştir.
+  const rides = ridesResult.rows.map((ride) => ({
+    ...ride,
+    bookings: bookingsResult.rows.filter((b) => b.ride_id === ride.id),
+  }));
+
+  res.json({ rides });
+});
+
+
+
 // GET /api/rides/:id → tek yolculuğun detayı + ara durakları (S05)
 router.get("/:id", async (req, res) => {
   const { id } = req.params;

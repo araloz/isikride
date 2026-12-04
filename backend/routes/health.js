@@ -1,5 +1,6 @@
 import {Router} from "express";
 import {pool} from "../db.js";
+import { getTimeoutWorkerStatus } from "../workers/timeoutWorker.js";
 
 const router = Router();
 
@@ -16,6 +17,7 @@ router.get("/", async (req, res) =>{
         database,
         time: new Date().toISOString(),
         uptimeSeconds: Math.round(process.uptime()),
+        timeoutWorker: getTimeoutWorkerStatus(),
     });
 });
 
