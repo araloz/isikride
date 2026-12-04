@@ -2,6 +2,8 @@ import { Router } from "express";
 import { pool } from "../db.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import { validateRide } from "../utils/rideValidation.js";
+import { RIDE_TRANSITIONS, RIDE_STATUS_LABELS } from "../utils/rideTransitions.js";
+import { RIDE_START_WINDOW_MINUTES } from "../utils/constants.js";
 
 const router = Router();
 
@@ -145,5 +147,103 @@ router.get("/:id", async (req, res) => {
 
   res.json({ ride: { ...ride, stops: stopsResult.rows } });
 });
+
+// Sürücünün yolculuk durumunu değiştirmesi: başlat / bitir / iptal et.
+// action: "start" | "finish" | "cancel"  (RIDE_TRANSITIONS'taki anahtarlar)
+async function changeRideStatus(req, res, action) {
+  const { id } = req.params;
+  const transition = RIDE_TRANSITIONS[action];
+
+  if (!UUID_REGEX.test(id)) {
+    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+  }
+
+  const client = await pool.connect();
+
+  async function rollbackWith(status, message) {
+    await client.query("ROLLBACK");
+    return res.status(status).json({ error: message });
+  }
+
+  try {
+    await client.query("BEGIN");
+
+    // Satırı kilitle: bu sırada gelen koltuk istekleri beklesin.
+    const rideResult = await client.query(
+      "SELECT id, driver_id, status, departure_time FROM rides WHERE id = $1 FOR UPDATE",
+      [id],
+    );
+    const ride = rideResult.rows[0];
+
+    if (!ride) {
+      return rollbackWith(404, "Yolculuk bulunamadı.");
+    }
+    if (ride.driver_id !== req.user.id) {
+      return rollbackWith(403, "Bu işlemi sadece ilan sahibi yapabilir.");
+    }
+    if (!transition.from.includes(ride.status)) {
+      return rollbackWith(409, `Yolculuk şu an ${RIDE_STATUS_LABELS[ride.status]}; bu işlem yapılamaz.`);
+    }
+
+    // Başlatma: kalkışa en fazla 30 dk kala.
+    if (action === "start") {
+      const earliestStart =
+        new Date(ride.departure_time).getTime() - RIDE_START_WINDOW_MINUTES * 60 * 1000;
+      if (Date.now() < earliestStart) {
+        return rollbackWith(
+          409,
+          `Yolculuk en erken kalkıştan ${RIDE_START_WINDOW_MINUTES} dakika önce başlatılabilir.`,
+        );
+      }
+    }
+
+    let affectedBookings = 0;
+
+    // Başlarken: hâlâ yanıt bekleyen istekler reddedilir (araç yola çıktı).
+    if (action === "start") {
+      const rejected = await client.query(
+        `UPDATE bookings SET status = 'rejected', responded_at = now()
+         WHERE ride_id = $1 AND status = 'pending'`,
+        [id],
+      );
+      affectedBookings = rejected.rowCount;
+    }
+
+    // İptalde: bekleyen ve onaylı bütün istekler "ride_cancelled" olur.
+    if (action === "cancel") {
+      const cancelled = await client.query(
+        `UPDATE bookings SET status = 'ride_cancelled', responded_at = now()
+         WHERE ride_id = $1 AND status IN ('pending', 'confirmed')`,
+        [id],
+      );
+      affectedBookings = cancelled.rowCount;
+    }
+
+    // Sütun adı kullanıcıdan değil, RIDE_TRANSITIONS'tan geliyor; bu yüzden metne eklemek güvenli.
+    const updated = await client.query(
+      `UPDATE rides SET status = $2, ${transition.timestampColumn} = now()
+       WHERE id = $1
+       RETURNING *`,
+      [id, transition.to],
+    );
+
+    await client.query("COMMIT");
+    res.json({ message: transition.message, ride: updated.rows[0], affectedBookings });
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+// POST /api/rides/:id/start  → yolculuğu başlat
+router.post("/:id/start", (req, res) => changeRideStatus(req, res, "start"));
+
+// POST /api/rides/:id/finish → yolculuğu bitir
+router.post("/:id/finish", (req, res) => changeRideStatus(req, res, "finish"));
+
+// POST /api/rides/:id/cancel → ilanı iptal et
+router.post("/:id/cancel", (req, res) => changeRideStatus(req, res, "cancel"));
 
 export default router;
