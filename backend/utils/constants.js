@@ -27,3 +27,11 @@ export const BIO_MAX_LENGTH = 300;
 
 // Güvenlik bildirimi sebepleri.
 export const FLAG_REASONS = ["unsafe_driving", "no_show", "harassment", "fake_profile", "other"];
+
+
+// Canlı takip ayarları.
+export const LOCATION_MIN_INTERVAL_MS = 5 * 1000;   // iki konum arası en az 5 sn
+export const ETA_REFRESH_MS = 30 * 1000;            // OSRM'den varış tahmini en fazla 30 sn'de bir
+export const OFF_ROUTE_THRESHOLD_M = 500;           // rotaya 500 m'den uzaksa "rotadan saptı"
+export const LONG_STOP_MINUTES = 5;                 // 5 dk boyunca...
+export const LONG_STOP_RADIUS_M = 100;              // ...100 m içinde kaldıysa "uzun süre durdu"

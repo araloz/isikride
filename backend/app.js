@@ -8,6 +8,7 @@ import {notFound, errorHandler} from "./middleware/errorHandlers.js";
 import rideRoutes from "./routes/rides.js";
 import flagRoutes from "./routes/flags.js";
 import adminRoutes from "./routes/admin.js";
+import trackingRoutes from "./routes/tracking.js";
 
 export const app = express();
 app.use(express.json());
@@ -24,6 +25,7 @@ app.use("/api/reviews", reviewRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/flags", flagRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/tracking", trackingRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
