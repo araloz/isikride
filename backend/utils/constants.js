@@ -42,3 +42,7 @@ export const TRAIL_MAX_POINTS = 500;                // iz için döndürülecek 
 // E-posta doğrulama.
 export const VERIFY_EMAIL_TTL_HOURS = 24;           // doğrulama bağlantısı 24 saat geçerli
 export const RESEND_COOLDOWN_SECONDS = 60;          // "tekrar gönder" en fazla dakikada bir
+
+// Şifre sıfırlama.
+export const RESET_PASSWORD_TTL_MINUTES = 30;       // sıfırlama bağlantısı 30 dk geçerli
+export const MIN_PASSWORD_LENGTH = 8;
