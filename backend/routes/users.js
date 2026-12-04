@@ -17,7 +17,7 @@ router.get("/:id", async (req, res) => {
 
   const userResult = await pool.query(
         `SELECT u.id, u.full_name, u.avg_rating, u.created_at,
-            u.bio, u.preferences, u.car_model, u.car_color,
+            u.email_verified, u.bio, u.preferences, u.car_model, u.car_color,
             (SELECT count(*)::int FROM reviews v WHERE v.target_id = u.id) AS review_count,
             (SELECT count(*)::int FROM rides r WHERE r.driver_id = u.id AND r.status = 'done') AS rides_as_driver,
             (SELECT count(*)::int

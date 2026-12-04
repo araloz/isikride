@@ -13,5 +13,13 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: isikride-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP: backend mailleri buraya gönderir
+      - "8025:8025" # Web arayüzü: http://localhost:8025
+
 volumes:
   pgdata:

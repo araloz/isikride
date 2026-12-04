@@ -37,3 +37,8 @@ export const LONG_STOP_MINUTES = 5;                 // 5 dk boyunca...
 export const LONG_STOP_RADIUS_M = 100;              // ...100 m içinde kaldıysa "uzun süre durdu"
 export const SIGNAL_LOST_SECONDS = 120;              // 2 dk konum gelmezse "sinyal yok"
 export const TRAIL_MAX_POINTS = 500;                // iz için döndürülecek en fazla konum
+
+
+// E-posta doğrulama.
+export const VERIFY_EMAIL_TTL_HOURS = 24;           // doğrulama bağlantısı 24 saat geçerli
+export const RESEND_COOLDOWN_SECONDS = 60;          // "tekrar gönder" en fazla dakikada bir
