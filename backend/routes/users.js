@@ -12,7 +12,7 @@ router.use(requireAuth);
 router.get("/:id", async (req, res) => {
   const { id } = req.params;
   if (!UUID_REGEX.test(id)) {
-    return res.status(404).json({ error: "Kullanıcı bulunamadı." });
+    return res.status(404).json({ error: "Kullanıcı bulunamadı.", code: "USER_NOT_FOUND" });
   }
 
   const userResult = await pool.query(
@@ -29,7 +29,7 @@ router.get("/:id", async (req, res) => {
   );
   const user = userResult.rows[0];
   if (!user) {
-    return res.status(404).json({ error: "Kullanıcı bulunamadı." });
+    return res.status(404).json({ error: "Kullanıcı bulunamadı.", code: "USER_NOT_FOUND" });
   }
 
   const reviewsResult = await pool.query(

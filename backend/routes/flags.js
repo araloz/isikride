@@ -27,7 +27,7 @@ router.post("/", async (req, res) => {
     return res.status(400).json({ error: "Açıklama en fazla 500 karakter olabilir." });
   }
   if (reportedUserId === reporterId) {
-    return res.status(400).json({ error: "Kendini bildiremezsin." });
+    return res.status(400).json({ error: "Kendini bildiremezsin.", code: "CANNOT_TARGET_SELF" });
   }
 
   if (reportedUserId) {
@@ -51,7 +51,7 @@ router.post("/", async (req, res) => {
       return res.status(404).json({ error: "Bildirilen yolculuk bulunamadı." });
     }
     if (ride.driver_id !== reporterId && !ride.has_booking) {
-      return res.status(403).json({ error: "Sadece katıldığın yolculukları bildirebilirsin." });
+      return res.status(403).json({ error: "Sadece katıldığın yolculukları bildirebilirsin.", code: "NOT_PARTICIPANT" });
     }
   }
 
@@ -64,7 +64,7 @@ router.post("/", async (req, res) => {
     [reporterId, rideId || null, reportedUserId || null],
   );
   if (duplicate.rowCount > 0) {
-    return res.status(409).json({ error: "Bu konuda zaten açık bir bildirimin var." });
+    return res.status(409).json({ error: "Bu konuda zaten açık bir bildirimin var.", code: "FLAG_ALREADY_OPEN" });
   }
 
   const result = await pool.query(

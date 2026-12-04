@@ -9,8 +9,11 @@ import rideRoutes from "./routes/rides.js";
 import flagRoutes from "./routes/flags.js";
 import adminRoutes from "./routes/admin.js";
 import trackingRoutes from "./routes/tracking.js";
+import { addErrorCodes } from "./middleware/errorCodes.js";
 
 export const app = express();
+// En başta: bozuk JSON gibi express.json()'un kendi hataları da kod alsın.
+app.use(addErrorCodes);
 app.use(express.json());
 
 app.get("/", (req, res) => {

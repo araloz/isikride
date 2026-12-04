@@ -70,7 +70,7 @@ router.post("/:rideId/location", async (req, res) => {
   const { lat, lng, speedKmh, accuracyM } = req.body;
 
   if (!UUID_REGEX.test(rideId)) {
-    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
   }
   if (typeof lat !== "number" || lat < -90 || lat > 90 || typeof lng !== "number" || lng < -180 || lng > 180) {
     return res.status(400).json({ error: "Konum geçersiz." });
@@ -92,17 +92,17 @@ router.post("/:rideId/location", async (req, res) => {
   const ride = rideResult.rows[0];
 
   if (!ride) {
-    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
   }
   if (ride.driver_id !== req.user.id) {
-    return res.status(403).json({ error: "Konumu sadece yolculuğun sürücüsü gönderebilir." });
+    return res.status(403).json({ error: "Konumu sadece yolculuğun sürücüsü gönderebilir.", code: "NOT_RIDE_OWNER" });
   }
   if (ride.status !== "in_progress") {
-    return res.status(409).json({ error: "Konum sadece yoldaki yolculuklar için gönderilebilir." });
+    return res.status(409).json({ error: "Konum sadece yoldaki yolculuklar için gönderilebilir.", code: "RIDE_NOT_IN_PROGRESS" });
   }
   // Çok sık gönderimi engelle (429 = Too Many Requests).
   if (ride.last_location_at && Date.now() - new Date(ride.last_location_at).getTime() < LOCATION_MIN_INTERVAL_MS) {
-    return res.status(429).json({ error: "Konum çok sık gönderiliyor; birkaç saniye bekle." });
+    return res.status(429).json({ error: "Konum çok sık gönderiliyor; birkaç saniye bekle.", code: "LOCATION_TOO_FREQUENT" });
   }
 
   const current = { lat, lng };
@@ -217,7 +217,7 @@ router.get("/live", requireAdmin, async (req, res) => {
 router.get("/:rideId", async (req, res) => {
   const { rideId } = req.params;
   if (!UUID_REGEX.test(rideId)) {
-    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
   }
 
   const rideResult = await pool.query(
@@ -233,7 +233,7 @@ router.get("/:rideId", async (req, res) => {
   );
   const ride = rideResult.rows[0];
   if (!ride) {
-    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
   }
 
   // Yetki: konum hassas bir bilgi (KVKK) — sadece yolculukta olanlar ve admin.
@@ -248,7 +248,7 @@ router.get("/:rideId", async (req, res) => {
     isPassenger = confirmed.rowCount > 0;
   }
   if (!isDriver && !isAdmin && !isPassenger) {
-    return res.status(403).json({ error: "Bu yolculuğun konumunu sadece katılımcılar görebilir." });
+    return res.status(403).json({ error: "Bu yolculuğun konumunu sadece katılımcılar görebilir.", code: "NOT_PARTICIPANT" });
   }
 
   // Gidilen iz: en yeni TRAIL_MAX_POINTS konumu, eskiden yeniye sıralı.

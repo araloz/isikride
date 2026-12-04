@@ -16,7 +16,7 @@ router.post("/", requireVerified, async (req, res) => {
   const { rideId, seats = 1, pickupPoint, notes } = req.body;
 
   if (typeof rideId !== "string" || !UUID_REGEX.test(rideId)) {
-    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
   }
   if (!Number.isInteger(seats) || seats < 1 || seats > 7) {
     return res.status(400).json({ error: "Koltuk sayısı 1 ile 7 arasında olmalıdır." });
@@ -31,9 +31,9 @@ router.post("/", requireVerified, async (req, res) => {
   const client = await pool.connect();
 
   // İşlemi geri alıp hata cevabı veren küçük yardımcı.
-  async function rollbackWith(status, message) {
+  async function rollbackWith(status, message, code) {
     await client.query("ROLLBACK");
-    return res.status(status).json({ error: message });
+    return res.status(status).json({ error: message, code });
   }
 
   try {
@@ -51,19 +51,19 @@ router.post("/", requireVerified, async (req, res) => {
     const ride = rideResult.rows[0];
 
     if (!ride) {
-      return rollbackWith(404, "Yolculuk bulunamadı.");
+      return rollbackWith(404, "Yolculuk bulunamadı.", "RIDE_NOT_FOUND");
     }
     if (ride.driver_id === req.user.id) {
-      return rollbackWith(400, "Kendi ilanına koltuk isteyemezsin.");
+      return rollbackWith(400, "Kendi ilanına koltuk isteyemezsin.", "OWN_RIDE");
     }
     if (ride.status !== "active" && ride.status !== "full") {
-      return rollbackWith(409, "Bu yolculuk artık rezervasyona açık değil.");
+      return rollbackWith(409, "Bu yolculuk artık rezervasyona açık değil.", "RIDE_NOT_BOOKABLE");
     }
     if (new Date(ride.departure_time) <= new Date()) {
-      return rollbackWith(409, "Bu yolculuk zaten kalktı.");
+      return rollbackWith(409, "Bu yolculuk zaten kalktı.", "RIDE_ALREADY_DEPARTED");
     }
     if (ride.available_seats < seats) {
-      return rollbackWith(409, "Yeterli boş koltuk kalmadı.");
+      return rollbackWith(409, "Yeterli boş koltuk kalmadı.", "SEATS_UNAVAILABLE");
     }
 
     // Son yanıt zamanı: şimdi + 30 dk, ama kalkıştan sonra olamaz.
@@ -99,7 +99,7 @@ router.post("/", requireVerified, async (req, res) => {
   } catch (err) {
     await client.query("ROLLBACK");
     if (err.code === "23505") {
-      return res.status(409).json({ error: "Bu yolculuk için zaten bekleyen veya onaylı bir isteğin var." });
+      return res.status(409).json({ error: "Bu yolculuk için zaten bekleyen veya onaylı bir isteğin var.", code: "BOOKING_ALREADY_EXISTS" });
     }
     throw err;
   } finally {
@@ -144,14 +144,14 @@ async function lockBooking(client, bookingId) {
 async function driverRespond(req, res, newStatus) {
   const { id } = req.params;
   if (!UUID_REGEX.test(id)) {
-    return res.status(404).json({ error: "İstek bulunamadı." });
+    return res.status(404).json({ error: "İstek bulunamadı.", code: "BOOKING_NOT_FOUND" });
   }
 
   const client = await pool.connect();
 
-  async function rollbackWith(status, message) {
+  async function rollbackWith(status, message, code) {
     await client.query("ROLLBACK");
-    return res.status(status).json({ error: message });
+    return res.status(status).json({ error: message, code });
   }
 
   try {
@@ -159,17 +159,17 @@ async function driverRespond(req, res, newStatus) {
     const booking = await lockBooking(client, id);
 
     if (!booking) {
-      return rollbackWith(404, "İstek bulunamadı.");
+      return rollbackWith(404, "İstek bulunamadı.", "BOOKING_NOT_FOUND");
     }
     // Yetki: sadece ilanın sahibi yanıtlayabilir.
     if (booking.driver_id !== req.user.id) {
-      return rollbackWith(403, "Bu isteği sadece ilan sahibi yanıtlayabilir.");
+      return rollbackWith(403, "Bu isteği sadece ilan sahibi yanıtlayabilir.", "NOT_RIDE_OWNER");
     }
     if (booking.status !== "pending") {
-      return rollbackWith(409, "Bu istek artık beklemede değil.");
+      return rollbackWith(409, "Bu istek artık beklemede değil.", "BOOKING_NOT_PENDING");
     }
     if (new Date(booking.expires_at) <= new Date()) {
-      return rollbackWith(409, "Yanıt süresi doldu; istek otomatik iptal ediliyor.");
+      return rollbackWith(409, "Yanıt süresi doldu; istek otomatik iptal ediliyor.", "BOOKING_EXPIRED");
     }
 
     const updated = await client.query(
@@ -212,14 +212,14 @@ router.post("/:id/reject", (req, res) => driverRespond(req, res, "rejected"));
 router.post("/:id/cancel", async (req, res) => {
   const { id } = req.params;
   if (!UUID_REGEX.test(id)) {
-    return res.status(404).json({ error: "İstek bulunamadı." });
+    return res.status(404).json({ error: "İstek bulunamadı.", code: "BOOKING_NOT_FOUND" });
   }
 
   const client = await pool.connect();
 
-  async function rollbackWith(status, message) {
+  async function rollbackWith(status, message, code) {
     await client.query("ROLLBACK");
-    return res.status(status).json({ error: message });
+    return res.status(status).json({ error: message, code });
   }
 
   try {
@@ -227,17 +227,17 @@ router.post("/:id/cancel", async (req, res) => {
     const booking = await lockBooking(client, id);
 
     if (!booking) {
-      return rollbackWith(404, "İstek bulunamadı.");
+      return rollbackWith(404, "İstek bulunamadı.", "BOOKING_NOT_FOUND");
     }
     // Yetki: sadece isteği gönderen yolcu iptal edebilir.
     if (booking.passenger_id !== req.user.id) {
-      return rollbackWith(403, "Bu isteği sadece gönderen kişi iptal edebilir.");
+      return rollbackWith(403, "Bu isteği sadece gönderen kişi iptal edebilir.", "NOT_BOOKING_OWNER");
     }
     if (booking.status !== "pending" && booking.status !== "confirmed") {
-      return rollbackWith(409, "Bu istek zaten sonuçlanmış.");
+      return rollbackWith(409, "Bu istek zaten sonuçlanmış.", "BOOKING_ALREADY_CLOSED");
     }
     if (new Date(booking.departure_time) <= new Date()) {
-      return rollbackWith(409, "Yolculuk kalktıktan sonra iptal edilemez.");
+      return rollbackWith(409, "Yolculuk kalktıktan sonra iptal edilemez.", "RIDE_ALREADY_DEPARTED");
     }
 
     const updated = await client.query(

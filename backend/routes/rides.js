@@ -198,7 +198,7 @@ router.get("/:id", async (req, res) => {
   const { id } = req.params;
 
   if (!UUID_REGEX.test(id)) {
-    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
   }
 
     const rideResult = await pool.query(
@@ -213,7 +213,7 @@ router.get("/:id", async (req, res) => {
   const ride = rideResult.rows[0];
 
   if (!ride) {
-    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
   }
 
     // Gizlilik: plaka ve canlı konum bilgileri sadece sürücüye, onaylı yolculara ve admin'e.
@@ -254,14 +254,14 @@ async function changeRideStatus(req, res, action) {
   const transition = RIDE_TRANSITIONS[action];
 
   if (!UUID_REGEX.test(id)) {
-    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
   }
 
   const client = await pool.connect();
 
-  async function rollbackWith(status, message) {
+  async function rollbackWith(status, message, code) {
     await client.query("ROLLBACK");
-    return res.status(status).json({ error: message });
+    return res.status(status).json({ error: message, code });
   }
 
   try {
@@ -275,13 +275,13 @@ async function changeRideStatus(req, res, action) {
     const ride = rideResult.rows[0];
 
     if (!ride) {
-      return rollbackWith(404, "Yolculuk bulunamadı.");
+      return rollbackWith(404, "Yolculuk bulunamadı.", "RIDE_NOT_FOUND");
     }
     if (ride.driver_id !== req.user.id) {
-      return rollbackWith(403, "Bu işlemi sadece ilan sahibi yapabilir.");
+      return rollbackWith(403, "Bu işlemi sadece ilan sahibi yapabilir.", "NOT_RIDE_OWNER");
     }
     if (!transition.from.includes(ride.status)) {
-      return rollbackWith(409, `Yolculuk şu an ${RIDE_STATUS_LABELS[ride.status]}; bu işlem yapılamaz.`);
+      return rollbackWith(409, `Yolculuk şu an ${RIDE_STATUS_LABELS[ride.status]}; bu işlem yapılamaz.`, "INVALID_RIDE_STATUS");
     }
 
     // Başlatma: kalkışa en fazla 30 dk kala.
@@ -292,6 +292,7 @@ async function changeRideStatus(req, res, action) {
         return rollbackWith(
           409,
           `Yolculuk en erken kalkıştan ${RIDE_START_WINDOW_MINUTES} dakika önce başlatılabilir.`,
+          "RIDE_START_TOO_EARLY",
         );
       }
     }

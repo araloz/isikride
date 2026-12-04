@@ -27,17 +27,17 @@ router.post("/", async (req, res) => {
     return res.status(400).json({ error: `Yorum en fazla ${REVIEW_COMMENT_MAX_LENGTH} karakter olabilir.` });
   }
   if (targetId === authorId) {
-    return res.status(400).json({ error: "Kendini puanlayamazsın." });
+    return res.status(400).json({ error: "Kendini puanlayamazsın.", code: "CANNOT_TARGET_SELF" });
   }
 
   // 2) Yolculuk tamamlanmış mı, kim sürücü?
   const rideResult = await pool.query("SELECT id, driver_id, status FROM rides WHERE id = $1", [rideId]);
   const ride = rideResult.rows[0];
   if (!ride) {
-    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
   }
   if (ride.status !== "done") {
-    return res.status(409).json({ error: "Sadece tamamlanmış yolculuklar puanlanabilir." });
+    return res.status(409).json({ error: "Sadece tamamlanmış yolculuklar puanlanabilir.", code: "RIDE_NOT_COMPLETED" });
   }
 
   // 3) Bu yolculuğun onaylı yolcuları
@@ -55,10 +55,10 @@ router.post("/", async (req, res) => {
     (authorIsPassenger && targetId === ride.driver_id);
 
   if (!authorIsDriver && !authorIsPassenger) {
-    return res.status(403).json({ error: "Sadece bu yolculuğa katılanlar puan verebilir." });
+    return res.status(403).json({ error: "Sadece bu yolculuğa katılanlar puan verebilir.", code: "NOT_PARTICIPANT" });
   }
   if (!allowed) {
-    return res.status(400).json({ error: "Bu kişiyi bu yolculuk için puanlayamazsın." });
+    return res.status(400).json({ error: "Bu kişiyi bu yolculuk için puanlayamazsın.", code: "INVALID_REVIEW_TARGET" });
   }
 
   // 5) Yorumu kaydet ve hedefin ortalama puanını güncelle (tek transaction).
@@ -85,7 +85,7 @@ router.post("/", async (req, res) => {
   } catch (err) {
     await client.query("ROLLBACK");
     if (err.code === "23505") {
-      return res.status(409).json({ error: "Bu kişiyi bu yolculuk için zaten puanladın." });
+      return res.status(409).json({ error: "Bu kişiyi bu yolculuk için zaten puanladın.", code: "REVIEW_ALREADY_EXISTS" });
     }
     throw err;
   } finally {

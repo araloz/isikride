@@ -38,12 +38,12 @@ router.post("/register", async (req, res) => {
     const {fullName, studentNumber, email, password} = req.body;
 
     if (!fullName || !studentNumber || !email || !password) {
-        return res.status(400).json({error: "Tüm alanlar zorunludur."});
+        return res.status(400).json({error: "Tüm alanlar zorunludur.", code: "MISSING_FIELDS"});
     }
 
     if (!isUniversityEmail(email)) {
         return res.status(400).json({
-            error: "Sadece @isik.edu.tr veya @isikun.edu.tr adresleriyle kayıt olunabilir.",
+            error: "Sadece @isik.edu.tr veya @isikun.edu.tr adresleriyle kayıt olunabilir.", code: "EMAIL_DOMAIN_NOT_ALLOWED",
         });
     }
 
@@ -74,7 +74,7 @@ router.post("/register", async (req, res) => {
         });
     }catch(err){
         if(err.code === "23505") {
-            return res.status(409).json({error: "Bu e-posta veya öğrenci numarası zaten kayıtlı."});
+            return res.status(409).json({error: "Bu e-posta veya öğrenci numarası zaten kayıtlı.", code: "ACCOUNT_EXISTS"});
         }
         throw err;
     }
@@ -102,13 +102,13 @@ router.post("/login", async (req, res) => {
             details: { email: email.toLowerCase() },
             req,
         });
-        return res.status(401).json({error: "E-posta veya şifre hatalı."});
+        return res.status(401).json({error: "E-posta veya şifre hatalı.", code: "INVALID_CREDENTIALS"});
     }
 
     // Şifre doğru ama hesap askıdaysa giriş yok. (Şifre kontrolünden SONRA: yoksa
     // şifreyi bilmeyen biri bu mesajla hesabın askıda olduğunu öğrenebilirdi.)
     if (user.suspended_at) {
-        return res.status(403).json({error: "Hesabın askıya alındı. Destek için yöneticiyle iletişime geç."});
+        return res.status(403).json({error: "Hesabın askıya alındı. Destek için yöneticiyle iletişime geç.", code: "ACCOUNT_SUSPENDED"});
     }
 
     const token = createToken(user);
@@ -134,7 +134,7 @@ router.get("/me", requireAuth, async (req, res) => {
     const user = result.rows[0];
     
     if (!user) {
-        return res.status(404).json({error: "Kullanıcı bulunamadı."});
+        return res.status(404).json({error: "Kullanıcı bulunamadı.", code: "USER_NOT_FOUND"});
     }
 
     res.json({user});
@@ -193,15 +193,15 @@ router.post("/resend-verification", requireAuth, async (req, res) => {
   const user = result.rows[0];
 
   if (user.email_verified) {
-    return res.status(409).json({ error: "E-posta adresin zaten doğrulanmış." });
+    return res.status(409).json({ error: "E-posta adresin zaten doğrulanmış.", code: "EMAIL_ALREADY_VERIFIED" });
   }
   if (user.last_sent_at && Date.now() - new Date(user.last_sent_at).getTime() < RESEND_COOLDOWN_SECONDS * 1000) {
-    return res.status(429).json({ error: "Yeni bir bağlantı istemek için biraz bekle." });
+    return res.status(429).json({ error: "Yeni bir bağlantı istemek için biraz bekle.", code: "RESEND_TOO_SOON" });
   }
 
   const emailSent = await sendVerificationEmail(user);
   if (!emailSent) {
-    return res.status(503).json({ error: "E-posta şu an gönderilemiyor, lütfen daha sonra tekrar dene." });
+    return res.status(503).json({ error: "E-posta şu an gönderilemiyor, lütfen daha sonra tekrar dene.", code: "EMAIL_SEND_FAILED" });
   }
   res.json({ message: "Doğrulama bağlantısı e-postana tekrar gönderildi." });
 });
@@ -293,7 +293,7 @@ router.post("/reset-password", async (req, res) => {
 
   const userId = await consumeEmailToken(pool, token, "reset_password");
   if (!userId) {
-    return res.status(400).json({ error: "Bağlantı geçersiz, kullanılmış ya da süresi dolmuş. Yeni bir bağlantı iste." });
+    return res.status(400).json({ error: "Bağlantı geçersiz, kullanılmış ya da süresi dolmuş. Yeni bir bağlantı iste.", code: "INVALID_OR_EXPIRED_TOKEN" });
   }
 
   const passwordHash = await bcrypt.hash(newPassword, 10);

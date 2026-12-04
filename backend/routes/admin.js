@@ -64,7 +64,7 @@ async function closeFlag(req, res, newStatus) {
   const { note } = req.body;
 
   if (!UUID_REGEX.test(id)) {
-    return res.status(404).json({ error: "Bildirim bulunamadı." });
+    return res.status(404).json({ error: "Bildirim bulunamadı.", code: "FLAG_NOT_FOUND" });
   }
   if (note !== undefined && (typeof note !== "string" || note.length > 300)) {
     return res.status(400).json({ error: "Not en fazla 300 karakter olabilir." });
@@ -82,9 +82,9 @@ async function closeFlag(req, res, newStatus) {
   if (result.rowCount === 0) {
     const exists = await pool.query("SELECT 1 FROM flags WHERE id = $1", [id]);
     if (exists.rowCount === 0) {
-      return res.status(404).json({ error: "Bildirim bulunamadı." });
+      return res.status(404).json({ error: "Bildirim bulunamadı.", code: "FLAG_NOT_FOUND" });
     }
-    return res.status(409).json({ error: "Bu bildirim zaten kapatılmış." });
+    return res.status(409).json({ error: "Bu bildirim zaten kapatılmış.", code: "FLAG_ALREADY_CLOSED" });
   }
 
   await logAction(pool, {
@@ -127,22 +127,22 @@ router.get("/users", async (req, res) => {
 async function findManageableUser(req, res) {
   const { id } = req.params;
   if (!UUID_REGEX.test(id)) {
-    res.status(404).json({ error: "Kullanıcı bulunamadı." });
+    res.status(404).json({ error: "Kullanıcı bulunamadı.", code: "USER_NOT_FOUND" });
     return null;
   }
   if (id === req.user.id) {
-    res.status(400).json({ error: "Kendi hesabın üzerinde bu işlemi yapamazsın." });
+    res.status(400).json({ error: "Kendi hesabın üzerinde bu işlemi yapamazsın.", code: "CANNOT_TARGET_SELF" });
     return null;
   }
 
   const result = await pool.query("SELECT id, role, suspended_at FROM users WHERE id = $1", [id]);
   const user = result.rows[0];
   if (!user) {
-    res.status(404).json({ error: "Kullanıcı bulunamadı." });
+    res.status(404).json({ error: "Kullanıcı bulunamadı.", code: "USER_NOT_FOUND" });
     return null;
   }
   if (user.role === "admin") {
-    res.status(403).json({ error: "Başka bir yöneticinin hesabı askıya alınamaz." });
+    res.status(403).json({ error: "Başka bir yöneticinin hesabı askıya alınamaz.", code: "CANNOT_MANAGE_ADMIN" });
     return null;
   }
   return user;
@@ -159,7 +159,7 @@ router.post("/users/:id/suspend", async (req, res) => {
   if (!user) return;
 
   if (user.suspended_at) {
-    return res.status(409).json({ error: "Bu kullanıcı zaten askıda." });
+    return res.status(409).json({ error: "Bu kullanıcı zaten askıda.", code: "USER_ALREADY_SUSPENDED" });
   }
 
   const result = await pool.query(
@@ -185,7 +185,7 @@ router.post("/users/:id/unsuspend", async (req, res) => {
   if (!user) return;
 
   if (!user.suspended_at) {
-    return res.status(409).json({ error: "Bu kullanıcı askıda değil." });
+    return res.status(409).json({ error: "Bu kullanıcı askıda değil.", code: "USER_NOT_SUSPENDED" });
   }
 
   const result = await pool.query(
