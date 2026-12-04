@@ -6,6 +6,8 @@ import userRoutes from "./routes/users.js";
 import authRoutes from "./routes/auth.js";
 import {notFound, errorHandler} from "./middleware/errorHandlers.js";
 import rideRoutes from "./routes/rides.js";
+import flagRoutes from "./routes/flags.js";
+import adminRoutes from "./routes/admin.js";
 
 export const app = express();
 app.use(express.json());
@@ -20,6 +22,8 @@ app.use("/api/rides", rideRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/flags", flagRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -23,3 +23,7 @@ export const PREFERENCES = [
   "no_smoking", "iqos_ok", "music", "chatty", "quiet", "pets_ok", "pet_allergy", "luggage",
 ];
 export const BIO_MAX_LENGTH = 300;
+
+
+// Güvenlik bildirimi sebepleri.
+export const FLAG_REASONS = ["unsafe_driving", "no_show", "harassment", "fake_profile", "other"];

@@ -51,7 +51,7 @@ router.post("/login", async (req, res) => {
     }
 
     const result = await pool.query(
-        "SELECT id, full_name, email, role, password_hash FROM users WHERE email = $1",
+                "SELECT id, full_name, email, role, password_hash, suspended_at FROM users WHERE email = $1",
         [email.toLowerCase()],
     );
     const user = result.rows[0];
@@ -60,6 +60,12 @@ router.post("/login", async (req, res) => {
 
     if (!passwordOk) {
         return res.status(401).json({error: "E-posta veya şifre hatalı."});
+    }
+
+    // Şifre doğru ama hesap askıdaysa giriş yok. (Şifre kontrolünden SONRA: yoksa
+    // şifreyi bilmeyen biri bu mesajla hesabın askıda olduğunu öğrenebilirdi.)
+    if (user.suspended_at) {
+        return res.status(403).json({error: "Hesabın askıya alındı. Destek için yöneticiyle iletişime geç."});
     }
 
     const token = createToken(user);

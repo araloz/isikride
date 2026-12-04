@@ -1,0 +1,186 @@
+import { Router } from "express";
+import { pool } from "../db.js";
+import { requireAuth } from "../middleware/requireAuth.js";
+import { requireAdmin } from "../middleware/requireAdmin.js";
+import { UUID_REGEX } from "../utils/constants.js";
+import { getTimeoutWorkerStatus } from "../workers/timeoutWorker.js";
+
+const router = Router();
+
+// Bu dosyadaki her adres: önce giriş, sonra admin kontrolü (UC-08).
+router.use(requireAuth, requireAdmin);
+
+// GET /api/admin/stats → panelin üstündeki sayılar (Mockup S12)
+router.get("/stats", async (req, res) => {
+  const result = await pool.query(`
+    SELECT
+      (SELECT count(*)::int FROM users WHERE role = 'student')                 AS students,
+      (SELECT count(*)::int FROM users WHERE suspended_at IS NOT NULL)          AS suspended_users,
+      (SELECT count(*)::int FROM rides
+         WHERE status IN ('active', 'full') AND departure_time > now())        AS upcoming_rides,
+      (SELECT count(*)::int FROM rides WHERE status = 'in_progress')           AS rides_in_progress,
+      (SELECT count(*)::int FROM bookings WHERE status = 'pending')            AS pending_bookings,
+      (SELECT count(*)::int FROM flags WHERE status = 'open')                  AS open_flags
+  `);
+
+  res.json({ stats: result.rows[0], timeoutWorker: getTimeoutWorkerStatus() });
+});
+
+// GET /api/admin/flags?status=open|resolved|dismissed|all  (varsayılan: open)
+router.get("/flags", async (req, res) => {
+  const status = req.query.status || "open";
+  if (!["open", "resolved", "dismissed", "all"].includes(status)) {
+    return res.status(400).json({ error: "status: open, resolved, dismissed ya da all olmalı." });
+  }
+
+  const result = await pool.query(
+    `SELECT f.id, f.reason, f.description, f.status, f.admin_note, f.created_at, f.resolved_at,
+            rep.full_name AS reporter_name, rep.email AS reporter_email,
+            tu.id AS reported_user_id, tu.full_name AS reported_user_name,
+            tu.email AS reported_user_email, tu.suspended_at AS reported_user_suspended_at,
+            r.id AS ride_id, r.origin_name, r.destination_name, r.departure_time,
+            -- Aynı kişi/yolculuk hakkında kaç açık bildirim var? (Mockup: "2 reports")
+            (SELECT count(*)::int FROM flags f2
+               WHERE f2.status = 'open'
+                 AND ((f.reported_user_id IS NOT NULL AND f2.reported_user_id = f.reported_user_id)
+                   OR (f.ride_id IS NOT NULL AND f2.ride_id = f.ride_id))) AS open_report_count
+     FROM flags f
+     JOIN users rep     ON rep.id = f.reporter_id
+     LEFT JOIN users tu ON tu.id = f.reported_user_id
+     LEFT JOIN rides r  ON r.id = f.ride_id
+     WHERE ($1 = 'all' OR f.status = $1)
+     ORDER BY f.created_at DESC
+     LIMIT 100`,
+    [status],
+  );
+
+  res.json({ flags: result.rows });
+});
+
+// Bildirimi kapatma ortak mantığı. newStatus: "resolved" | "dismissed"
+async function closeFlag(req, res, newStatus) {
+  const { id } = req.params;
+  const { note } = req.body;
+
+  if (!UUID_REGEX.test(id)) {
+    return res.status(404).json({ error: "Bildirim bulunamadı." });
+  }
+  if (note !== undefined && (typeof note !== "string" || note.length > 300)) {
+    return res.status(400).json({ error: "Not en fazla 300 karakter olabilir." });
+  }
+
+  // WHERE status = 'open' → sadece açık bildirim kapatılabilir; ikinci kez kapatma 0 satır günceller.
+  const result = await pool.query(
+    `UPDATE flags
+     SET status = $2, admin_note = $3, resolved_by = $4, resolved_at = now()
+     WHERE id = $1 AND status = 'open'
+     RETURNING *`,
+    [id, newStatus, note?.trim() || null, req.user.id],
+  );
+
+  if (result.rowCount === 0) {
+    const exists = await pool.query("SELECT 1 FROM flags WHERE id = $1", [id]);
+    if (exists.rowCount === 0) {
+      return res.status(404).json({ error: "Bildirim bulunamadı." });
+    }
+    return res.status(409).json({ error: "Bu bildirim zaten kapatılmış." });
+  }
+
+  const message = newStatus === "resolved" ? "Bildirim çözüldü olarak kapatıldı." : "Bildirim reddedildi.";
+  res.json({ message, flag: result.rows[0] });
+}
+
+// POST /api/admin/flags/:id/resolve → incelendi, gereği yapıldı
+router.post("/flags/:id/resolve", (req, res) => closeFlag(req, res, "resolved"));
+
+// POST /api/admin/flags/:id/dismiss → asılsız bulundu
+router.post("/flags/:id/dismiss", (req, res) => closeFlag(req, res, "dismissed"));
+
+// GET /api/admin/users?search=aral → kullanıcı ara (ad ya da e-posta)
+router.get("/users", async (req, res) => {
+  const search = (req.query.search || "").trim();
+
+  const result = await pool.query(
+    `SELECT id, full_name, student_id, email, role, avg_rating, created_at,
+            suspended_at, suspension_reason,
+            (SELECT count(*)::int FROM flags f WHERE f.reported_user_id = u.id AND f.status = 'open') AS open_flags
+     FROM users u
+     WHERE $1 = '' OR full_name ILIKE '%' || $1 || '%' OR email ILIKE '%' || $1 || '%'
+     ORDER BY created_at DESC
+     LIMIT 50`,
+    [search],
+  );
+
+  res.json({ users: result.rows });
+});
+
+// Askıya alınacak/açılacak kullanıcıyı getirir ve ortak kontrolleri yapar.
+// Sorun varsa cevabı kendisi gönderip null döndürür.
+async function findManageableUser(req, res) {
+  const { id } = req.params;
+  if (!UUID_REGEX.test(id)) {
+    res.status(404).json({ error: "Kullanıcı bulunamadı." });
+    return null;
+  }
+  if (id === req.user.id) {
+    res.status(400).json({ error: "Kendi hesabın üzerinde bu işlemi yapamazsın." });
+    return null;
+  }
+
+  const result = await pool.query("SELECT id, role, suspended_at FROM users WHERE id = $1", [id]);
+  const user = result.rows[0];
+  if (!user) {
+    res.status(404).json({ error: "Kullanıcı bulunamadı." });
+    return null;
+  }
+  if (user.role === "admin") {
+    res.status(403).json({ error: "Başka bir yöneticinin hesabı askıya alınamaz." });
+    return null;
+  }
+  return user;
+}
+
+// POST /api/admin/users/:id/suspend  body: { reason }
+router.post("/users/:id/suspend", async (req, res) => {
+  const { reason } = req.body;
+  if (typeof reason !== "string" || reason.trim() === "" || reason.length > 200) {
+    return res.status(400).json({ error: "Askıya alma sebebi zorunludur (en fazla 200 karakter)." });
+  }
+
+  const user = await findManageableUser(req, res);
+  if (!user) return;
+
+  if (user.suspended_at) {
+    return res.status(409).json({ error: "Bu kullanıcı zaten askıda." });
+  }
+
+  const result = await pool.query(
+    `UPDATE users SET suspended_at = now(), suspension_reason = $2
+     WHERE id = $1
+     RETURNING id, full_name, email, suspended_at, suspension_reason`,
+    [user.id, reason.trim()],
+  );
+
+  res.json({ message: "Kullanıcı askıya alındı.", user: result.rows[0] });
+});
+
+// POST /api/admin/users/:id/unsuspend
+router.post("/users/:id/unsuspend", async (req, res) => {
+  const user = await findManageableUser(req, res);
+  if (!user) return;
+
+  if (!user.suspended_at) {
+    return res.status(409).json({ error: "Bu kullanıcı askıda değil." });
+  }
+
+  const result = await pool.query(
+    `UPDATE users SET suspended_at = NULL, suspension_reason = NULL
+     WHERE id = $1
+     RETURNING id, full_name, email, suspended_at`,
+    [user.id],
+  );
+
+  res.json({ message: "Kullanıcının askısı kaldırıldı.", user: result.rows[0] });
+});
+
+export default router;
