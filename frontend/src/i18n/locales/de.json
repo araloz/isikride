@@ -1,0 +1,476 @@
+{
+  "common": {
+    "loading": "Wird geladen...",
+    "retry": "Erneut versuchen",
+    "submitting": "Wird gesendet...",
+    "back": "Zurück",
+    "free": "Kostenlos",
+    "postRide": "Fahrt anbieten",
+    "backHome": "Zur Startseite",
+    "language": "Sprache"
+  },
+  "errors": {
+    "network": "Server nicht erreichbar. Prüfe deine Verbindung.",
+    "unexpected": "Ein unerwarteter Fehler ist aufgetreten.",
+    "codes": {
+      "AUTH_REQUIRED": "Bitte melde dich dafür an.",
+      "SESSION_INVALID": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+      "PASSWORD_CHANGED": "Dein Passwort wurde geändert, daher wurdest du abgemeldet. Melde dich mit dem neuen Passwort an.",
+      "ACCOUNT_SUSPENDED": "Dein Konto wurde gesperrt. Wende dich an die Admins.",
+      "ADMIN_REQUIRED": "Dafür sind Admin-Rechte nötig.",
+      "EMAIL_NOT_VERIFIED": "Bitte bestätige zuerst deine Işık-E-Mail-Adresse.",
+      "INVALID_CREDENTIALS": "E-Mail oder Passwort falsch.",
+      "ACCOUNT_EXISTS": "Mit dieser E-Mail oder Matrikelnummer gibt es bereits ein Konto.",
+      "EMAIL_DOMAIN_NOT_ALLOWED": "Registrierung nur mit @isik.edu.tr- und @isikun.edu.tr-Adressen.",
+      "MISSING_FIELDS": "Bitte fülle alle Felder aus.",
+      "SEATS_UNAVAILABLE": "So viele freie Plätze gibt es nicht mehr.",
+      "OWN_RIDE": "Du kannst keinen Platz in deiner eigenen Fahrt anfragen.",
+      "RIDE_NOT_BOOKABLE": "Für diese Fahrt sind keine Anfragen mehr möglich.",
+      "RIDE_ALREADY_DEPARTED": "Diese Fahrt ist bereits losgefahren.",
+      "BOOKING_ALREADY_EXISTS": "Du hast für diese Fahrt schon eine offene oder bestätigte Anfrage.",
+      "BOOKING_NOT_PENDING": "Diese Anfrage wartet nicht mehr auf Antwort.",
+      "BOOKING_ALREADY_CLOSED": "Diese Anfrage ist bereits geschlossen.",
+      "BOOKING_EXPIRED": "Die Antwortzeit für diese Anfrage ist abgelaufen.",
+      "BOOKING_NOT_FOUND": "Anfrage nicht gefunden.",
+      "NOT_BOOKING_OWNER": "Nur wer die Anfrage gesendet hat, kann sie stornieren.",
+      "NOT_RIDE_OWNER": "Das kann nur der Fahrer der Fahrt.",
+      "INVALID_RIDE_STATUS": "Im aktuellen Status der Fahrt ist das nicht möglich.",
+      "RIDE_START_TOO_EARLY": "Eine Fahrt kann frühestens 30 Minuten vor Abfahrt gestartet werden.",
+      "RIDE_NOT_COMPLETED": "Nur abgeschlossene Fahrten können bewertet werden.",
+      "RIDE_NOT_FOUND": "Fahrt nicht gefunden.",
+      "RIDE_NOT_IN_PROGRESS": "Standort kann nur bei laufenden Fahrten geteilt werden.",
+      "LOCATION_TOO_FREQUENT": "Standort wird zu oft gesendet; warte ein paar Sekunden.",
+      "REVIEW_ALREADY_EXISTS": "Du hast diese Person für diese Fahrt schon bewertet.",
+      "NOT_PARTICIPANT": "Das können nur Teilnehmer dieser Fahrt.",
+      "INVALID_REVIEW_TARGET": "Du kannst diese Person für diese Fahrt nicht bewerten.",
+      "CANNOT_TARGET_SELF": "Das geht nicht mit deinem eigenen Konto.",
+      "FLAG_ALREADY_OPEN": "Du hast dazu schon eine offene Meldung.",
+      "FLAG_ALREADY_CLOSED": "Diese Meldung ist bereits geschlossen.",
+      "FLAG_NOT_FOUND": "Meldung nicht gefunden.",
+      "USER_NOT_FOUND": "Nutzer nicht gefunden.",
+      "USER_ALREADY_SUSPENDED": "Dieser Nutzer ist bereits gesperrt.",
+      "USER_NOT_SUSPENDED": "Dieser Nutzer ist nicht gesperrt.",
+      "CANNOT_MANAGE_ADMIN": "Das Konto eines anderen Admins kann nicht gesperrt werden.",
+      "RESEND_TOO_SOON": "Bitte warte kurz, bevor du eine neue E-Mail anforderst.",
+      "EMAIL_ALREADY_VERIFIED": "Deine E-Mail ist bereits bestätigt.",
+      "EMAIL_SEND_FAILED": "Die E-Mail konnte gerade nicht gesendet werden. Versuch es gleich nochmal.",
+      "INVALID_OR_EXPIRED_TOKEN": "Der Link ist ungültig oder abgelaufen.",
+      "INVALID_JSON": "Die gesendeten Daten konnten nicht gelesen werden.",
+      "TOO_MANY_REQUESTS": "Zu viele Versuche. Warte kurz und versuch es erneut.",
+      "SERVICE_UNAVAILABLE": "Der Dienst ist gerade nicht verfügbar. Versuch es gleich nochmal.",
+      "ROUTE_NOT_FOUND": "Die angeforderte Adresse wurde nicht gefunden."
+    }
+  },
+  "nav": {
+    "home": "Start",
+    "search": "Suche",
+    "post": "Anbieten",
+    "myRides": "Meine Fahrten",
+    "profile": "Profil",
+    "menu": "Hauptmenü"
+  },
+  "server": {
+    "title": "Server nicht erreichbar",
+    "generic": "Prüfe deine Internetverbindung oder versuche es gleich noch einmal.",
+    "dbDown": "Der Server läuft, erreicht aber die Datenbank nicht. Versuche es gleich noch einmal.",
+    "serverDown": "Der Server antwortet gerade nicht. Prüfe deine Verbindung oder versuche es gleich noch einmal."
+  },
+  "auth": {
+    "footnote": "Nur Konten mit @isik.edu.tr und @isikun.edu.tr",
+    "email": "Uni-E-Mail",
+    "emailValid": "✓ Gültige Adresse der Işık-Universität",
+    "emailInvalid": "⚠ Nur Adressen mit @isik.edu.tr oder @isikun.edu.tr werden akzeptiert.",
+    "password": "Passwort"
+  },
+  "login": {
+    "subtitle": "Mitfahrgelegenheiten auf dem Campus für Işık-Studierende",
+    "title": "Willkommen zurück",
+    "submit": "Anmelden",
+    "noAccount": "Noch kein Konto?",
+    "register": "Registrieren",
+    "forgot": "Passwort vergessen?",
+    "reason": {
+      "default": "Du wurdest abgemeldet. Bitte melde dich erneut an.",
+      "PASSWORD_CHANGED": "Dein Passwort wurde geändert, daher wurdest du abgemeldet.",
+      "ACCOUNT_SUSPENDED": "Dein Konto wurde gesperrt. Wende dich an die Admins.",
+      "SESSION_INVALID": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."
+    }
+  },
+  "register": {
+    "subtitle": "Ein Konto – sei Fahrer:in oder Mitfahrer:in, wann du willst.",
+    "title": "Konto erstellen",
+    "fullName": "Vollständiger Name",
+    "fullNamePlaceholder": "Vorname Nachname",
+    "studentNumber": "Matrikelnummer",
+    "passwordPlaceholder": "Mindestens {{count}} Zeichen",
+    "passwordHint": "Mindestens {{count}} Zeichen.",
+    "passwordShort": "⚠ Das Passwort muss mindestens {{count}} Zeichen haben.",
+    "kvkk": "Ich habe den KVKK-Datenschutzhinweis gelesen und akzeptiere ihn",
+    "submit": "Registrieren",
+    "haveAccount": "Schon ein Konto?",
+    "login": "Anmelden",
+    "successVerify": "Dein Konto ist bereit! Wir haben dir einen Bestätigungslink an deine Işık-E-Mail geschickt.",
+    "successNoMail": "Dein Konto ist bereit! Die Bestätigungs-E-Mail konnte nicht gesendet werden; du kannst sie im Profil erneut anfordern."
+  },
+  "home": {
+    "searchPlaceholder": "Wohin?",
+    "searchHint": "z. B. Kadıköy",
+    "upcoming": "Anstehende Fahrten",
+    "activeCount": "{{count}} offen",
+    "empty": "Noch keine Fahrten. Biete die erste an!",
+    "seeDetail": "Details ansehen",
+    "greeting": "Hallo {{name}}! 👋",
+    "greetingSub": "Mit wem fährst du heute?"
+  },
+  "search": {
+    "title": "Fahrt suchen",
+    "from": "Von",
+    "to": "Nach",
+    "fromPlaceholder": "z. B. Campus Şile",
+    "toPlaceholder": "z. B. Kadıköy",
+    "swap": "⇅ Tauschen",
+    "quickPick": "Schnellauswahl",
+    "results": "Ergebnisse",
+    "resultCount_one": "{{count}} Fahrt",
+    "resultCount_other": "{{count}} Fahrten",
+    "empty": "Keine anstehenden Fahrten passen zu deiner Suche.",
+    "submit": "Suchen",
+    "allUpcoming": "Alle anstehenden Fahrten",
+    "emptyFor": "Keine anstehenden Fahrten für „{{query}}“ gefunden.",
+    "clear": "Suche zurücksetzen",
+    "postInstead": "Biete selbst eine Fahrt auf dieser Strecke an",
+    "moreFilters": "Mehr Filter",
+    "hideFilters": "Filter ausblenden",
+    "date": "Datum",
+    "timeFrom": "Frühestens",
+    "timeTo": "Spätestens",
+    "seats": "Wie viele Personen?",
+    "minRating": "Fahrerbewertung",
+    "anyRating": "Egal",
+    "radius": "Umkreis",
+    "radiusKm": "Im Umkreis von {{km}} km",
+    "sort": "Sortieren",
+    "sortBy": {
+      "departure": "Abfahrtszeit",
+      "rating": "Fahrerbewertung",
+      "seats": "Freie Plätze"
+    },
+    "loadMore": "Mehr anzeigen",
+    "distanceKm": "{{km}} km entfernt",
+    "placeNotFound": "„{{places}}“ wurde auf der Karte nicht gefunden und nicht berücksichtigt."
+  },
+  "myRides": {
+    "title": "Meine Fahrten",
+    "upcoming": "Meine anstehenden Fahrten",
+    "empty": "Du hast keine anstehenden Fahrten.",
+    "joined": "Fahrten, bei denen ich mitfahre",
+    "joinedEmpty": "Du fährst noch bei keiner Fahrt mit.",
+    "tabDriver": "Meine Angebote",
+    "tabPassenger": "Mitfahrten",
+    "past": "Meine vergangenen Fahrten"
+  },
+  "status": {
+    "cancelled": "Abgesagt",
+    "done": "Abgeschlossen",
+    "inProgress": "Unterwegs",
+    "full": "Voll",
+    "departed": "Bereits abgefahren",
+    "seatsLeft_one": "{{count}} Platz frei",
+    "seatsLeft_other": "{{count}} Plätze frei",
+    "seatsOf": "{{available}} / {{total}} Plätze frei"
+  },
+  "trip": {
+    "new": "Neu",
+    "newDriver": "Neue:r Fahrer:in",
+    "arrow": "→"
+  },
+  "detail": {
+    "loading": "Fahrt wird geladen...",
+    "notFound": "Fahrt nicht gefunden",
+    "origin": "Abfahrt",
+    "stop": "Zwischenstopp",
+    "destination": "Ankunft",
+    "note": "Hinweis:",
+    "createdAt": "Eingestellt am:",
+    "price": "Preis:",
+    "priceText": "kostenlos / bar geteilt (keine Zahlung in der App)",
+    "requestSeat": "Platz anfragen",
+    "plateHidden": "Das Kennzeichen wird nach Bestätigung angezeigt."
+  },
+  "post": {
+    "title": "Fahrt anbieten",
+    "from": "Von",
+    "to": "Nach",
+    "stop": "Zwischenstopp {{n}}",
+    "addStop": "+ Zwischenstopp hinzufügen",
+    "date": "Datum",
+    "time": "Abfahrtszeit",
+    "pastTime": "⚠ Diese Zeit liegt in der Vergangenheit. Bitte wähle eine spätere.",
+    "seats": "Freie Plätze",
+    "notes": "Hinweis (Fahrzeug usw.)",
+    "notesPlaceholder": "z. B. Grauer Renault Clio · 34 ABC 123",
+    "preview": "Routenvorschau",
+    "bookingWarning": "⚠ Du musst Platzanfragen innerhalb von {{minutes}} Minuten beantworten.",
+    "submit": "Fahrt veröffentlichen",
+    "requiredHint": "Von, Nach, Datum und Uhrzeit sind Pflicht. Hinzugefügte Stopps müssen ebenfalls gewählt werden.",
+    "success": "Deine Fahrt ist online!"
+  },
+  "place": {
+    "remove": "Entfernen",
+    "pickedOnMap": "Auf der Karte gewählt",
+    "choosePreset": "Ort auswählen...",
+    "closeMap": "Karte schließen",
+    "pickOnMap": "Auf Karte wählen",
+    "tapHint": "Tippe auf einen Punkt auf der Karte.",
+    "nameLabel": "Name: {{label}}"
+  },
+  "stepper": {
+    "decrease": "Verringern",
+    "increase": "Erhöhen"
+  },
+  "profile": {
+    "verified": "✓ Verifizierte:r Studierende:r",
+    "admin": "Admin",
+    "rating": "Bewertung",
+    "noRating": "Noch keine Bewertung",
+    "memberSince": "Mitglied seit",
+    "logout": "Abmelden",
+    "loggedOut": "Abgemeldet",
+    "prefs": {
+      "noSmoking": "Nichtraucher",
+      "music": "Musik an",
+      "chatty": "Gern im Gespräch",
+      "quiet": "Ruhige Fahrt",
+      "pets": "Haustiere willkommen",
+      "luggage": "Platz für Gepäck",
+      "iqosOk": "Kein Rauchen im Auto, IQOS ist okay",
+      "petAllergy": "Ich habe eine Tierhaarallergie"
+    },
+    "about": "Über mich",
+    "aboutPlaceholder": "Erzähl kurz etwas über dich: Studiengang, deine üblichen Strecken...",
+    "noAbout": "Noch nichts geschrieben. Lass deine Mitfahrer:innen dich kennenlernen!",
+    "edit": "Bearbeiten",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "saved": "Profil aktualisiert",
+    "saveFailed": "Speichern fehlgeschlagen, der Browserspeicher ist evtl. voll",
+    "photoChange": "Foto ändern",
+    "photoRemove": "Foto entfernen",
+    "photoUpdated": "Foto aktualisiert",
+    "photoInvalid": "Diese Datei ist kein Foto",
+    "preferences": "Fahrvorlieben",
+    "car": "Mein Auto",
+    "carModel": "Marke / Modell",
+    "carColor": "Farbe",
+    "carPlate": "Kennzeichen",
+    "noCar": "Noch keine Fahrzeugangaben.",
+    "nextRide": "Meine nächste Fahrt",
+    "noNextRide": "Du hast keine anstehenden Fahrten.",
+    "notVerified": "✉ E-Mail nicht bestätigt",
+    "reviewCount": "{{count}} Bewertungen",
+    "ridesAsDriver": "Als Fahrer",
+    "ridesAsPassenger": "Als Mitfahrer",
+    "phone": "Telefon",
+    "phoneHint": "Nur Admins sehen sie, im Notfall.",
+    "phoneInvalid": "Gib eine gültige Handynummer ein (z. B. 0532 123 45 67).",
+    "plateHint": "Dein Kennzeichen sehen nur bestätigte Mitfahrer.",
+    "plateInvalid": "Gib ein gültiges Kennzeichen ein (z. B. 34 ABC 123).",
+    "plateVisibility": "Dein Kennzeichen sehen nur bestätigte Mitfahrer.",
+    "photoLocalNote": "Dein Profilfoto wird vorerst nur auf diesem Gerät gespeichert."
+  },
+  "date": {
+    "today": "Heute",
+    "tomorrow": "Morgen"
+  },
+  "map": {
+    "attribution": "Mitwirkende"
+  },
+  "booking": {
+    "status": {
+      "pending": "Wartet auf Bestätigung",
+      "rejected": "Abgelehnt",
+      "confirmed": "Bestätigt",
+      "timeout_cancelled": "Abgelaufen",
+      "cancelled_by_user": "Storniert",
+      "ride_cancelled": "Fahrt abgesagt"
+    },
+    "seatsToRequest": "Wie viele Plätze?",
+    "sent": "Deine Platzanfrage wurde gesendet!",
+    "yourRequest": "Deine Anfrage",
+    "cancel": "Anfrage zurückziehen",
+    "cancelledToast": "Deine Anfrage wurde zurückgezogen",
+    "requestsTitle": "Platzanfragen",
+    "noRequests": "Noch keine Anfragen.",
+    "accept": "Annehmen",
+    "reject": "Ablehnen",
+    "acceptedToast": "Anfrage angenommen",
+    "rejectedToast": "Anfrage abgelehnt",
+    "seatsCount": "{{count}} Platz/Plätze",
+    "previous": {
+      "rejected": "Deine vorherige Anfrage wurde abgelehnt.",
+      "timeout_cancelled": "Der Fahrer hat deine vorherige Anfrage nicht rechtzeitig beantwortet.",
+      "ride_cancelled": "Der Fahrer hat diese Fahrt abgesagt."
+    },
+    "timeLeft": "Noch {{count}} Min. für die Antwort des Fahrers",
+    "answerWithin": "Noch {{count}} Min. zum Antworten",
+    "expiring": "Die Zeit läuft ab...",
+    "confirmedHint": "Super! Sei zur Abfahrtszeit am Treffpunkt. Das Kennzeichen steht oben.",
+    "confirmedSeats": "{{count}} Plätze bestätigt",
+    "pendingCount": "{{count}} Anfragen offen",
+    "addDetails": "Treffpunkt / Notiz hinzufügen",
+    "pickupPoint": "Treffpunkt",
+    "pickupPlaceholder": "z. B. Ausgang Metro Ümraniye",
+    "noteToDriver": "Notiz an den Fahrer",
+    "notePlaceholder": "z. B. Ich habe einen kleinen Koffer",
+    "holdHint": "Der Platz wird sofort reserviert; antwortet der Fahrer nicht innerhalb von 30 Minuten, verfällt die Anfrage."
+  },
+  "rating": {
+    "title": "Bewerten",
+    "rateDriver": "Fahrer:in bewerten",
+    "ratePassengers": "Mitfahrer:innen bewerten",
+    "commentPlaceholder": "Optional: ein kurzer Kommentar...",
+    "submit": "Bewertung senden",
+    "thanks": "Danke, deine Bewertung wurde gespeichert!",
+    "yourRating": "Deine Bewertung:",
+    "starLabel": "{{count}} Stern(e)",
+    "rateNow": "Bewerten",
+    "pendingTitle": "Warten auf deine Bewertung",
+    "role": {
+      "driver": "Fahrer",
+      "passenger": "Mitfahrer"
+    },
+    "tags": {
+      "punctual": "Pünktlich",
+      "safe_driving": "Sicher gefahren",
+      "friendly": "Freundlich",
+      "clean_car": "Sauberes Auto",
+      "good_route": "Gute Route",
+      "respectful": "Respektvoll"
+    }
+  },
+  "forgot": {
+    "title": "Passwort vergessen",
+    "subtitle": "Keine Sorge, das kriegen wir hin.",
+    "hint": "Gib deine Işık-E-Mail ein, wir schicken dir einen Link zum Zurücksetzen.",
+    "submit": "Link senden",
+    "sent": "Wenn die Adresse registriert ist, kommt in ein paar Minuten ein Link. Prüfe auch den Spam-Ordner.",
+    "backToLogin": "Zurück zur Anmeldung"
+  },
+  "verify": {
+    "banner": "Bestätige {{email}} – nötig, um Fahrten anzubieten und Plätze anzufragen.",
+    "resend": "Erneut senden",
+    "check": "Ich habe bestätigt",
+    "resent": "Bestätigungs-E-Mail erneut gesendet.",
+    "done": "Danke, deine E-Mail ist bestätigt!",
+    "notYet": "Noch nicht bestätigt. Hast du auf den Link in der E-Mail geklickt?",
+    "neededToBook": "Bestätige zuerst deine Işık-E-Mail, um einen Platz anzufragen.",
+    "neededToPost": "Bestätige zuerst deine Işık-E-Mail, um eine Fahrt anzubieten.",
+    "goVerify": "Zu meinem Profil"
+  },
+  "rideActions": {
+    "start": "Fahrt starten",
+    "finish": "Fahrt beenden",
+    "cancel": "Fahrt absagen",
+    "cancelYes": "Ja, absagen",
+    "back": "Zurück",
+    "startHint": "Du kannst {{minutes}} Minuten vor Abfahrt starten.",
+    "confirmCancel": "Beim Absagen werden alle offenen und bestätigten Anfragen storniert. Sicher?",
+    "confirmStart": "{{count}} Anfragen warten noch; beim Start werden sie abgelehnt. Fortfahren?",
+    "done": {
+      "start": "Gute Fahrt! 🚗",
+      "finish": "Fahrt abgeschlossen. Vergiss nicht, deine Mitfahrer zu bewerten ⭐",
+      "cancel": "Fahrt abgesagt."
+    }
+  },
+  "tracking": {
+    "title": "Live-Verfolgung",
+    "eta": "Voraussichtliche Ankunft",
+    "remaining": "Reststrecke",
+    "waiting": "Warte auf den Standort des Fahrers...",
+    "startSharing": "Standort teilen",
+    "stopSharing": "Teilen beenden",
+    "sharing": "Dein Standort wird mit den Mitfahrern geteilt",
+    "alerts": {
+      "off_route": "Von der Route abgewichen",
+      "long_stop": "Steht schon lange",
+      "signal_lost": "Kein Signal"
+    },
+    "geoErrors": {
+      "denied": "Standortzugriff verweigert. Erlaube ihn in den Browsereinstellungen.",
+      "unavailable": "Standort nicht verfügbar.",
+      "unsupported": "Dieses Gerät unterstützt kein Standortteilen."
+    }
+  },
+  "report": {
+    "open": "Problem melden",
+    "title": "Problem melden",
+    "hint": "Deine Meldung geht nur an die Admins; die andere Person sieht sie nicht.",
+    "reason": "Grund",
+    "reasons": {
+      "unsafe_driving": "Gefährliches Fahren",
+      "no_show": "Nicht erschienen",
+      "harassment": "Belästigung",
+      "fake_profile": "Gefälschtes Profil",
+      "other": "Sonstiges"
+    },
+    "descriptionPlaceholder": "Was ist passiert? (optional)",
+    "submit": "Senden",
+    "sent": "Deine Meldung wurde an die Admins gesendet.",
+    "sentNote": "Meldung erhalten. Danke!"
+  },
+  "publicProfile": {
+    "memberSince": "Mitglied seit {{date}}",
+    "noAbout": "Hat noch nichts über sich geschrieben.",
+    "reviews": "Bewertungen",
+    "noReviews": "Noch keine Bewertungen.",
+    "notFound": "Nutzer nicht gefunden"
+  },
+  "admin": {
+    "title": "Admin-Bereich",
+    "tabs": {
+      "overview": "Übersicht",
+      "flags": "Meldungen",
+      "users": "Nutzer",
+      "live": "Live",
+      "logs": "Protokoll"
+    },
+    "stats": {
+      "students": "Studierende",
+      "upcoming_rides": "Anstehende Fahrten",
+      "rides_in_progress": "Unterwegs",
+      "pending_bookings": "Offene Anfragen",
+      "open_flags": "Offene Meldungen",
+      "suspended_users": "Gesperrte Konten"
+    },
+    "workerOk": "Timeout-Job läuft",
+    "workerError": "Fehler im Timeout-Job",
+    "flags": {
+      "status": {
+        "open": "Offen",
+        "resolved": "Gelöst",
+        "dismissed": "Abgewiesen",
+        "all": "Alle"
+      },
+      "resolve": "Lösen",
+      "dismiss": "Abweisen",
+      "resolvedToast": "Meldung gelöst.",
+      "dismissedToast": "Meldung abgewiesen.",
+      "empty": "Keine Meldungen in dieser Liste.",
+      "reportCount": "{{count}} offene Meldungen",
+      "reporter": "Gemeldet von: {{name}}"
+    },
+    "users": {
+      "search": "Name oder E-Mail suchen",
+      "suspend": "Sperren",
+      "unsuspend": "Entsperren",
+      "suspended": "Gesperrt",
+      "reason": "Grund der Sperre",
+      "suspendedToast": "Nutzer gesperrt.",
+      "unsuspendedToast": "Nutzer entsperrt."
+    },
+    "live": {
+      "empty": "Gerade ist keine Fahrt unterwegs.",
+      "passengers": "{{count}} Mitfahrer"
+    }
+  }
+}

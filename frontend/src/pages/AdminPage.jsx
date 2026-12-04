@@ -1,0 +1,342 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import * as adminApi from "../api/admin.js";
+import BackButton from "../components/BackButton.jsx";
+import BottomNav from "../components/BottomNav.jsx";
+import Button from "../components/Button.jsx";
+import ErrorBox from "../components/ErrorBox.jsx";
+import TripCardSkeleton from "../components/TripCardSkeleton.jsx";
+import { showToast } from "../utils/toast.js";
+import { formatDate, formatDistance, formatTime } from "../utils/format.js";
+
+const TABS = ["overview", "flags", "users", "live", "logs"];
+
+// Yönetici paneli (sadece role = "admin"). Backend: /api/admin/*, /api/tracking/live
+export default function AdminPage() {
+  const { t } = useTranslation();
+  const [tab, setTab] = useState("overview");
+
+  return (
+    <div className="page page--with-nav">
+      <header className="top-bar">
+        <BackButton />
+        <h1 className="top-bar-title">🛡️ {t("admin.title")}</h1>
+      </header>
+
+      <div className="tabs tabs--scroll" role="tablist">
+        {TABS.map((key) => (
+          <button key={key} type="button" role="tab" aria-selected={tab === key} className="tab"
+            onClick={() => setTab(key)}>
+            {t(`admin.tabs.${key}`)}
+          </button>
+        ))}
+      </div>
+
+      <section className="sheet sheet--flat admin">
+        {tab === "overview" && <Overview />}
+        {tab === "flags" && <Flags />}
+        {tab === "users" && <Users />}
+        {tab === "live" && <Live />}
+        {tab === "logs" && <Logs />}
+      </section>
+
+      <BottomNav />
+    </div>
+  );
+}
+
+// Ortak: yükle / hata / tekrar dene
+function useLoad(loader, deps = []) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  function load() {
+    setLoading(true);
+    setError("");
+    loader()
+      .then(setData)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }
+  useEffect(load, deps);
+  return { data, error, loading, reload: load };
+}
+
+function Status({ loading, error, reload }) {
+  const { t } = useTranslation();
+  if (loading) return <TripCardSkeleton count={2} label={t("common.loading")} />;
+  if (error)
+    return (
+      <>
+        <ErrorBox message={error} />
+        <Button variant="secondary" onClick={reload}>{t("common.retry")}</Button>
+      </>
+    );
+  return null;
+}
+
+function Overview() {
+  const { t } = useTranslation();
+  const { data, error, loading, reload } = useLoad(adminApi.getStats);
+  if (loading || error) return <Status loading={loading} error={error} reload={reload} />;
+  const keys = ["students", "upcoming_rides", "rides_in_progress", "pending_bookings", "open_flags", "suspended_users"];
+  const worker = data.timeoutWorker;
+  return (
+    <>
+      <div className="admin-stats">
+        {keys.map((key) => (
+          <div key={key} className={`stat admin-stat ${key === "open_flags" && data.stats[key] > 0 ? "admin-stat--alert" : ""}`}>
+            <span className="stat-value">{data.stats[key]}</span>
+            <span className="stat-label">{t(`admin.stats.${key}`)}</span>
+          </div>
+        ))}
+      </div>
+      {worker && (
+        <p className="field-hint">
+          ⏱️ {worker.lastError ? t("admin.workerError") : t("admin.workerOk")}
+          {worker.lastRunAt && ` · ${formatTime(worker.lastRunAt)}`}
+        </p>
+      )}
+    </>
+  );
+}
+
+function Flags() {
+  const { t } = useTranslation();
+  const [status, setStatus] = useState("open");
+  const { data, error, loading, reload } = useLoad(() => adminApi.listFlags(status), [status]);
+  const [busy, setBusy] = useState(null);
+
+  async function close(flag, action) {
+    setBusy(flag.id);
+    try {
+      await adminApi.closeFlag(flag.id, action);
+      showToast(t(action === "resolve" ? "admin.flags.resolvedToast" : "admin.flags.dismissedToast"), "success");
+      reload();
+    } catch (err) {
+      showToast(err.message, "error");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <>
+      <div className="chip-row">
+        {["open", "resolved", "dismissed", "all"].map((key) => (
+          <button key={key} type="button" className="chip-button" aria-pressed={status === key}
+            onClick={() => setStatus(key)}>
+            {t(`admin.flags.status.${key}`)}
+          </button>
+        ))}
+      </div>
+      {(loading || error) && <Status loading={loading} error={error} reload={reload} />}
+      {data && !loading && data.length === 0 && <p className="muted-text">{t("admin.flags.empty")}</p>}
+      {data && !loading && (
+        <ul className="admin-list">
+          {data.map((flag) => (
+            <li key={flag.id} className="admin-item">
+              <div className="admin-item-head">
+                <span className="tag tag--error">🚩 {t(`report.reasons.${flag.reason}`)}</span>
+                {flag.open_report_count > 1 && (
+                  <span className="tag tag--star">{t("admin.flags.reportCount", { count: flag.open_report_count })}</span>
+                )}
+                <span className="muted-text">{formatDate(flag.created_at)}</span>
+              </div>
+              {flag.reported_user_name && (
+                <p>
+                  👤 <Link to={`/users/${flag.reported_user_id}`}>{flag.reported_user_name}</Link>
+                  {flag.reported_user_suspended_at && <span className="tag tag--muted"> {t("admin.users.suspended")}</span>}
+                </p>
+              )}
+              {flag.ride_id && (
+                <p>
+                  🚗 <Link to={`/rides/${flag.ride_id}`}>
+                    <bdi>{flag.origin_name}</bdi> {t("trip.arrow")} <bdi>{flag.destination_name}</bdi>
+                  </Link>
+                </p>
+              )}
+              {flag.description && <p className="rate-card-comment">“{flag.description}”</p>}
+              <p className="field-hint">{t("admin.flags.reporter", { name: flag.reporter_name })}</p>
+              {flag.admin_note && <p className="field-hint">📝 {flag.admin_note}</p>}
+              {flag.status === "open" ? (
+                <div className="request-actions">
+                  <button type="button" className="chip-button chip-button--success" disabled={busy === flag.id}
+                    onClick={() => close(flag, "resolve")}>
+                    {t("admin.flags.resolve")}
+                  </button>
+                  <button type="button" className="chip-button" disabled={busy === flag.id}
+                    onClick={() => close(flag, "dismiss")}>
+                    {t("admin.flags.dismiss")}
+                  </button>
+                </div>
+              ) : (
+                <span className="tag tag--muted">{t(`admin.flags.status.${flag.status}`)}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function Users() {
+  const { t } = useTranslation();
+  const [search, setSearch] = useState("");
+  const [query, setQuery] = useState("");
+  const { data, error, loading, reload } = useLoad(() => adminApi.listUsers(query), [query]);
+  const [suspending, setSuspending] = useState(null); // kullanıcı id
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function suspend(user) {
+    if (!reason.trim()) return;
+    setBusy(true);
+    try {
+      await adminApi.suspendUser(user.id, reason.trim());
+      showToast(t("admin.users.suspendedToast"), "success");
+      setSuspending(null);
+      setReason("");
+      reload();
+    } catch (err) {
+      showToast(err.message, "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function unsuspend(user) {
+    setBusy(true);
+    try {
+      await adminApi.unsuspendUser(user.id);
+      showToast(t("admin.users.unsuspendedToast"), "success");
+      reload();
+    } catch (err) {
+      showToast(err.message, "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <form className="admin-search" onSubmit={(e) => { e.preventDefault(); setQuery(search.trim()); }}>
+        <div className="field-box">
+          <input className="field-input" type="search" placeholder={t("admin.users.search")}
+            value={search} onChange={(e) => setSearch(e.target.value)} />
+        </div>
+      </form>
+      {(loading || error) && <Status loading={loading} error={error} reload={reload} />}
+      {data && !loading && (
+        <ul className="admin-list">
+          {data.map((user) => (
+            <li key={user.id} className="admin-item">
+              <div className="admin-item-head">
+                <Link to={`/users/${user.id}`}><strong>{user.full_name}</strong></Link>
+                {user.role === "admin" && <span className="badge badge--admin">{t("profile.admin")}</span>}
+                {user.suspended_at && <span className="tag tag--error">{t("admin.users.suspended")}</span>}
+                {user.open_flags > 0 && <span className="tag tag--star">🚩 {user.open_flags}</span>}
+              </div>
+              <p className="muted-text">{user.student_id} · {user.email}</p>
+              {user.suspension_reason && <p className="field-hint">📝 {user.suspension_reason}</p>}
+              {user.role !== "admin" &&
+                (user.suspended_at ? (
+                  <button type="button" className="chip-button chip-button--success" disabled={busy}
+                    onClick={() => unsuspend(user)}>
+                    {t("admin.users.unsuspend")}
+                  </button>
+                ) : suspending === user.id ? (
+                  <div className="admin-suspend">
+                    <div className="field-box">
+                      <input className="field-input" maxLength={200} autoFocus
+                        placeholder={t("admin.users.reason")} value={reason}
+                        onChange={(e) => setReason(e.target.value)} />
+                    </div>
+                    <div className="request-actions">
+                      <button type="button" className="chip-button" onClick={() => setSuspending(null)}>
+                        {t("profile.cancel")}
+                      </button>
+                      <button type="button" className="chip-button chip-button--danger"
+                        disabled={busy || !reason.trim()} onClick={() => suspend(user)}>
+                        {t("admin.users.suspend")}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button type="button" className="chip-button chip-button--danger"
+                    onClick={() => { setSuspending(user.id); setReason(""); }}>
+                    {t("admin.users.suspend")}
+                  </button>
+                ))}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function Live() {
+  const { t } = useTranslation();
+  const { data, error, loading, reload } = useLoad(adminApi.listLiveRides);
+
+  // 15 sn'de bir tazele
+  useEffect(() => {
+    const timer = setInterval(reload, 15000);
+    return () => clearInterval(timer);
+  }, []);
+
+  if (!data && (loading || error)) return <Status loading={loading} error={error} reload={reload} />;
+  if (data.length === 0) return <p className="muted-text">{t("admin.live.empty")}</p>;
+  return (
+    <ul className="admin-list">
+      {data.map((ride) => (
+        <li key={ride.id} className={`admin-item ${ride.alerts.length ? "admin-item--alert" : ""}`}>
+          <div className="admin-item-head">
+            <Link to={`/rides/${ride.id}`}>
+              <bdi>{ride.origin_name}</bdi> {t("trip.arrow")} <bdi>{ride.destination_name}</bdi>
+            </Link>
+          </div>
+          <p className="muted-text">
+            {ride.driver_name}
+            {ride.car_plate && <span className="plate">{ride.car_plate}</span>}
+            {" · "}{t("admin.live.passengers", { count: ride.passenger_count })}
+          </p>
+          <p className="muted-text">
+            {ride.eta_at && `${t("tracking.eta")}: ${formatTime(ride.eta_at)}`}
+            {ride.remaining_distance_m !== null && ` · ${formatDistance(Number(ride.remaining_distance_m))}`}
+          </p>
+          {ride.alerts.length > 0 && (
+            <div className="pref-chips">
+              {ride.alerts.map((a) => (
+                <span key={a} className="tag tag--error">⚠️ {t(`tracking.alerts.${a}`)}</span>
+              ))}
+            </div>
+          )}
+          {ride.driver_phone && <a href={`tel:${ride.driver_phone}`}>📞 {ride.driver_phone}</a>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Logs() {
+  const { t } = useTranslation();
+  const { data, error, loading, reload } = useLoad(() => adminApi.listAuditLogs("", 100));
+  if (loading || error) return <Status loading={loading} error={error} reload={reload} />;
+  return (
+    <ul className="admin-list admin-logs">
+      {data.map((log) => (
+        <li key={log.id} className="admin-item">
+          <div className="admin-item-head">
+            <code>{log.action_type}</code>
+            <span className="muted-text">{formatDate(log.created_at)} {formatTime(log.created_at)}</span>
+          </div>
+          {log.user_name && <p className="muted-text">{log.user_name} · {log.user_email}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}

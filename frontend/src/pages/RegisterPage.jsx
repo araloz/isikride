@@ -1,0 +1,144 @@
+import { useTranslation } from "react-i18next";
+import { showToast } from "../utils/toast.js";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+import AuthHeader from "../components/AuthHeader.jsx";
+import EmailInput from "../components/EmailInput.jsx";
+import Input from "../components/Input.jsx";
+import Button from "../components/Button.jsx";
+import ErrorBox from "../components/ErrorBox.jsx";
+import { isUniversityEmail, MIN_PASSWORD_LENGTH } from "../utils/validation.js";
+
+// S02 - Kayıt ekranı
+export default function RegisterPage() {
+  const { register } = useAuth();
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  const [form, setForm] = useState({
+    fullName: "",
+    studentNumber: "",
+    email: "",
+    password: ""
+  });
+  const [kvkkAccepted, setKvkkAccepted] = useState(false);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  // Tek fonksiyonla tüm metin alanlarını güncelle (input'un name'ine göre).
+  function handleChange(event) {
+    setForm({ ...form, [event.target.name]: event.target.value });
+  }
+
+  const emailValid = isUniversityEmail(form.email.trim());
+  const passwordShort =
+    form.password.length > 0 && form.password.length < MIN_PASSWORD_LENGTH;
+  // Backend kuralları (routes/auth.js): tüm alanlar zorunlu, şifre en az 8 karakter.
+  const canSubmit =
+    form.fullName.trim() !== "" &&
+    form.studentNumber.trim() !== "" &&
+    emailValid &&
+    form.password.length >= MIN_PASSWORD_LENGTH &&
+    kvkkAccepted;
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (!canSubmit) return;
+    setError("");
+    setSubmitting(true);
+    try {
+      const { emailSent } = await register({
+        fullName: form.fullName.trim(),
+        studentNumber: form.studentNumber.trim(),
+        email: form.email.trim(),
+        password: form.password
+      });
+      showToast(t(emailSent ? "register.successVerify" : "register.successNoMail"), "success");
+      navigate("/", { replace: true });
+    } catch (err) {
+      setError(err.message);
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="page">
+      <AuthHeader subtitle={t("register.subtitle")} />
+
+      <main className="card">
+        <h2 className="card-title">{t("register.title")}</h2>
+
+        <form onSubmit={handleSubmit} noValidate>
+          <ErrorBox message={error} />
+
+          <Input
+            label={t("register.fullName")}
+            id="fullName"
+            name="fullName"
+            icon="☺"
+            autoComplete="name"
+            placeholder={t("register.fullNamePlaceholder")}
+            value={form.fullName}
+            onChange={handleChange}
+            required
+          />
+
+          <Input
+            label={t("register.studentNumber")}
+            id="studentNumber"
+            name="studentNumber"
+            icon="#"
+            placeholder="22SOFT1005"
+            value={form.studentNumber}
+            onChange={handleChange}
+            required
+          />
+
+          <EmailInput
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+          />
+
+          <Input
+            label={t("auth.password")}
+            id="password"
+            name="password"
+            type="password"
+            icon="✱"
+            autoComplete="new-password"
+            placeholder={t("register.passwordPlaceholder", { count: MIN_PASSWORD_LENGTH })}
+            value={form.password}
+            onChange={handleChange}
+            hint={
+              passwordShort
+                ? t("register.passwordShort", { count: MIN_PASSWORD_LENGTH })
+                : t("register.passwordHint", { count: MIN_PASSWORD_LENGTH })
+            }
+            hintType={passwordShort ? "error" : ""}
+            required
+          />
+
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={kvkkAccepted}
+              onChange={(e) => setKvkkAccepted(e.target.checked)}
+            />
+            <span>{t("register.kvkk")}</span>
+          </label>
+
+          <Button type="submit" loading={submitting} disabled={!canSubmit}>
+            {t("register.submit")}
+          </Button>
+        </form>
+
+        <p className="switch-link">
+          {t("register.haveAccount")} <Link to="/login">{t("register.login")}</Link>
+        </p>
+      </main>
+
+      <p className="page-footnote">{t("auth.footnote")}</p>
+    </div>
+  );
+}

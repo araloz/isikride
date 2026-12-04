@@ -1,0 +1,474 @@
+{
+  "common": {
+    "loading": "Yüklənir...",
+    "retry": "Yenidən cəhd et",
+    "submitting": "Göndərilir...",
+    "back": "Geri",
+    "free": "Pulsuz",
+    "postRide": "Elan ver",
+    "backHome": "Ana səhifəyə qayıt",
+    "language": "Dil"
+  },
+  "errors": {
+    "network": "Serverə qoşulmaq olmadı. Bağlantını yoxla.",
+    "unexpected": "Gözlənilməz xəta baş verdi.",
+    "codes": {
+      "AUTH_REQUIRED": "Bunun üçün daxil olmalısan.",
+      "SESSION_INVALID": "Sessiyanın vaxtı bitdi. Yenidən daxil ol.",
+      "PASSWORD_CHANGED": "Şifrən dəyişdiyi üçün sessiya bağlandı. Yeni şifrə ilə daxil ol.",
+      "ACCOUNT_SUSPENDED": "Hesabın dayandırılıb. Adminlərlə əlaqə saxla.",
+      "ADMIN_REQUIRED": "Bu əməliyyat üçün admin icazəsi lazımdır.",
+      "EMAIL_NOT_VERIFIED": "Əvvəlcə Işık e-poçt ünvanını təsdiqlə.",
+      "INVALID_CREDENTIALS": "E-poçt və ya şifrə yanlışdır.",
+      "ACCOUNT_EXISTS": "Bu e-poçt və ya tələbə nömrəsi ilə artıq hesab var.",
+      "EMAIL_DOMAIN_NOT_ALLOWED": "Yalnız @isik.edu.tr və @isikun.edu.tr ünvanları ilə qeydiyyat mümkündür.",
+      "MISSING_FIELDS": "Bütün xanaları doldur.",
+      "SEATS_UNAVAILABLE": "Bu qədər boş yer qalmayıb.",
+      "OWN_RIDE": "Öz elanından yer istəyə bilməzsən.",
+      "RIDE_NOT_BOOKABLE": "Bu səfər artıq yer istəyi qəbul etmir.",
+      "RIDE_ALREADY_DEPARTED": "Bu səfər artıq yola düşüb.",
+      "BOOKING_ALREADY_EXISTS": "Bu səfər üçün artıq gözləyən və ya təsdiqlənmiş istəyin var.",
+      "BOOKING_NOT_PENDING": "Bu istək artıq cavab gözləmir.",
+      "BOOKING_ALREADY_CLOSED": "Bu istək artıq bağlanıb.",
+      "BOOKING_EXPIRED": "Bu istəyə cavab vaxtı bitib.",
+      "BOOKING_NOT_FOUND": "İstək tapılmadı.",
+      "NOT_BOOKING_OWNER": "İstəyi yalnız göndərən ləğv edə bilər.",
+      "NOT_RIDE_OWNER": "Bunu yalnız elanın sahibi edə bilər.",
+      "INVALID_RIDE_STATUS": "Səfərin indiki vəziyyətində bu mümkün deyil.",
+      "RIDE_START_TOO_EARLY": "Səfər ən tez yola düşməyə 30 dəqiqə qalmış başladıla bilər.",
+      "RIDE_NOT_COMPLETED": "Yalnız tamamlanmış səfərlər qiymətləndirilə bilər.",
+      "RIDE_NOT_FOUND": "Səfər tapılmadı.",
+      "RIDE_NOT_IN_PROGRESS": "Məkan yalnız yolda olan səfərlər üçün göndərilə bilər.",
+      "LOCATION_TOO_FREQUENT": "Məkan çox tez-tez göndərilir; bir neçə saniyə gözlə.",
+      "REVIEW_ALREADY_EXISTS": "Bu şəxsi bu səfər üçün artıq qiymətləndirmisən.",
+      "NOT_PARTICIPANT": "Bunu yalnız səfər iştirakçıları edə bilər.",
+      "INVALID_REVIEW_TARGET": "Bu şəxsi bu səfər üçün qiymətləndirə bilməzsən.",
+      "CANNOT_TARGET_SELF": "Bunu öz hesabın üçün edə bilməzsən.",
+      "FLAG_ALREADY_OPEN": "Bu barədə artıq açıq şikayətin var.",
+      "FLAG_ALREADY_CLOSED": "Bu şikayət artıq bağlanıb.",
+      "FLAG_NOT_FOUND": "Şikayət tapılmadı.",
+      "USER_NOT_FOUND": "İstifadəçi tapılmadı.",
+      "USER_ALREADY_SUSPENDED": "Bu istifadəçi artıq dayandırılıb.",
+      "USER_NOT_SUSPENDED": "Bu istifadəçi dayandırılmayıb.",
+      "CANNOT_MANAGE_ADMIN": "Başqa adminin hesabı dayandırıla bilməz.",
+      "RESEND_TOO_SOON": "Yeni e-poçt istəməzdən əvvəl bir az gözlə.",
+      "EMAIL_ALREADY_VERIFIED": "E-poçtun artıq təsdiqlənib.",
+      "EMAIL_SEND_FAILED": "E-poçt indi göndərilə bilmədi. Bir azdan yenidən cəhd et.",
+      "INVALID_OR_EXPIRED_TOKEN": "Keçid etibarsızdır və ya vaxtı bitib.",
+      "INVALID_JSON": "Göndərilən məlumat oxuna bilmədi.",
+      "TOO_MANY_REQUESTS": "Çox cəhd etdin. Bir az gözləyib yenidən yoxla.",
+      "SERVICE_UNAVAILABLE": "Xidmət hazırda əlçatan deyil. Bir azdan yenidən cəhd et.",
+      "ROUTE_NOT_FOUND": "İstənilən ünvan tapılmadı."
+    }
+  },
+  "nav": {
+    "home": "Ana səhifə",
+    "search": "Axtar",
+    "post": "Elan ver",
+    "myRides": "Səfərlərim",
+    "profile": "Profil",
+    "menu": "Əsas menyu"
+  },
+  "server": {
+    "title": "Serverə qoşulmaq mümkün deyil",
+    "generic": "İnternet bağlantını yoxla və ya bir az sonra yenidən cəhd et.",
+    "dbDown": "Server işləyir, amma verilənlər bazasına qoşula bilmir. Bir az sonra yenidən cəhd et.",
+    "serverDown": "Server hazırda cavab vermir. Bağlantını yoxla və ya bir az sonra yenidən cəhd et."
+  },
+  "auth": {
+    "footnote": "Yalnız @isik.edu.tr və @isikun.edu.tr hesabları",
+    "email": "Universitet e-poçtu",
+    "emailValid": "✓ Etibarlı Işık Universiteti ünvanı",
+    "emailInvalid": "⚠ Yalnız @isik.edu.tr və ya @isikun.edu.tr ünvanları qəbul olunur.",
+    "password": "Şifrə"
+  },
+  "login": {
+    "subtitle": "Işık tələbələri üçün kampus səfər paylaşımı",
+    "title": "Yenidən xoş gəldin",
+    "submit": "Daxil ol",
+    "noAccount": "Hesabın yoxdur?",
+    "register": "Qeydiyyatdan keç",
+    "forgot": "Şifrəni unutmusan?",
+    "reason": {
+      "default": "Sessiya bağlandı. Yenidən daxil ol.",
+      "PASSWORD_CHANGED": "Şifrən dəyişdiyi üçün sessiya bağlandı.",
+      "ACCOUNT_SUSPENDED": "Hesabın dayandırılıb. Adminlərlə əlaqə saxla.",
+      "SESSION_INVALID": "Sessiyanın vaxtı bitdi. Yenidən daxil ol."
+    }
+  },
+  "register": {
+    "subtitle": "Bir hesab – istədiyin vaxt sürücü və ya sərnişin ol.",
+    "title": "Hesab yarat",
+    "fullName": "Ad soyad",
+    "fullNamePlaceholder": "Ad Soyad",
+    "studentNumber": "Tələbə nömrəsi",
+    "passwordPlaceholder": "Ən az {{count}} simvol",
+    "passwordHint": "Ən az {{count}} simvol.",
+    "passwordShort": "⚠ Şifrə ən az {{count}} simvol olmalıdır.",
+    "kvkk": "KVKK məxfilik bildirişini oxudum və qəbul edirəm",
+    "submit": "Qeydiyyatdan keç",
+    "haveAccount": "Artıq hesabın var?",
+    "login": "Daxil ol",
+    "successVerify": "Hesabın hazırdır! Işık e-poçtuna təsdiq keçidi göndərdik.",
+    "successNoMail": "Hesabın hazırdır! Təsdiq e-poçtu göndərilə bilmədi; profilindən yenidən istəyə bilərsən."
+  },
+  "home": {
+    "searchPlaceholder": "Hara?",
+    "searchHint": "məs. Kadıköy",
+    "upcoming": "Yaxınlaşan səfərlər",
+    "activeCount": "{{count}} aktiv",
+    "empty": "Hələ səfər yoxdur. İlk elanı sən ver!",
+    "seeDetail": "Ətraflı bax",
+    "greeting": "Salam {{name}}! 👋",
+    "greetingSub": "Bu gün kiminlə yol yoldaşı olursan?"
+  },
+  "search": {
+    "title": "Səfər axtar",
+    "from": "Haradan",
+    "to": "Haraya",
+    "fromPlaceholder": "məs. Şile Kampusu",
+    "toPlaceholder": "məs. Kadıköy",
+    "swap": "⇅ Yerini dəyiş",
+    "quickPick": "Sürətli seçim",
+    "results": "Nəticələr",
+    "resultCount": "{{count}} səfər",
+    "empty": "Axtarışına uyğun yaxınlaşan səfər tapılmadı.",
+    "submit": "Axtar",
+    "allUpcoming": "Bütün yaxınlaşan səfərlər",
+    "emptyFor": "“{{query}}” üçün yaxınlaşan səfər tapılmadı.",
+    "clear": "Axtarışı təmizlə",
+    "postInstead": "Bu marşrutda sən elan ver",
+    "moreFilters": "Daha çox filtr",
+    "hideFilters": "Filtrləri gizlət",
+    "date": "Tarix",
+    "timeFrom": "Ən tez",
+    "timeTo": "Ən gec",
+    "seats": "Neçə nəfər?",
+    "minRating": "Sürücü reytinqi",
+    "anyRating": "Fərq etmir",
+    "radius": "Yaxınlıq",
+    "radiusKm": "{{km}} km daxilində",
+    "sort": "Sırala",
+    "sortBy": {
+      "departure": "Yola düşmə vaxtı",
+      "rating": "Sürücü reytinqi",
+      "seats": "Boş yer"
+    },
+    "loadMore": "Daha çox göstər",
+    "distanceKm": "{{km}} km uzaqda",
+    "placeNotFound": "“{{places}}” xəritədə tapılmadı; axtarışa daxil edilmədi."
+  },
+  "myRides": {
+    "title": "Səfərlərim",
+    "upcoming": "Yaxınlaşan elanlarım",
+    "empty": "Yaxınlaşan elanın yoxdur.",
+    "joined": "Qoşulduğum səfərlər",
+    "joinedEmpty": "Hələ heç bir səfərə qoşulmamısan.",
+    "tabDriver": "Elanlarım",
+    "tabPassenger": "Qoşulduqlarım",
+    "past": "Keçmiş elanlarım"
+  },
+  "status": {
+    "cancelled": "Ləğv edildi",
+    "done": "Tamamlandı",
+    "inProgress": "Yoldadır",
+    "full": "Dolu",
+    "departed": "Çıxış vaxtı keçib",
+    "seatsLeft": "{{count}} yer qalıb",
+    "seatsOf": "{{available}} / {{total}} yer boşdur"
+  },
+  "trip": {
+    "new": "Yeni",
+    "newDriver": "Yeni sürücü",
+    "arrow": "→"
+  },
+  "detail": {
+    "loading": "Səfər yüklənir...",
+    "notFound": "Səfər tapılmadı",
+    "origin": "Çıxış",
+    "stop": "Ara dayanacaq",
+    "destination": "Çatış",
+    "note": "Qeyd:",
+    "createdAt": "Elan tarixi:",
+    "price": "Qiymət:",
+    "priceText": "pulsuz / nağd bölüşülür (tətbiqdaxili ödəniş yoxdur)",
+    "requestSeat": "Yer istə",
+    "plateHidden": "Nömrə istəyin təsdiqlənəndə görünür."
+  },
+  "post": {
+    "title": "Səfər elanı ver",
+    "from": "Haradan",
+    "to": "Haraya",
+    "stop": "Ara dayanacaq {{n}}",
+    "addStop": "+ Ara dayanacaq əlavə et",
+    "date": "Tarix",
+    "time": "Çıxış saatı",
+    "pastTime": "⚠ Keçmiş saat seçmisən. Zəhmət olmasa sonrakı vaxt seç.",
+    "seats": "Boş yer",
+    "notes": "Qeyd (avtomobil məlumatı və s.)",
+    "notesPlaceholder": "məs. Boz Renault Clio · 34 ABC 123",
+    "preview": "Marşrut önizləməsi",
+    "bookingWarning": "⚠ Yer sorğularına {{minutes}} dəqiqə ərzində cavab verməlisən.",
+    "submit": "Elanı yayımla",
+    "requiredHint": "Haradan, Haraya, tarix və saat məcburidir. Əlavə etdiyin dayanacaqları da seçməlisən.",
+    "success": "Elanın yayımlandı!"
+  },
+  "place": {
+    "remove": "Sil",
+    "pickedOnMap": "Xəritədən seçildi",
+    "choosePreset": "Hazır nöqtə seç...",
+    "closeMap": "Xəritəni bağla",
+    "pickOnMap": "Xəritədən seç",
+    "tapHint": "Xəritədə istədiyin nöqtəyə toxun.",
+    "nameLabel": "{{label}} adı"
+  },
+  "stepper": {
+    "decrease": "Azalt",
+    "increase": "Artır"
+  },
+  "profile": {
+    "verified": "✓ Təsdiqlənmiş tələbə",
+    "admin": "Administrator",
+    "rating": "Reytinq",
+    "noRating": "Hələ reytinq yoxdur",
+    "memberSince": "Üzvlük tarixi",
+    "logout": "Çıxış et",
+    "loggedOut": "Çıxış edildi",
+    "prefs": {
+      "noSmoking": "Siqaret çəkilmir",
+      "music": "Musiqi açıq",
+      "chatty": "Söhbəti sevirəm",
+      "quiet": "Sakit səfər",
+      "pets": "Ev heyvanı olar",
+      "luggage": "Baqaj yeri var",
+      "iqosOk": "Avtomobildə siqaret yoxdur, IQOS olar",
+      "petAllergy": "Ev heyvanlarına allergiyam var"
+    },
+    "about": "Haqqımda",
+    "aboutPlaceholder": "Özün haqqında bir az yaz: ixtisasın, adətən hara gedib-gəldiyin...",
+    "noAbout": "Hələ heç nə yazmamısan. Yol yoldaşların səni tanısın!",
+    "edit": "Redaktə et",
+    "save": "Yadda saxla",
+    "cancel": "İmtina",
+    "saved": "Profilin yeniləndi",
+    "saveFailed": "Yadda saxlamaq olmadı, brauzer yaddaşı dolu ola bilər",
+    "photoChange": "Şəkli dəyiş",
+    "photoRemove": "Şəkli sil",
+    "photoUpdated": "Şəklin yeniləndi",
+    "photoInvalid": "Bu fayl şəkil deyil",
+    "preferences": "Səfər tərcihlərim",
+    "car": "Avtomobilim",
+    "carModel": "Marka / model",
+    "carColor": "Rəng",
+    "carPlate": "Nömrə",
+    "noCar": "Avtomobil məlumatı əlavə edilməyib.",
+    "nextRide": "Növbəti səfərim",
+    "noNextRide": "Yaxınlaşan elanın yoxdur.",
+    "notVerified": "✉ E-poçt təsdiqlənməyib",
+    "reviewCount": "{{count}} rəy",
+    "ridesAsDriver": "Sürücü kimi",
+    "ridesAsPassenger": "Sərnişin kimi",
+    "phone": "Telefon",
+    "phoneHint": "Yalnız adminlər təcili halda görə bilər.",
+    "phoneInvalid": "Düzgün mobil nömrə yaz (məs. 0532 123 45 67).",
+    "plateHint": "Nömrən yalnız təsdiqlədiyin sərnişinlərə görünür.",
+    "plateInvalid": "Düzgün nömrə yaz (məs. 34 ABC 123).",
+    "plateVisibility": "Nömrən yalnız təsdiqlədiyin sərnişinlərə görünür.",
+    "photoLocalNote": "Profil şəkli hələlik yalnız bu cihazda saxlanılır."
+  },
+  "date": {
+    "today": "Bu gün",
+    "tomorrow": "Sabah"
+  },
+  "map": {
+    "attribution": "iştirakçıları"
+  },
+  "booking": {
+    "status": {
+      "pending": "Təsdiq gözləyir",
+      "rejected": "Rədd edildi",
+      "confirmed": "Təsdiqləndi",
+      "timeout_cancelled": "Vaxtı bitdi",
+      "cancelled_by_user": "Ləğv edildi",
+      "ride_cancelled": "Səfər ləğv edildi"
+    },
+    "seatsToRequest": "Neçə yer?",
+    "sent": "Yer sorğun göndərildi!",
+    "yourRequest": "Sorğun",
+    "cancel": "Sorğunu ləğv et",
+    "cancelledToast": "Sorğun ləğv edildi",
+    "requestsTitle": "Yer sorğuları",
+    "noRequests": "Hələ sorğu yoxdur.",
+    "accept": "Təsdiqlə",
+    "reject": "Rədd et",
+    "acceptedToast": "Sorğu təsdiqləndi",
+    "rejectedToast": "Sorğu rədd edildi",
+    "seatsCount": "{{count}} yer",
+    "previous": {
+      "rejected": "Əvvəlki istəyin rədd edildi.",
+      "timeout_cancelled": "Sürücü əvvəlki istəyinə vaxtında cavab vermədi.",
+      "ride_cancelled": "Sürücü bu səfəri ləğv etdi."
+    },
+    "timeLeft": "Sürücünün cavabı üçün {{count}} dəq qalıb",
+    "answerWithin": "Cavab üçün {{count}} dəq qalıb",
+    "expiring": "Vaxt bitir...",
+    "confirmedHint": "Əla! Yola düşmə vaxtı görüş nöqtəsində ol. Nömrə yuxarıdadır.",
+    "confirmedSeats": "{{count}} yer təsdiqləndi",
+    "pendingCount": "{{count}} istək gözləyir",
+    "addDetails": "Görüş nöqtəsi / qeyd əlavə et",
+    "pickupPoint": "Görüş nöqtəsi",
+    "pickupPlaceholder": "məs. Ümraniye metro çıxışı",
+    "noteToDriver": "Sürücüyə qeyd",
+    "notePlaceholder": "məs. Kiçik çamadanım var",
+    "holdHint": "Yer istədiyin anda ayrılır; sürücü 30 dəqiqə ərzində cavab verməsə, istək ləğv olunur."
+  },
+  "rating": {
+    "title": "Qiymət ver",
+    "rateDriver": "Sürücünü qiymətləndir",
+    "ratePassengers": "Sərnişinlərini qiymətləndir",
+    "commentPlaceholder": "İstəsən qısa şərh yaz...",
+    "submit": "Qiyməti göndər",
+    "thanks": "Təşəkkürlər, qiymətin qeydə alındı!",
+    "yourRating": "Verdiyin qiymət:",
+    "starLabel": "{{count}} ulduz",
+    "rateNow": "Qiymət ver",
+    "pendingTitle": "Qiymət gözləyənlər",
+    "role": {
+      "driver": "Sürücü",
+      "passenger": "Sərnişin"
+    },
+    "tags": {
+      "punctual": "Dəqiq",
+      "safe_driving": "Təhlükəsiz sürüş",
+      "friendly": "Mehriban",
+      "clean_car": "Təmiz maşın",
+      "good_route": "Yaxşı marşrut",
+      "respectful": "Hörmətli"
+    }
+  },
+  "forgot": {
+    "title": "Şifrəni unutmusan",
+    "subtitle": "Narahat olma, birlikdə həll edək.",
+    "hint": "Işık e-poçtunu yaz; şifrəni yeniləmək üçün keçid göndərək.",
+    "submit": "Keçid göndər",
+    "sent": "Bu ünvan qeydiyyatdadırsa, bir neçə dəqiqəyə keçid gələcək. Spam qovluğunu da yoxla.",
+    "backToLogin": "Girişə qayıt"
+  },
+  "verify": {
+    "banner": "{{email}} ünvanını təsdiqlə — elan vermək və yer istəmək üçün lazımdır.",
+    "resend": "Yenidən göndər",
+    "check": "Təsdiqlədim",
+    "resent": "Təsdiq e-poçtu yenidən göndərildi.",
+    "done": "Təşəkkürlər, e-poçtun təsdiqləndi!",
+    "notYet": "Hələ təsdiqlənməyib. E-poçtdakı keçidə kliklədin?",
+    "neededToBook": "Yer istəmək üçün əvvəlcə Işık e-poçtunu təsdiqlə.",
+    "neededToPost": "Elan vermək üçün əvvəlcə Işık e-poçtunu təsdiqlə.",
+    "goVerify": "Profilimə keç"
+  },
+  "rideActions": {
+    "start": "Səfəri başlat",
+    "finish": "Səfəri bitir",
+    "cancel": "Elanı ləğv et",
+    "cancelYes": "Bəli, ləğv et",
+    "back": "Geri",
+    "startHint": "Yola düşməyə {{minutes}} dəqiqə qalmış başlada bilərsən.",
+    "confirmCancel": "Ləğv etsən, bütün gözləyən və təsdiqlənmiş istəklər ləğv olunacaq. Əminsən?",
+    "confirmStart": "{{count}} istək hələ gözləyir; başlatsan rədd ediləcək. Davam edək?",
+    "done": {
+      "start": "Yaxşı yol! 🚗",
+      "finish": "Səfər tamamlandı. Yol yoldaşlarını qiymətləndirməyi unutma ⭐",
+      "cancel": "Elan ləğv edildi."
+    }
+  },
+  "tracking": {
+    "title": "Canlı izləmə",
+    "eta": "Təxmini çatma",
+    "remaining": "Qalan yol",
+    "waiting": "Sürücünün məkanı gözlənilir...",
+    "startSharing": "Məkanımı paylaş",
+    "stopSharing": "Paylaşımı dayandır",
+    "sharing": "Məkanın sərnişinlərlə paylaşılır",
+    "alerts": {
+      "off_route": "Marşrutdan çıxdı",
+      "long_stop": "Uzun müddətdir dayanıb",
+      "signal_lost": "Siqnal yoxdur"
+    },
+    "geoErrors": {
+      "denied": "Məkan icazəsi verilmədi. Brauzer ayarlarından icazə ver.",
+      "unavailable": "Məkan alınmadı.",
+      "unsupported": "Bu cihaz məkan paylaşımını dəstəkləmir."
+    }
+  },
+  "report": {
+    "open": "Problem bildir",
+    "title": "Problem bildir",
+    "hint": "Şikayətin yalnız adminlərə gedir; qarşı tərəf görmür.",
+    "reason": "Səbəb",
+    "reasons": {
+      "unsafe_driving": "Təhlükəli sürüş",
+      "no_show": "Gəlmədi",
+      "harassment": "Təqib / narahatedici davranış",
+      "fake_profile": "Saxta profil",
+      "other": "Digər"
+    },
+    "descriptionPlaceholder": "Nə baş verdi? (istəyə bağlı)",
+    "submit": "Göndər",
+    "sent": "Şikayətin adminlərə göndərildi.",
+    "sentNote": "Şikayət alındı. Təşəkkürlər!"
+  },
+  "publicProfile": {
+    "memberSince": "{{date}} tarixindən üzv",
+    "noAbout": "Hələ özü haqqında yazmayıb.",
+    "reviews": "Haqqında yazılanlar",
+    "noReviews": "Hələ rəy yoxdur.",
+    "notFound": "İstifadəçi tapılmadı"
+  },
+  "admin": {
+    "title": "Admin paneli",
+    "tabs": {
+      "overview": "Xülasə",
+      "flags": "Şikayətlər",
+      "users": "İstifadəçilər",
+      "live": "Canlı",
+      "logs": "Qeydlər"
+    },
+    "stats": {
+      "students": "Tələbə",
+      "upcoming_rides": "Yaxınlaşan elan",
+      "rides_in_progress": "Yolda",
+      "pending_bookings": "Gözləyən istək",
+      "open_flags": "Açıq şikayət",
+      "suspended_users": "Dayandırılmış hesab"
+    },
+    "workerOk": "Vaxt aşımı tapşırığı işləyir",
+    "workerError": "Vaxt aşımı tapşırığında xəta var",
+    "flags": {
+      "status": {
+        "open": "Açıq",
+        "resolved": "Həll edildi",
+        "dismissed": "Etibarsız",
+        "all": "Hamısı"
+      },
+      "resolve": "Həll edildi",
+      "dismiss": "Etibarsız say",
+      "resolvedToast": "Şikayət həll edildi.",
+      "dismissedToast": "Şikayət etibarsız sayıldı.",
+      "empty": "Bu siyahıda şikayət yoxdur.",
+      "reportCount": "{{count}} açıq şikayət",
+      "reporter": "Bildirən: {{name}}"
+    },
+    "users": {
+      "search": "Ad və ya e-poçt axtar",
+      "suspend": "Dayandır",
+      "unsuspend": "Bərpa et",
+      "suspended": "Dayandırılıb",
+      "reason": "Dayandırma səbəbi",
+      "suspendedToast": "İstifadəçi dayandırıldı.",
+      "unsuspendedToast": "İstifadəçi bərpa edildi."
+    },
+    "live": {
+      "empty": "Hazırda yolda səfər yoxdur.",
+      "passengers": "{{count}} sərnişin"
+    }
+  }
+}

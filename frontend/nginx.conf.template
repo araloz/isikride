@@ -1,0 +1,30 @@
+server {
+  listen 80;
+  server_name _;
+  root /usr/share/nginx/html;
+  index index.html;
+
+  # Backend istekleri: tarayıcı /api/... ister, nginx backend'e iletir.
+  # (Backend'de CORS olmadığı için aynı adresten sunmak gerekiyor.)
+  location /api/ {
+    proxy_pass ${BACKEND_URL};
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+
+  # Build'deki dosya adları içerik hash'i taşıdığı için uzun süre önbelleğe alınabilir.
+  location /assets/ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+    try_files $uri =404;
+  }
+
+  # React Router: /rides/123 gibi adresler yenilenince de index.html dönsün.
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+
+  gzip on;
+  gzip_types text/css application/javascript application/json image/svg+xml;
+}

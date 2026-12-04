@@ -1,0 +1,474 @@
+{
+  "common": {
+    "loading": "جارٍ التحميل...",
+    "retry": "حاول مرة أخرى",
+    "submitting": "جارٍ الإرسال...",
+    "back": "رجوع",
+    "free": "مجاني",
+    "postRide": "أضف رحلة",
+    "backHome": "العودة إلى الرئيسية",
+    "language": "اللغة"
+  },
+  "errors": {
+    "network": "تعذّر الوصول إلى الخادم. تحقّق من اتصالك.",
+    "unexpected": "حدث خطأ غير متوقع.",
+    "codes": {
+      "AUTH_REQUIRED": "سجّل الدخول للقيام بذلك.",
+      "SESSION_INVALID": "انتهت جلستك. سجّل الدخول مرة أخرى.",
+      "PASSWORD_CHANGED": "تم تغيير كلمة المرور فتم تسجيل خروجك. سجّل الدخول بكلمة المرور الجديدة.",
+      "ACCOUNT_SUSPENDED": "تم تعليق حسابك. تواصل مع المشرفين.",
+      "ADMIN_REQUIRED": "هذا الإجراء يتطلب صلاحيات المشرف.",
+      "EMAIL_NOT_VERIFIED": "أكّد بريدك الجامعي في Işık أولاً.",
+      "INVALID_CREDENTIALS": "البريد أو كلمة المرور غير صحيحة.",
+      "ACCOUNT_EXISTS": "يوجد حساب بهذا البريد أو الرقم الجامعي.",
+      "EMAIL_DOMAIN_NOT_ALLOWED": "التسجيل متاح فقط بعناوين ‎@isik.edu.tr و ‎@isikun.edu.tr.",
+      "MISSING_FIELDS": "يرجى تعبئة جميع الحقول.",
+      "SEATS_UNAVAILABLE": "لم يعد هناك هذا العدد من المقاعد الشاغرة.",
+      "OWN_RIDE": "لا يمكنك طلب مقعد في رحلتك.",
+      "RIDE_NOT_BOOKABLE": "هذه الرحلة لم تعد تقبل الطلبات.",
+      "RIDE_ALREADY_DEPARTED": "انطلقت هذه الرحلة بالفعل.",
+      "BOOKING_ALREADY_EXISTS": "لديك طلب معلّق أو مؤكد لهذه الرحلة.",
+      "BOOKING_NOT_PENDING": "هذا الطلب لم يعد بانتظار الرد.",
+      "BOOKING_ALREADY_CLOSED": "هذا الطلب مغلق بالفعل.",
+      "BOOKING_EXPIRED": "انتهت مهلة الرد على هذا الطلب.",
+      "BOOKING_NOT_FOUND": "الطلب غير موجود.",
+      "NOT_BOOKING_OWNER": "يمكن لمرسل الطلب فقط إلغاؤه.",
+      "NOT_RIDE_OWNER": "يمكن لسائق الرحلة فقط القيام بذلك.",
+      "INVALID_RIDE_STATUS": "لا يمكن ذلك في حالة الرحلة الحالية.",
+      "RIDE_START_TOO_EARLY": "يمكن بدء الرحلة قبل موعد الانطلاق بـ 30 دقيقة كحد أقصى.",
+      "RIDE_NOT_COMPLETED": "يمكن تقييم الرحلات المكتملة فقط.",
+      "RIDE_NOT_FOUND": "الرحلة غير موجودة.",
+      "RIDE_NOT_IN_PROGRESS": "يمكن مشاركة الموقع فقط أثناء الرحلة.",
+      "LOCATION_TOO_FREQUENT": "يتم إرسال الموقع بكثرة؛ انتظر بضع ثوانٍ.",
+      "REVIEW_ALREADY_EXISTS": "لقد قيّمت هذا الشخص في هذه الرحلة مسبقاً.",
+      "NOT_PARTICIPANT": "يمكن للمشاركين في الرحلة فقط القيام بذلك.",
+      "INVALID_REVIEW_TARGET": "لا يمكنك تقييم هذا الشخص في هذه الرحلة.",
+      "CANNOT_TARGET_SELF": "لا يمكنك القيام بذلك على حسابك.",
+      "FLAG_ALREADY_OPEN": "لديك بلاغ مفتوح حول هذا الأمر.",
+      "FLAG_ALREADY_CLOSED": "هذا البلاغ مغلق بالفعل.",
+      "FLAG_NOT_FOUND": "البلاغ غير موجود.",
+      "USER_NOT_FOUND": "المستخدم غير موجود.",
+      "USER_ALREADY_SUSPENDED": "هذا المستخدم معلّق بالفعل.",
+      "USER_NOT_SUSPENDED": "هذا المستخدم غير معلّق.",
+      "CANNOT_MANAGE_ADMIN": "لا يمكن تعليق حساب مشرف آخر.",
+      "RESEND_TOO_SOON": "انتظر قليلاً قبل طلب رسالة جديدة.",
+      "EMAIL_ALREADY_VERIFIED": "بريدك مؤكد بالفعل.",
+      "EMAIL_SEND_FAILED": "تعذّر إرسال البريد الآن. حاول بعد قليل.",
+      "INVALID_OR_EXPIRED_TOKEN": "الرابط غير صالح أو منتهي الصلاحية.",
+      "INVALID_JSON": "تعذّرت قراءة البيانات المرسلة.",
+      "TOO_MANY_REQUESTS": "محاولات كثيرة. انتظر قليلاً ثم حاول مجدداً.",
+      "SERVICE_UNAVAILABLE": "الخدمة غير متاحة الآن. حاول بعد قليل.",
+      "ROUTE_NOT_FOUND": "العنوان المطلوب غير موجود."
+    }
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "search": "بحث",
+    "post": "أضف",
+    "myRides": "رحلاتي",
+    "profile": "الملف الشخصي",
+    "menu": "القائمة الرئيسية"
+  },
+  "server": {
+    "title": "لا يمكن الوصول إلى الخادم",
+    "generic": "تحقّق من اتصالك بالإنترنت أو حاول بعد قليل.",
+    "dbDown": "الخادم يعمل لكنه لا يستطيع الاتصال بقاعدة البيانات. حاول بعد قليل.",
+    "serverDown": "الخادم لا يستجيب الآن. تحقّق من اتصالك أو حاول بعد قليل."
+  },
+  "auth": {
+    "footnote": "حسابات ‎@isik.edu.tr و ‎@isikun.edu.tr فقط",
+    "email": "البريد الجامعي",
+    "emailValid": "✓ عنوان صالح لجامعة إشق",
+    "emailInvalid": "⚠ تُقبل فقط عناوين ‎@isik.edu.tr أو ‎@isikun.edu.tr.",
+    "password": "كلمة المرور"
+  },
+  "login": {
+    "subtitle": "مشاركة الرحلات في الحرم الجامعي لطلاب جامعة إشق",
+    "title": "مرحبًا بعودتك",
+    "submit": "تسجيل الدخول",
+    "noAccount": "ليس لديك حساب؟",
+    "register": "أنشئ حسابًا",
+    "forgot": "نسيت كلمة المرور؟",
+    "reason": {
+      "default": "تم تسجيل خروجك. سجّل الدخول مجدداً.",
+      "PASSWORD_CHANGED": "تم تغيير كلمة المرور فتم تسجيل خروجك.",
+      "ACCOUNT_SUSPENDED": "تم تعليق حسابك. تواصل مع المشرفين.",
+      "SESSION_INVALID": "انتهت جلستك. سجّل الدخول مجدداً."
+    }
+  },
+  "register": {
+    "subtitle": "حساب واحد – كن سائقًا أو راكبًا متى شئت.",
+    "title": "إنشاء حساب",
+    "fullName": "الاسم الكامل",
+    "fullNamePlaceholder": "الاسم واللقب",
+    "studentNumber": "الرقم الجامعي",
+    "passwordPlaceholder": "{{count}} أحرف على الأقل",
+    "passwordHint": "{{count}} أحرف على الأقل.",
+    "passwordShort": "⚠ يجب أن تتكون كلمة المرور من {{count}} أحرف على الأقل.",
+    "kvkk": "قرأت إشعار الخصوصية (KVKK) وأوافق عليه",
+    "submit": "إنشاء حساب",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "login": "سجّل الدخول",
+    "successVerify": "حسابك جاهز! أرسلنا رابط تأكيد إلى بريدك في Işık.",
+    "successNoMail": "حسابك جاهز! تعذّر إرسال بريد التأكيد؛ يمكنك طلبه مجدداً من ملفك الشخصي."
+  },
+  "home": {
+    "searchPlaceholder": "إلى أين؟",
+    "searchHint": "مثال: كاديكوي",
+    "upcoming": "الرحلات القادمة",
+    "activeCount": "{{count}} متاحة",
+    "empty": "لا توجد رحلات بعد. كن أول من يضيف رحلة!",
+    "seeDetail": "عرض التفاصيل",
+    "greeting": "مرحبًا {{name}}! 👋",
+    "greetingSub": "مع من سترافق اليوم؟"
+  },
+  "search": {
+    "title": "ابحث عن رحلة",
+    "from": "من",
+    "to": "إلى",
+    "fromPlaceholder": "مثال: حرم شيلة",
+    "toPlaceholder": "مثال: كاديكوي",
+    "swap": "⇅ تبديل",
+    "quickPick": "اختيار سريع",
+    "results": "النتائج",
+    "resultCount": "{{count}} رحلة",
+    "empty": "لا توجد رحلات قادمة تطابق بحثك.",
+    "submit": "بحث",
+    "allUpcoming": "كل الرحلات القادمة",
+    "emptyFor": "لم يتم العثور على رحلات قادمة لـ «{{query}}».",
+    "clear": "مسح البحث",
+    "postInstead": "أضف رحلة على هذا المسار",
+    "moreFilters": "مزيد من الفلاتر",
+    "hideFilters": "إخفاء الفلاتر",
+    "date": "التاريخ",
+    "timeFrom": "الأبكر",
+    "timeTo": "الأقصى",
+    "seats": "كم شخصاً؟",
+    "minRating": "تقييم السائق",
+    "anyRating": "أي تقييم",
+    "radius": "القرب",
+    "radiusKm": "ضمن {{km}} كم",
+    "sort": "الترتيب",
+    "sortBy": {
+      "departure": "وقت الانطلاق",
+      "rating": "تقييم السائق",
+      "seats": "المقاعد الشاغرة"
+    },
+    "loadMore": "عرض المزيد",
+    "distanceKm": "على بعد {{km}} كم",
+    "placeNotFound": "لم يُعثر على «{{places}}» في الخريطة؛ لم يُحتسب في البحث."
+  },
+  "myRides": {
+    "title": "رحلاتي",
+    "upcoming": "رحلاتي القادمة",
+    "empty": "ليست لديك رحلات قادمة.",
+    "joined": "الرحلات التي انضممت إليها",
+    "joinedEmpty": "لم تنضم إلى أي رحلة بعد.",
+    "tabDriver": "إعلاناتي",
+    "tabPassenger": "انضممت إليها",
+    "past": "رحلاتي السابقة"
+  },
+  "status": {
+    "cancelled": "أُلغيت",
+    "done": "اكتملت",
+    "inProgress": "في الطريق",
+    "full": "ممتلئة",
+    "departed": "فات موعد الانطلاق",
+    "seatsLeft": "متبقٍ {{count}} مقاعد",
+    "seatsOf": "{{available}} / {{total}} مقاعد فارغة"
+  },
+  "trip": {
+    "new": "جديد",
+    "newDriver": "سائق جديد",
+    "arrow": "→"
+  },
+  "detail": {
+    "loading": "جارٍ تحميل الرحلة...",
+    "notFound": "الرحلة غير موجودة",
+    "origin": "الانطلاق",
+    "stop": "محطة",
+    "destination": "الوصول",
+    "note": "ملاحظة:",
+    "createdAt": "تاريخ النشر:",
+    "price": "السعر:",
+    "priceText": "مجاني / تقاسم نقدي (لا دفع داخل التطبيق)",
+    "requestSeat": "اطلب مقعدًا",
+    "plateHidden": "تظهر اللوحة بعد تأكيد طلبك."
+  },
+  "post": {
+    "title": "أضف رحلة",
+    "from": "من",
+    "to": "إلى",
+    "stop": "محطة {{n}}",
+    "addStop": "+ أضف محطة",
+    "date": "التاريخ",
+    "time": "وقت الانطلاق",
+    "pastTime": "⚠ هذا الوقت في الماضي. اختر وقتًا لاحقًا.",
+    "seats": "المقاعد الفارغة",
+    "notes": "ملاحظة (معلومات السيارة وغيرها)",
+    "notesPlaceholder": "مثال: رينو كليو رمادية · 34 ABC 123",
+    "preview": "معاينة المسار",
+    "bookingWarning": "⚠ يجب أن ترد على طلبات المقاعد خلال {{minutes}} دقيقة.",
+    "submit": "نشر الرحلة",
+    "requiredHint": "حقول من وإلى والتاريخ والوقت مطلوبة. ويجب تحديد المحطات التي تضيفها أيضًا.",
+    "success": "تم نشر رحلتك!"
+  },
+  "place": {
+    "remove": "حذف",
+    "pickedOnMap": "محدد على الخريطة",
+    "choosePreset": "اختر مكانًا...",
+    "closeMap": "إغلاق الخريطة",
+    "pickOnMap": "اختر من الخريطة",
+    "tapHint": "اضغط على أي نقطة في الخريطة.",
+    "nameLabel": "اسم {{label}}"
+  },
+  "stepper": {
+    "decrease": "إنقاص",
+    "increase": "زيادة"
+  },
+  "profile": {
+    "verified": "✓ طالب موثَّق",
+    "admin": "مسؤول",
+    "rating": "التقييم",
+    "noRating": "لا يوجد تقييم بعد",
+    "memberSince": "عضو منذ",
+    "logout": "تسجيل الخروج",
+    "loggedOut": "تم تسجيل الخروج",
+    "prefs": {
+      "noSmoking": "ممنوع التدخين",
+      "music": "موسيقى",
+      "chatty": "أحب الحديث",
+      "quiet": "رحلة هادئة",
+      "pets": "يُسمح بالحيوانات الأليفة",
+      "luggage": "مكان للأمتعة",
+      "iqosOk": "لا تدخين في السيارة، IQOS مسموح",
+      "petAllergy": "لدي حساسية من الحيوانات الأليفة"
+    },
+    "about": "نبذة عني",
+    "aboutPlaceholder": "عرّف بنفسك قليلًا: تخصصك، ووجهاتك المعتادة...",
+    "noAbout": "لم تكتب شيئًا بعد. دع رفاق الطريق يتعرفون عليك!",
+    "edit": "تعديل",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "saved": "تم تحديث ملفك",
+    "saveFailed": "تعذّر الحفظ، قد تكون ذاكرة المتصفح ممتلئة",
+    "photoChange": "تغيير الصورة",
+    "photoRemove": "إزالة الصورة",
+    "photoUpdated": "تم تحديث صورتك",
+    "photoInvalid": "هذا الملف ليس صورة",
+    "preferences": "تفضيلات الرحلة",
+    "car": "سيارتي",
+    "carModel": "الماركة / الطراز",
+    "carColor": "اللون",
+    "carPlate": "اللوحة",
+    "noCar": "لم تُضف معلومات السيارة.",
+    "nextRide": "رحلتي القادمة",
+    "noNextRide": "ليست لديك رحلات قادمة.",
+    "notVerified": "✉ البريد غير مؤكد",
+    "reviewCount": "{{count}} تقييم",
+    "ridesAsDriver": "كسائق",
+    "ridesAsPassenger": "كراكب",
+    "phone": "الهاتف",
+    "phoneHint": "يراه المشرفون فقط في الحالات الطارئة.",
+    "phoneInvalid": "اكتب رقم جوال صالحاً (مثلاً 0532 123 45 67).",
+    "plateHint": "لوحة سيارتك تظهر فقط للركاب الذين توافق عليهم.",
+    "plateInvalid": "اكتب لوحة صالحة (مثلاً 34 ABC 123).",
+    "plateVisibility": "لوحة سيارتك تظهر فقط للركاب الذين توافق عليهم.",
+    "photoLocalNote": "صورة ملفك محفوظة على هذا الجهاز فقط حالياً."
+  },
+  "date": {
+    "today": "اليوم",
+    "tomorrow": "غدًا"
+  },
+  "map": {
+    "attribution": "المساهمون"
+  },
+  "booking": {
+    "status": {
+      "pending": "بانتظار الموافقة",
+      "rejected": "مرفوض",
+      "confirmed": "مؤكد",
+      "timeout_cancelled": "انتهت المهلة",
+      "cancelled_by_user": "ملغى",
+      "ride_cancelled": "أُلغيت الرحلة"
+    },
+    "seatsToRequest": "كم مقعدًا؟",
+    "sent": "تم إرسال طلب المقعد!",
+    "yourRequest": "طلبك",
+    "cancel": "إلغاء الطلب",
+    "cancelledToast": "تم إلغاء طلبك",
+    "requestsTitle": "طلبات المقاعد",
+    "noRequests": "لا توجد طلبات بعد.",
+    "accept": "موافقة",
+    "reject": "رفض",
+    "acceptedToast": "تمت الموافقة على الطلب",
+    "rejectedToast": "تم رفض الطلب",
+    "seatsCount": "{{count}} مقاعد",
+    "previous": {
+      "rejected": "تم رفض طلبك السابق.",
+      "timeout_cancelled": "لم يرد السائق على طلبك السابق في الوقت المحدد.",
+      "ride_cancelled": "ألغى السائق هذه الرحلة."
+    },
+    "timeLeft": "متبقٍّ {{count}} دقيقة لرد السائق",
+    "answerWithin": "متبقٍّ {{count}} دقيقة للرد",
+    "expiring": "المهلة تنتهي...",
+    "confirmedHint": "رائع! كن في نقطة اللقاء في موعد الانطلاق. رقم اللوحة في الأعلى.",
+    "confirmedSeats": "تم تأكيد {{count}} مقعد",
+    "pendingCount": "{{count}} طلب بالانتظار",
+    "addDetails": "إضافة نقطة لقاء / ملاحظة",
+    "pickupPoint": "نقطة اللقاء",
+    "pickupPlaceholder": "مثلاً مخرج مترو Ümraniye",
+    "noteToDriver": "ملاحظة للسائق",
+    "notePlaceholder": "مثلاً معي حقيبة صغيرة",
+    "holdHint": "يُحجز المقعد فور طلبك؛ إن لم يرد السائق خلال 30 دقيقة يسقط الطلب تلقائياً."
+  },
+  "rating": {
+    "title": "قيّم",
+    "rateDriver": "قيّم السائق",
+    "ratePassengers": "قيّم ركابك",
+    "commentPlaceholder": "اكتب تعليقًا قصيرًا إن أردت...",
+    "submit": "إرسال التقييم",
+    "thanks": "شكرًا، تم حفظ تقييمك!",
+    "yourRating": "تقييمك:",
+    "starLabel": "{{count}} نجوم",
+    "rateNow": "قيّم",
+    "pendingTitle": "بانتظار تقييمك",
+    "role": {
+      "driver": "سائق",
+      "passenger": "راكب"
+    },
+    "tags": {
+      "punctual": "ملتزم بالوقت",
+      "safe_driving": "قيادة آمنة",
+      "friendly": "ودود",
+      "clean_car": "سيارة نظيفة",
+      "good_route": "طريق جيد",
+      "respectful": "محترم"
+    }
+  },
+  "forgot": {
+    "title": "نسيت كلمة المرور",
+    "subtitle": "لا تقلق، سنحلّها معاً.",
+    "hint": "اكتب بريدك في Işık وسنرسل لك رابطاً لإعادة تعيين كلمة المرور.",
+    "submit": "إرسال الرابط",
+    "sent": "إذا كان العنوان مسجلاً فسيصلك رابط خلال دقائق. تحقق من مجلد الرسائل غير المرغوبة أيضاً.",
+    "backToLogin": "العودة لتسجيل الدخول"
+  },
+  "verify": {
+    "banner": "أكّد {{email}}؛ مطلوب لنشر الرحلات وطلب المقاعد.",
+    "resend": "إعادة الإرسال",
+    "check": "لقد أكّدت",
+    "resent": "تمت إعادة إرسال بريد التأكيد.",
+    "done": "شكراً، تم تأكيد بريدك!",
+    "notYet": "لم يتم التأكيد بعد. هل ضغطت على الرابط في البريد؟",
+    "neededToBook": "أكّد بريدك في Işık قبل طلب مقعد.",
+    "neededToPost": "أكّد بريدك في Işık قبل نشر رحلة.",
+    "goVerify": "إلى ملفي الشخصي"
+  },
+  "rideActions": {
+    "start": "بدء الرحلة",
+    "finish": "إنهاء الرحلة",
+    "cancel": "إلغاء الرحلة",
+    "cancelYes": "نعم، ألغِ",
+    "back": "رجوع",
+    "startHint": "يمكنك البدء قبل الانطلاق بـ {{minutes}} دقيقة.",
+    "confirmCancel": "إلغاء الرحلة سيلغي جميع الطلبات المعلّقة والمؤكدة. هل أنت متأكد؟",
+    "confirmStart": "لا يزال {{count}} طلب بالانتظار؛ سيتم رفضها عند البدء. متابعة؟",
+    "done": {
+      "start": "رحلة سعيدة! 🚗",
+      "finish": "اكتملت الرحلة. لا تنسَ تقييم رفاقك ⭐",
+      "cancel": "أُلغيت الرحلة."
+    }
+  },
+  "tracking": {
+    "title": "تتبع مباشر",
+    "eta": "الوصول المتوقع",
+    "remaining": "المسافة المتبقية",
+    "waiting": "بانتظار موقع السائق...",
+    "startSharing": "مشاركة موقعي",
+    "stopSharing": "إيقاف المشاركة",
+    "sharing": "تتم مشاركة موقعك مع الركاب",
+    "alerts": {
+      "off_route": "خارج المسار",
+      "long_stop": "متوقف منذ مدة طويلة",
+      "signal_lost": "لا توجد إشارة"
+    },
+    "geoErrors": {
+      "denied": "تم رفض إذن الموقع. اسمح به من إعدادات المتصفح.",
+      "unavailable": "تعذّر تحديد الموقع.",
+      "unsupported": "هذا الجهاز لا يدعم مشاركة الموقع."
+    }
+  },
+  "report": {
+    "open": "الإبلاغ عن مشكلة",
+    "title": "الإبلاغ عن مشكلة",
+    "hint": "يصل بلاغك إلى المشرفين فقط؛ ولا يراه الطرف الآخر.",
+    "reason": "السبب",
+    "reasons": {
+      "unsafe_driving": "قيادة خطرة",
+      "no_show": "لم يحضر",
+      "harassment": "تحرّش / سلوك مزعج",
+      "fake_profile": "ملف مزيّف",
+      "other": "أخرى"
+    },
+    "descriptionPlaceholder": "ماذا حدث؟ (اختياري)",
+    "submit": "إرسال",
+    "sent": "تم إرسال بلاغك إلى المشرفين.",
+    "sentNote": "تم استلام البلاغ. شكراً!"
+  },
+  "publicProfile": {
+    "memberSince": "عضو منذ {{date}}",
+    "noAbout": "لم يكتب عن نفسه بعد.",
+    "reviews": "التقييمات",
+    "noReviews": "لا توجد تقييمات بعد.",
+    "notFound": "المستخدم غير موجود"
+  },
+  "admin": {
+    "title": "لوحة المشرف",
+    "tabs": {
+      "overview": "ملخص",
+      "flags": "البلاغات",
+      "users": "المستخدمون",
+      "live": "مباشر",
+      "logs": "السجلات"
+    },
+    "stats": {
+      "students": "طلاب",
+      "upcoming_rides": "رحلات قادمة",
+      "rides_in_progress": "على الطريق",
+      "pending_bookings": "طلبات معلّقة",
+      "open_flags": "بلاغات مفتوحة",
+      "suspended_users": "حسابات معلّقة"
+    },
+    "workerOk": "مهمة انتهاء المهلة تعمل",
+    "workerError": "خطأ في مهمة انتهاء المهلة",
+    "flags": {
+      "status": {
+        "open": "مفتوحة",
+        "resolved": "محلولة",
+        "dismissed": "مرفوضة",
+        "all": "الكل"
+      },
+      "resolve": "تم الحل",
+      "dismiss": "رفض",
+      "resolvedToast": "تم حل البلاغ.",
+      "dismissedToast": "تم رفض البلاغ.",
+      "empty": "لا توجد بلاغات في هذه القائمة.",
+      "reportCount": "{{count}} بلاغ مفتوح",
+      "reporter": "المُبلّغ: {{name}}"
+    },
+    "users": {
+      "search": "ابحث بالاسم أو البريد",
+      "suspend": "تعليق",
+      "unsuspend": "إلغاء التعليق",
+      "suspended": "معلّق",
+      "reason": "سبب التعليق",
+      "suspendedToast": "تم تعليق المستخدم.",
+      "unsuspendedToast": "تم إلغاء تعليق المستخدم."
+    },
+    "live": {
+      "empty": "لا توجد رحلات على الطريق الآن.",
+      "passengers": "{{count}} راكب"
+    }
+  }
+}

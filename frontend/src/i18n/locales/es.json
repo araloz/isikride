@@ -1,0 +1,476 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "retry": "Reintentar",
+    "submitting": "Enviando...",
+    "back": "Atrás",
+    "free": "Gratis",
+    "postRide": "Publicar viaje",
+    "backHome": "Volver al inicio",
+    "language": "Idioma"
+  },
+  "errors": {
+    "network": "No se pudo conectar con el servidor. Revisa tu conexión.",
+    "unexpected": "Ocurrió un error inesperado.",
+    "codes": {
+      "AUTH_REQUIRED": "Inicia sesión para hacer esto.",
+      "SESSION_INVALID": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
+      "PASSWORD_CHANGED": "Tu contraseña cambió, así que se cerró la sesión. Entra con la nueva.",
+      "ACCOUNT_SUSPENDED": "Tu cuenta ha sido suspendida. Contacta con los administradores.",
+      "ADMIN_REQUIRED": "Esta acción requiere permisos de administrador.",
+      "EMAIL_NOT_VERIFIED": "Primero verifica tu correo de Işık.",
+      "INVALID_CREDENTIALS": "Correo o contraseña incorrectos.",
+      "ACCOUNT_EXISTS": "Ya existe una cuenta con este correo o número de estudiante.",
+      "EMAIL_DOMAIN_NOT_ALLOWED": "Solo se puede registrar con correos @isik.edu.tr y @isikun.edu.tr.",
+      "MISSING_FIELDS": "Rellena todos los campos.",
+      "SEATS_UNAVAILABLE": "No quedan tantas plazas libres.",
+      "OWN_RIDE": "No puedes pedir plaza en tu propio viaje.",
+      "RIDE_NOT_BOOKABLE": "Este viaje ya no acepta solicitudes.",
+      "RIDE_ALREADY_DEPARTED": "Este viaje ya salió.",
+      "BOOKING_ALREADY_EXISTS": "Ya tienes una solicitud pendiente o confirmada para este viaje.",
+      "BOOKING_NOT_PENDING": "Esta solicitud ya no espera respuesta.",
+      "BOOKING_ALREADY_CLOSED": "Esta solicitud ya está cerrada.",
+      "BOOKING_EXPIRED": "Se acabó el tiempo para responder a esta solicitud.",
+      "BOOKING_NOT_FOUND": "Solicitud no encontrada.",
+      "NOT_BOOKING_OWNER": "Solo quien envió la solicitud puede cancelarla.",
+      "NOT_RIDE_OWNER": "Solo el conductor del viaje puede hacer esto.",
+      "INVALID_RIDE_STATUS": "No se puede hacer en el estado actual del viaje.",
+      "RIDE_START_TOO_EARLY": "Un viaje puede iniciarse como mucho 30 minutos antes de la salida.",
+      "RIDE_NOT_COMPLETED": "Solo se pueden valorar viajes completados.",
+      "RIDE_NOT_FOUND": "Viaje no encontrado.",
+      "RIDE_NOT_IN_PROGRESS": "La ubicación solo se puede compartir en viajes en curso.",
+      "LOCATION_TOO_FREQUENT": "Se envía la ubicación demasiado a menudo; espera unos segundos.",
+      "REVIEW_ALREADY_EXISTS": "Ya valoraste a esta persona en este viaje.",
+      "NOT_PARTICIPANT": "Solo los participantes del viaje pueden hacer esto.",
+      "INVALID_REVIEW_TARGET": "No puedes valorar a esta persona en este viaje.",
+      "CANNOT_TARGET_SELF": "No puedes hacerlo con tu propia cuenta.",
+      "FLAG_ALREADY_OPEN": "Ya tienes un reporte abierto sobre esto.",
+      "FLAG_ALREADY_CLOSED": "Este reporte ya está cerrado.",
+      "FLAG_NOT_FOUND": "Reporte no encontrado.",
+      "USER_NOT_FOUND": "Usuario no encontrado.",
+      "USER_ALREADY_SUSPENDED": "Este usuario ya está suspendido.",
+      "USER_NOT_SUSPENDED": "Este usuario no está suspendido.",
+      "CANNOT_MANAGE_ADMIN": "No se puede suspender la cuenta de otro administrador.",
+      "RESEND_TOO_SOON": "Espera un poco antes de pedir otro correo.",
+      "EMAIL_ALREADY_VERIFIED": "Tu correo ya está verificado.",
+      "EMAIL_SEND_FAILED": "No se pudo enviar el correo ahora. Inténtalo en un momento.",
+      "INVALID_OR_EXPIRED_TOKEN": "El enlace no es válido o ha caducado.",
+      "INVALID_JSON": "No se pudieron leer los datos enviados.",
+      "TOO_MANY_REQUESTS": "Demasiados intentos. Espera un poco y vuelve a intentarlo.",
+      "SERVICE_UNAVAILABLE": "El servicio no está disponible ahora. Inténtalo en un momento.",
+      "ROUTE_NOT_FOUND": "No se encontró la dirección solicitada."
+    }
+  },
+  "nav": {
+    "home": "Inicio",
+    "search": "Buscar",
+    "post": "Publicar",
+    "myRides": "Mis viajes",
+    "profile": "Perfil",
+    "menu": "Menú principal"
+  },
+  "server": {
+    "title": "No se puede conectar con el servidor",
+    "generic": "Revisa tu conexión a internet o inténtalo de nuevo en un momento.",
+    "dbDown": "El servidor funciona pero no puede conectarse a la base de datos. Inténtalo en un momento.",
+    "serverDown": "El servidor no responde ahora. Revisa tu conexión o inténtalo en un momento."
+  },
+  "auth": {
+    "footnote": "Solo cuentas @isik.edu.tr y @isikun.edu.tr",
+    "email": "Correo universitario",
+    "emailValid": "✓ Dirección válida de la Universidad Işık",
+    "emailInvalid": "⚠ Solo se aceptan direcciones @isik.edu.tr o @isikun.edu.tr.",
+    "password": "Contraseña"
+  },
+  "login": {
+    "subtitle": "Viajes compartidos en el campus para estudiantes de Işık",
+    "title": "Bienvenido de nuevo",
+    "submit": "Iniciar sesión",
+    "noAccount": "¿No tienes cuenta?",
+    "register": "Regístrate",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "reason": {
+      "default": "Se cerró tu sesión. Vuelve a entrar.",
+      "PASSWORD_CHANGED": "Tu contraseña cambió, así que se cerró la sesión.",
+      "ACCOUNT_SUSPENDED": "Tu cuenta ha sido suspendida. Contacta con los administradores.",
+      "SESSION_INVALID": "Tu sesión caducó. Vuelve a entrar."
+    }
+  },
+  "register": {
+    "subtitle": "Una sola cuenta: sé conductor o pasajero cuando quieras.",
+    "title": "Crear cuenta",
+    "fullName": "Nombre completo",
+    "fullNamePlaceholder": "Nombre Apellido",
+    "studentNumber": "Número de estudiante",
+    "passwordPlaceholder": "Al menos {{count}} caracteres",
+    "passwordHint": "Al menos {{count}} caracteres.",
+    "passwordShort": "⚠ La contraseña debe tener al menos {{count}} caracteres.",
+    "kvkk": "He leído y acepto el aviso de privacidad KVKK",
+    "submit": "Registrarse",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "login": "Inicia sesión",
+    "successVerify": "¡Tu cuenta está lista! Te enviamos un enlace de verificación a tu correo de Işık.",
+    "successNoMail": "¡Tu cuenta está lista! No se pudo enviar el correo de verificación; puedes pedirlo de nuevo desde tu perfil."
+  },
+  "home": {
+    "searchPlaceholder": "¿A dónde vas?",
+    "searchHint": "p. ej. Kadıköy",
+    "upcoming": "Próximos viajes",
+    "activeCount": "{{count}} abiertos",
+    "empty": "Aún no hay viajes. ¡Publica el primero!",
+    "seeDetail": "Ver detalles",
+    "greeting": "¡Hola {{name}}! 👋",
+    "greetingSub": "¿Con quién viajas hoy?"
+  },
+  "search": {
+    "title": "Buscar viaje",
+    "from": "Desde",
+    "to": "Hasta",
+    "fromPlaceholder": "p. ej. Campus Şile",
+    "toPlaceholder": "p. ej. Kadıköy",
+    "swap": "⇅ Intercambiar",
+    "quickPick": "Selección rápida",
+    "results": "Resultados",
+    "resultCount_one": "{{count}} viaje",
+    "resultCount_other": "{{count}} viajes",
+    "empty": "Ningún viaje próximo coincide con tu búsqueda.",
+    "submit": "Buscar",
+    "allUpcoming": "Todos los próximos viajes",
+    "emptyFor": "No hay próximos viajes para «{{query}}».",
+    "clear": "Borrar búsqueda",
+    "postInstead": "Publica un viaje en esta ruta",
+    "moreFilters": "Más filtros",
+    "hideFilters": "Ocultar filtros",
+    "date": "Fecha",
+    "timeFrom": "Desde",
+    "timeTo": "Hasta",
+    "seats": "¿Cuántas personas?",
+    "minRating": "Valoración del conductor",
+    "anyRating": "Cualquiera",
+    "radius": "Distancia",
+    "radiusKm": "A menos de {{km}} km",
+    "sort": "Ordenar por",
+    "sortBy": {
+      "departure": "Hora de salida",
+      "rating": "Valoración",
+      "seats": "Plazas libres"
+    },
+    "loadMore": "Ver más",
+    "distanceKm": "a {{km}} km",
+    "placeNotFound": "No se encontró «{{places}}» en el mapa; no se tuvo en cuenta."
+  },
+  "myRides": {
+    "title": "Mis viajes",
+    "upcoming": "Mis próximos viajes",
+    "empty": "No tienes viajes próximos.",
+    "joined": "Viajes a los que me uní",
+    "joinedEmpty": "Aún no te has unido a ningún viaje.",
+    "tabDriver": "Mis anuncios",
+    "tabPassenger": "Unidos",
+    "past": "Mis viajes pasados"
+  },
+  "status": {
+    "cancelled": "Cancelado",
+    "done": "Completado",
+    "inProgress": "En camino",
+    "full": "Completo",
+    "departed": "Ya salió",
+    "seatsLeft_one": "Queda {{count}} plaza",
+    "seatsLeft_other": "Quedan {{count}} plazas",
+    "seatsOf": "{{available}} / {{total}} plazas libres"
+  },
+  "trip": {
+    "new": "Nuevo",
+    "newDriver": "Conductor nuevo",
+    "arrow": "→"
+  },
+  "detail": {
+    "loading": "Cargando viaje...",
+    "notFound": "Viaje no encontrado",
+    "origin": "Salida",
+    "stop": "Parada",
+    "destination": "Llegada",
+    "note": "Nota:",
+    "createdAt": "Publicado el:",
+    "price": "Precio:",
+    "priceText": "gratis / compartido en efectivo (sin pago en la app)",
+    "requestSeat": "Pedir plaza",
+    "plateHidden": "La matrícula se muestra cuando se confirme tu solicitud."
+  },
+  "post": {
+    "title": "Publicar viaje",
+    "from": "Desde",
+    "to": "Hasta",
+    "stop": "Parada {{n}}",
+    "addStop": "+ Añadir parada",
+    "date": "Fecha",
+    "time": "Hora de salida",
+    "pastTime": "⚠ Esa hora ya pasó. Elige una hora posterior.",
+    "seats": "Plazas libres",
+    "notes": "Nota (datos del coche, etc.)",
+    "notesPlaceholder": "p. ej. Renault Clio gris · 34 ABC 123",
+    "preview": "Vista previa de la ruta",
+    "bookingWarning": "⚠ Debes responder a las solicitudes de plaza en {{minutes}} minutos.",
+    "submit": "Publicar viaje",
+    "requiredHint": "Desde, Hasta, fecha y hora son obligatorios. Las paradas que añadas también deben elegirse.",
+    "success": "¡Tu viaje está publicado!"
+  },
+  "place": {
+    "remove": "Quitar",
+    "pickedOnMap": "Elegido en el mapa",
+    "choosePreset": "Elige un lugar...",
+    "closeMap": "Cerrar mapa",
+    "pickOnMap": "Elegir en el mapa",
+    "tapHint": "Toca cualquier punto del mapa.",
+    "nameLabel": "Nombre de {{label}}"
+  },
+  "stepper": {
+    "decrease": "Disminuir",
+    "increase": "Aumentar"
+  },
+  "profile": {
+    "verified": "✓ Estudiante verificado",
+    "admin": "Administrador",
+    "rating": "Valoración",
+    "noRating": "Aún sin valoración",
+    "memberSince": "Miembro desde",
+    "logout": "Cerrar sesión",
+    "loggedOut": "Sesión cerrada",
+    "prefs": {
+      "noSmoking": "No fumar",
+      "music": "Música",
+      "chatty": "Me gusta charlar",
+      "quiet": "Viaje tranquilo",
+      "pets": "Se admiten mascotas",
+      "luggage": "Espacio para equipaje",
+      "iqosOk": "No se fuma en el coche, IQOS sí",
+      "petAllergy": "Tengo alergia a las mascotas"
+    },
+    "about": "Sobre mí",
+    "aboutPlaceholder": "Cuéntanos un poco sobre ti: tu carrera, tus rutas habituales...",
+    "noAbout": "Aún no has escrito nada. ¡Deja que tus compañeros de viaje te conozcan!",
+    "edit": "Editar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "saved": "Perfil actualizado",
+    "saveFailed": "No se pudo guardar; puede que el almacenamiento del navegador esté lleno",
+    "photoChange": "Cambiar foto",
+    "photoRemove": "Quitar foto",
+    "photoUpdated": "Foto actualizada",
+    "photoInvalid": "Ese archivo no es una foto",
+    "preferences": "Preferencias de viaje",
+    "car": "Mi coche",
+    "carModel": "Marca / modelo",
+    "carColor": "Color",
+    "carPlate": "Matrícula",
+    "noCar": "Sin datos del coche.",
+    "nextRide": "Mi próximo viaje",
+    "noNextRide": "No tienes viajes próximos.",
+    "notVerified": "✉ Correo sin verificar",
+    "reviewCount": "{{count}} opiniones",
+    "ridesAsDriver": "Como conductor",
+    "ridesAsPassenger": "Como pasajero",
+    "phone": "Teléfono",
+    "phoneHint": "Solo lo ven los administradores en caso de emergencia.",
+    "phoneInvalid": "Escribe un móvil válido (p. ej. 0532 123 45 67).",
+    "plateHint": "Tu matrícula solo la ven los pasajeros que confirmes.",
+    "plateInvalid": "Escribe una matrícula válida (p. ej. 34 ABC 123).",
+    "plateVisibility": "Tu matrícula solo la ven los pasajeros que confirmes.",
+    "photoLocalNote": "Tu foto de perfil por ahora solo se guarda en este dispositivo."
+  },
+  "date": {
+    "today": "Hoy",
+    "tomorrow": "Mañana"
+  },
+  "map": {
+    "attribution": "colaboradores"
+  },
+  "booking": {
+    "status": {
+      "pending": "Pendiente",
+      "rejected": "Rechazada",
+      "confirmed": "Confirmada",
+      "timeout_cancelled": "Caducada",
+      "cancelled_by_user": "Cancelada",
+      "ride_cancelled": "Viaje cancelado"
+    },
+    "seatsToRequest": "¿Cuántas plazas?",
+    "sent": "¡Tu solicitud de plaza se envió!",
+    "yourRequest": "Tu solicitud",
+    "cancel": "Cancelar solicitud",
+    "cancelledToast": "Tu solicitud se canceló",
+    "requestsTitle": "Solicitudes de plaza",
+    "noRequests": "Aún no hay solicitudes.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "acceptedToast": "Solicitud aceptada",
+    "rejectedToast": "Solicitud rechazada",
+    "seatsCount": "{{count}} plaza(s)",
+    "previous": {
+      "rejected": "Tu solicitud anterior fue rechazada.",
+      "timeout_cancelled": "El conductor no respondió a tiempo a tu solicitud anterior.",
+      "ride_cancelled": "El conductor canceló este viaje."
+    },
+    "timeLeft": "Quedan {{count}} min para que responda el conductor",
+    "answerWithin": "Quedan {{count}} min para responder",
+    "expiring": "Se acaba el tiempo...",
+    "confirmedHint": "¡Genial! Estate en el punto de encuentro a la hora. La matrícula aparece arriba.",
+    "confirmedSeats": "{{count}} plaza(s) confirmada(s)",
+    "pendingCount": "{{count}} solicitud(es) pendiente(s)",
+    "addDetails": "Añadir punto de encuentro / nota",
+    "pickupPoint": "Punto de encuentro",
+    "pickupPlaceholder": "p. ej. salida del metro Ümraniye",
+    "noteToDriver": "Nota para el conductor",
+    "notePlaceholder": "p. ej. Llevo una maleta pequeña",
+    "holdHint": "La plaza se reserva al pedirla; si el conductor no responde en 30 minutos, la solicitud caduca."
+  },
+  "rating": {
+    "title": "Valorar",
+    "rateDriver": "Valora a tu conductor",
+    "ratePassengers": "Valora a tus pasajeros",
+    "commentPlaceholder": "Si quieres, añade un breve comentario...",
+    "submit": "Enviar valoración",
+    "thanks": "¡Gracias, tu valoración se guardó!",
+    "yourRating": "Tu valoración:",
+    "starLabel": "{{count}} estrella(s)",
+    "rateNow": "Valorar",
+    "pendingTitle": "Pendientes de valorar",
+    "role": {
+      "driver": "Conductor",
+      "passenger": "Pasajero"
+    },
+    "tags": {
+      "punctual": "Puntual",
+      "safe_driving": "Conducción segura",
+      "friendly": "Amable",
+      "clean_car": "Coche limpio",
+      "good_route": "Buena ruta",
+      "respectful": "Respetuoso"
+    }
+  },
+  "forgot": {
+    "title": "Olvidé mi contraseña",
+    "subtitle": "Tranquilo, lo solucionamos.",
+    "hint": "Escribe tu correo de Işık y te enviaremos un enlace para restablecer la contraseña.",
+    "submit": "Enviar enlace",
+    "sent": "Si este correo está registrado, recibirás un enlace en unos minutos. Revisa también el spam.",
+    "backToLogin": "Volver al inicio de sesión"
+  },
+  "verify": {
+    "banner": "Verifica {{email}}: lo necesitas para publicar viajes y pedir plaza.",
+    "resend": "Reenviar",
+    "check": "Ya lo verifiqué",
+    "resent": "Correo de verificación reenviado.",
+    "done": "¡Gracias, tu correo está verificado!",
+    "notYet": "Aún no aparece verificado. ¿Hiciste clic en el enlace del correo?",
+    "neededToBook": "Verifica tu correo de Işık antes de pedir plaza.",
+    "neededToPost": "Verifica tu correo de Işık antes de publicar un viaje.",
+    "goVerify": "Ir a mi perfil"
+  },
+  "rideActions": {
+    "start": "Iniciar viaje",
+    "finish": "Terminar viaje",
+    "cancel": "Cancelar viaje",
+    "cancelYes": "Sí, cancelar",
+    "back": "Volver",
+    "startHint": "Puedes iniciarlo {{minutes}} minutos antes de la salida.",
+    "confirmCancel": "Al cancelar se anularán todas las solicitudes pendientes y confirmadas. ¿Seguro?",
+    "confirmStart": "Aún hay {{count}} solicitud(es) esperando; al iniciar serán rechazadas. ¿Continuar?",
+    "done": {
+      "start": "¡Buen viaje! 🚗",
+      "finish": "Viaje completado. No olvides valorar a tus compañeros ⭐",
+      "cancel": "Viaje cancelado."
+    }
+  },
+  "tracking": {
+    "title": "Seguimiento en vivo",
+    "eta": "Llegada estimada",
+    "remaining": "Distancia restante",
+    "waiting": "Esperando la ubicación del conductor...",
+    "startSharing": "Compartir mi ubicación",
+    "stopSharing": "Dejar de compartir",
+    "sharing": "Tu ubicación se comparte con los pasajeros",
+    "alerts": {
+      "off_route": "Fuera de ruta",
+      "long_stop": "Parado mucho tiempo",
+      "signal_lost": "Sin señal"
+    },
+    "geoErrors": {
+      "denied": "Permiso de ubicación denegado. Actívalo en el navegador.",
+      "unavailable": "No se pudo obtener la ubicación.",
+      "unsupported": "Este dispositivo no permite compartir ubicación."
+    }
+  },
+  "report": {
+    "open": "Reportar un problema",
+    "title": "Reportar un problema",
+    "hint": "Tu reporte solo lo ven los administradores; la otra persona no.",
+    "reason": "Motivo",
+    "reasons": {
+      "unsafe_driving": "Conducción peligrosa",
+      "no_show": "No se presentó",
+      "harassment": "Acoso",
+      "fake_profile": "Perfil falso",
+      "other": "Otro"
+    },
+    "descriptionPlaceholder": "¿Qué pasó? (opcional)",
+    "submit": "Enviar",
+    "sent": "Tu reporte se envió a los administradores.",
+    "sentNote": "Reporte recibido. ¡Gracias!"
+  },
+  "publicProfile": {
+    "memberSince": "Miembro desde {{date}}",
+    "noAbout": "Aún no ha escrito sobre sí.",
+    "reviews": "Opiniones",
+    "noReviews": "Aún no hay opiniones.",
+    "notFound": "Usuario no encontrado"
+  },
+  "admin": {
+    "title": "Panel de administración",
+    "tabs": {
+      "overview": "Resumen",
+      "flags": "Reportes",
+      "users": "Usuarios",
+      "live": "En vivo",
+      "logs": "Registros"
+    },
+    "stats": {
+      "students": "Estudiantes",
+      "upcoming_rides": "Viajes próximos",
+      "rides_in_progress": "En ruta",
+      "pending_bookings": "Solicitudes pendientes",
+      "open_flags": "Reportes abiertos",
+      "suspended_users": "Cuentas suspendidas"
+    },
+    "workerOk": "La tarea de caducidad funciona",
+    "workerError": "Error en la tarea de caducidad",
+    "flags": {
+      "status": {
+        "open": "Abiertos",
+        "resolved": "Resueltos",
+        "dismissed": "Descartados",
+        "all": "Todos"
+      },
+      "resolve": "Resolver",
+      "dismiss": "Descartar",
+      "resolvedToast": "Reporte resuelto.",
+      "dismissedToast": "Reporte descartado.",
+      "empty": "No hay reportes en esta lista.",
+      "reportCount": "{{count}} reporte(s) abierto(s)",
+      "reporter": "Reportado por: {{name}}"
+    },
+    "users": {
+      "search": "Buscar nombre o correo",
+      "suspend": "Suspender",
+      "unsuspend": "Reactivar",
+      "suspended": "Suspendido",
+      "reason": "Motivo de la suspensión",
+      "suspendedToast": "Usuario suspendido.",
+      "unsuspendedToast": "Usuario reactivado."
+    },
+    "live": {
+      "empty": "Ahora no hay viajes en ruta.",
+      "passengers": "{{count}} pasajero(s)"
+    }
+  }
+}

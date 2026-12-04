@@ -1,0 +1,474 @@
+{
+  "common": {
+    "loading": "読み込み中...",
+    "retry": "もう一度試す",
+    "submitting": "送信中...",
+    "back": "戻る",
+    "free": "無料",
+    "postRide": "相乗りを投稿",
+    "backHome": "ホームに戻る",
+    "language": "言語"
+  },
+  "errors": {
+    "network": "サーバーに接続できません。接続を確認してください。",
+    "unexpected": "予期しないエラーが発生しました。",
+    "codes": {
+      "AUTH_REQUIRED": "ログインしてください。",
+      "SESSION_INVALID": "セッションが切れました。もう一度ログインしてください。",
+      "PASSWORD_CHANGED": "パスワードが変更されたためログアウトしました。新しいパスワードでログインしてください。",
+      "ACCOUNT_SUSPENDED": "アカウントが停止されています。管理者に連絡してください。",
+      "ADMIN_REQUIRED": "この操作には管理者権限が必要です。",
+      "EMAIL_NOT_VERIFIED": "先に Işık のメールアドレスを認証してください。",
+      "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが違います。",
+      "ACCOUNT_EXISTS": "このメールまたは学籍番号のアカウントは既にあります。",
+      "EMAIL_DOMAIN_NOT_ALLOWED": "@isik.edu.tr と @isikun.edu.tr のアドレスのみ登録できます。",
+      "MISSING_FIELDS": "すべての項目を入力してください。",
+      "SEATS_UNAVAILABLE": "空席が足りません。",
+      "OWN_RIDE": "自分の乗車には座席をリクエストできません。",
+      "RIDE_NOT_BOOKABLE": "この乗車はリクエストを受け付けていません。",
+      "RIDE_ALREADY_DEPARTED": "この乗車は既に出発しました。",
+      "BOOKING_ALREADY_EXISTS": "この乗車には既に保留中または確定済みのリクエストがあります。",
+      "BOOKING_NOT_PENDING": "このリクエストは既に回答待ちではありません。",
+      "BOOKING_ALREADY_CLOSED": "このリクエストは既に終了しています。",
+      "BOOKING_EXPIRED": "このリクエストの回答期限が過ぎました。",
+      "BOOKING_NOT_FOUND": "リクエストが見つかりません。",
+      "NOT_BOOKING_OWNER": "送信者のみがリクエストを取り消せます。",
+      "NOT_RIDE_OWNER": "この乗車のドライバーのみが操作できます。",
+      "INVALID_RIDE_STATUS": "現在の乗車状態ではこの操作はできません。",
+      "RIDE_START_TOO_EARLY": "乗車は出発の30分前から開始できます。",
+      "RIDE_NOT_COMPLETED": "完了した乗車のみ評価できます。",
+      "RIDE_NOT_FOUND": "乗車が見つかりません。",
+      "RIDE_NOT_IN_PROGRESS": "位置情報は走行中の乗車でのみ送信できます。",
+      "LOCATION_TOO_FREQUENT": "位置情報の送信が頻繁すぎます。数秒待ってください。",
+      "REVIEW_ALREADY_EXISTS": "この乗車でこの人は既に評価済みです。",
+      "NOT_PARTICIPANT": "乗車の参加者のみが操作できます。",
+      "INVALID_REVIEW_TARGET": "この乗車でこの人を評価することはできません。",
+      "CANNOT_TARGET_SELF": "自分のアカウントには行えません。",
+      "FLAG_ALREADY_OPEN": "この件について未処理の報告が既にあります。",
+      "FLAG_ALREADY_CLOSED": "この報告は既に終了しています。",
+      "FLAG_NOT_FOUND": "報告が見つかりません。",
+      "USER_NOT_FOUND": "ユーザーが見つかりません。",
+      "USER_ALREADY_SUSPENDED": "このユーザーは既に停止されています。",
+      "USER_NOT_SUSPENDED": "このユーザーは停止されていません。",
+      "CANNOT_MANAGE_ADMIN": "他の管理者のアカウントは停止できません。",
+      "RESEND_TOO_SOON": "新しいメールを依頼する前に少し待ってください。",
+      "EMAIL_ALREADY_VERIFIED": "メールアドレスは既に認証済みです。",
+      "EMAIL_SEND_FAILED": "メールを送信できませんでした。しばらくして再試行してください。",
+      "INVALID_OR_EXPIRED_TOKEN": "リンクが無効か期限切れです。",
+      "INVALID_JSON": "送信データを読み取れませんでした。",
+      "TOO_MANY_REQUESTS": "試行回数が多すぎます。少し待ってから再試行してください。",
+      "SERVICE_UNAVAILABLE": "現在サービスを利用できません。しばらくして再試行してください。",
+      "ROUTE_NOT_FOUND": "要求されたアドレスが見つかりません。"
+    }
+  },
+  "nav": {
+    "home": "ホーム",
+    "search": "検索",
+    "post": "投稿",
+    "myRides": "マイ相乗り",
+    "profile": "プロフィール",
+    "menu": "メインメニュー"
+  },
+  "server": {
+    "title": "サーバーに接続できません",
+    "generic": "インターネット接続を確認するか、しばらくしてからもう一度お試しください。",
+    "dbDown": "サーバーは動いていますが、データベースに接続できません。しばらくしてからお試しください。",
+    "serverDown": "サーバーが応答していません。接続を確認するか、しばらくしてからお試しください。"
+  },
+  "auth": {
+    "footnote": "@isik.edu.tr と @isikun.edu.tr のアカウントのみ",
+    "email": "大学のメールアドレス",
+    "emailValid": "✓ 有効な Işık 大学のアドレスです",
+    "emailInvalid": "⚠ @isik.edu.tr または @isikun.edu.tr のアドレスのみ使えます。",
+    "password": "パスワード"
+  },
+  "login": {
+    "subtitle": "Işık の学生のためのキャンパス相乗り",
+    "title": "おかえりなさい",
+    "submit": "ログイン",
+    "noAccount": "アカウントをお持ちでない方",
+    "register": "新規登録",
+    "forgot": "パスワードを忘れた？",
+    "reason": {
+      "default": "ログアウトしました。もう一度ログインしてください。",
+      "PASSWORD_CHANGED": "パスワードが変更されたためログアウトしました。",
+      "ACCOUNT_SUSPENDED": "アカウントが停止されています。管理者に連絡してください。",
+      "SESSION_INVALID": "セッションが切れました。もう一度ログインしてください。"
+    }
+  },
+  "register": {
+    "subtitle": "ひとつのアカウントで、ドライバーにも同乗者にもなれます。",
+    "title": "アカウント作成",
+    "fullName": "氏名",
+    "fullNamePlaceholder": "名 姓",
+    "studentNumber": "学籍番号",
+    "passwordPlaceholder": "{{count}} 文字以上",
+    "passwordHint": "{{count}} 文字以上。",
+    "passwordShort": "⚠ パスワードは {{count}} 文字以上にしてください。",
+    "kvkk": "KVKK プライバシー通知を読み、同意します",
+    "submit": "登録する",
+    "haveAccount": "すでにアカウントをお持ちの方",
+    "login": "ログイン",
+    "successVerify": "アカウントを作成しました！Işık のメールに認証リンクを送りました。",
+    "successNoMail": "アカウントを作成しました！認証メールを送れなかったので、プロフィールから再送できます。"
+  },
+  "home": {
+    "searchPlaceholder": "どこへ行く？",
+    "searchHint": "例: Kadıköy",
+    "upcoming": "これからの相乗り",
+    "activeCount": "募集中 {{count}} 件",
+    "empty": "まだ相乗りがありません。最初の投稿をしてみよう！",
+    "seeDetail": "詳細を見る",
+    "greeting": "こんにちは、{{name}}さん！👋",
+    "greetingSub": "今日は誰と一緒に行く？"
+  },
+  "search": {
+    "title": "相乗りを探す",
+    "from": "出発地",
+    "to": "目的地",
+    "fromPlaceholder": "例: Şile キャンパス",
+    "toPlaceholder": "例: Kadıköy",
+    "swap": "⇅ 入れ替え",
+    "quickPick": "クイック選択",
+    "results": "結果",
+    "resultCount": "{{count}} 件",
+    "empty": "条件に合う相乗りは見つかりませんでした。",
+    "submit": "検索",
+    "allUpcoming": "これからの相乗りすべて",
+    "emptyFor": "「{{query}}」の相乗りは見つかりませんでした。",
+    "clear": "検索をクリア",
+    "postInstead": "このルートで相乗りを投稿",
+    "moreFilters": "詳細フィルター",
+    "hideFilters": "フィルターを隠す",
+    "date": "日付",
+    "timeFrom": "最早",
+    "timeTo": "最遅",
+    "seats": "何人？",
+    "minRating": "ドライバー評価",
+    "anyRating": "指定なし",
+    "radius": "距離",
+    "radiusKm": "{{km}} km 以内",
+    "sort": "並び替え",
+    "sortBy": {
+      "departure": "出発時刻",
+      "rating": "ドライバー評価",
+      "seats": "空席"
+    },
+    "loadMore": "もっと見る",
+    "distanceKm": "{{km}} km 先",
+    "placeNotFound": "「{{places}}」は地図で見つからず、検索に含めませんでした。"
+  },
+  "myRides": {
+    "title": "マイ相乗り",
+    "upcoming": "投稿した相乗り",
+    "empty": "予定している相乗りはありません。",
+    "joined": "参加した相乗り",
+    "joinedEmpty": "まだ参加した相乗りはありません。",
+    "tabDriver": "自分の投稿",
+    "tabPassenger": "参加中",
+    "past": "過去の乗車"
+  },
+  "status": {
+    "cancelled": "キャンセル",
+    "done": "完了",
+    "inProgress": "移動中",
+    "full": "満席",
+    "departed": "出発済み",
+    "seatsLeft": "残り {{count}} 席",
+    "seatsOf": "空席 {{available}} / {{total}}"
+  },
+  "trip": {
+    "new": "新規",
+    "newDriver": "新しいドライバー",
+    "arrow": "→"
+  },
+  "detail": {
+    "loading": "相乗りを読み込み中...",
+    "notFound": "相乗りが見つかりません",
+    "origin": "出発",
+    "stop": "経由地",
+    "destination": "到着",
+    "note": "メモ:",
+    "createdAt": "投稿日:",
+    "price": "料金:",
+    "priceText": "無料 / 現金で割り勘（アプリ内決済なし）",
+    "requestSeat": "座席をリクエスト",
+    "plateHidden": "リクエストが確定するとナンバーが表示されます。"
+  },
+  "post": {
+    "title": "相乗りを投稿",
+    "from": "出発地",
+    "to": "目的地",
+    "stop": "経由地 {{n}}",
+    "addStop": "+ 経由地を追加",
+    "date": "日付",
+    "time": "出発時刻",
+    "pastTime": "⚠ 過去の時刻です。これから先の時刻を選んでください。",
+    "seats": "空席数",
+    "notes": "メモ（車の情報など）",
+    "notesPlaceholder": "例: グレーの Renault Clio · 34 ABC 123",
+    "preview": "ルートのプレビュー",
+    "bookingWarning": "⚠ 座席リクエストには {{minutes}} 分以内に返信してください。",
+    "submit": "投稿する",
+    "requiredHint": "出発地・目的地・日付・時刻は必須です。追加した経由地も選んでください。",
+    "success": "相乗りを投稿しました！"
+  },
+  "place": {
+    "remove": "削除",
+    "pickedOnMap": "地図で選択済み",
+    "choosePreset": "場所を選ぶ...",
+    "closeMap": "地図を閉じる",
+    "pickOnMap": "地図で選ぶ",
+    "tapHint": "地図上の好きな場所をタップしてください。",
+    "nameLabel": "{{label}}の名前"
+  },
+  "stepper": {
+    "decrease": "減らす",
+    "increase": "増やす"
+  },
+  "profile": {
+    "verified": "✓ 認証済みの学生",
+    "admin": "管理者",
+    "rating": "評価",
+    "noRating": "まだ評価はありません",
+    "memberSince": "登録日",
+    "logout": "ログアウト",
+    "loggedOut": "ログアウトしました",
+    "prefs": {
+      "noSmoking": "禁煙",
+      "music": "音楽あり",
+      "chatty": "おしゃべり好き",
+      "quiet": "静かに移動",
+      "pets": "ペットOK",
+      "luggage": "荷物スペースあり",
+      "iqosOk": "車内禁煙、IQOS は OK",
+      "petAllergy": "ペットアレルギーがあります"
+    },
+    "about": "自己紹介",
+    "aboutPlaceholder": "学科やよく行く場所など、少し自己紹介しよう…",
+    "noAbout": "まだ何も書いていません。相乗り仲間に自分を知ってもらおう！",
+    "edit": "編集",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "saved": "プロフィールを更新しました",
+    "saveFailed": "保存できませんでした。ブラウザの容量がいっぱいかもしれません",
+    "photoChange": "写真を変更",
+    "photoRemove": "写真を削除",
+    "photoUpdated": "写真を更新しました",
+    "photoInvalid": "このファイルは写真ではありません",
+    "preferences": "相乗りの好み",
+    "car": "私の車",
+    "carModel": "メーカー / 車種",
+    "carColor": "色",
+    "carPlate": "ナンバー",
+    "noCar": "車の情報はまだありません。",
+    "nextRide": "次の相乗り",
+    "noNextRide": "予定している相乗りはありません。",
+    "notVerified": "✉ メール未認証",
+    "reviewCount": "{{count}} 件のレビュー",
+    "ridesAsDriver": "ドライバーとして",
+    "ridesAsPassenger": "乗客として",
+    "phone": "電話",
+    "phoneHint": "緊急時に管理者のみが見られます。",
+    "phoneInvalid": "有効な携帯番号を入力してください（例：0532 123 45 67）。",
+    "plateHint": "ナンバーは承認した乗客にのみ表示されます。",
+    "plateInvalid": "有効なナンバーを入力してください（例：34 ABC 123）。",
+    "plateVisibility": "ナンバーは承認した乗客にのみ表示されます。",
+    "photoLocalNote": "プロフィール写真は今のところこの端末にのみ保存されます。"
+  },
+  "date": {
+    "today": "今日",
+    "tomorrow": "明日"
+  },
+  "map": {
+    "attribution": "貢献者"
+  },
+  "booking": {
+    "status": {
+      "pending": "承認待ち",
+      "rejected": "拒否",
+      "confirmed": "確定",
+      "timeout_cancelled": "期限切れ",
+      "cancelled_by_user": "取り消し",
+      "ride_cancelled": "乗車中止"
+    },
+    "seatsToRequest": "何席？",
+    "sent": "座席リクエストを送信しました！",
+    "yourRequest": "あなたのリクエスト",
+    "cancel": "リクエストを取り消す",
+    "cancelledToast": "リクエストを取り消しました",
+    "requestsTitle": "座席リクエスト",
+    "noRequests": "まだリクエストはありません。",
+    "accept": "承認",
+    "reject": "却下する",
+    "acceptedToast": "リクエストを承認しました",
+    "rejectedToast": "リクエストを却下しました",
+    "seatsCount": "{{count}} 席",
+    "previous": {
+      "rejected": "前回のリクエストは拒否されました。",
+      "timeout_cancelled": "ドライバーが前回のリクエストに時間内に回答しませんでした。",
+      "ride_cancelled": "ドライバーがこの乗車を中止しました。"
+    },
+    "timeLeft": "ドライバーの回答まで残り {{count}} 分",
+    "answerWithin": "回答期限まで残り {{count}} 分",
+    "expiring": "まもなく期限です...",
+    "confirmedHint": "やったね！出発時刻に集合場所へ。ナンバーは上に表示されています。",
+    "confirmedSeats": "{{count}} 席確定",
+    "pendingCount": "{{count}} 件のリクエスト待ち",
+    "addDetails": "集合場所 / メモを追加",
+    "pickupPoint": "集合場所",
+    "pickupPlaceholder": "例：Ümraniye 地下鉄出口",
+    "noteToDriver": "ドライバーへのメモ",
+    "notePlaceholder": "例：小さなスーツケースがあります",
+    "holdHint": "リクエストした時点で席は確保されます。30分以内にドライバーが回答しないと自動で取り消されます。"
+  },
+  "rating": {
+    "title": "評価する",
+    "rateDriver": "ドライバーを評価",
+    "ratePassengers": "同乗者を評価",
+    "commentPlaceholder": "よければ短いコメントを…",
+    "submit": "評価を送信",
+    "thanks": "ありがとう！評価を保存しました",
+    "yourRating": "あなたの評価:",
+    "starLabel": "星 {{count}}",
+    "rateNow": "評価する",
+    "pendingTitle": "評価待ち",
+    "role": {
+      "driver": "ドライバー",
+      "passenger": "乗客"
+    },
+    "tags": {
+      "punctual": "時間厳守",
+      "safe_driving": "安全運転",
+      "friendly": "フレンドリー",
+      "clean_car": "車がきれい",
+      "good_route": "良いルート",
+      "respectful": "礼儀正しい"
+    }
+  },
+  "forgot": {
+    "title": "パスワードを忘れた",
+    "subtitle": "大丈夫、一緒に解決しましょう。",
+    "hint": "Işık のメールアドレスを入力すると、パスワード再設定リンクを送ります。",
+    "submit": "リンクを送信",
+    "sent": "登録済みのアドレスなら数分でリンクが届きます。迷惑メールフォルダも確認してください。",
+    "backToLogin": "ログインに戻る"
+  },
+  "verify": {
+    "banner": "{{email}} を認証してください。乗車の投稿と座席リクエストに必要です。",
+    "resend": "再送信",
+    "check": "認証しました",
+    "resent": "認証メールを再送しました。",
+    "done": "ありがとう、メールが認証されました！",
+    "notYet": "まだ認証されていません。メールのリンクをクリックしましたか？",
+    "neededToBook": "座席をリクエストする前に Işık メールを認証してください。",
+    "neededToPost": "乗車を投稿する前に Işık メールを認証してください。",
+    "goVerify": "プロフィールへ"
+  },
+  "rideActions": {
+    "start": "乗車を開始",
+    "finish": "乗車を終了",
+    "cancel": "乗車を中止",
+    "cancelYes": "はい、中止する",
+    "back": "戻る",
+    "startHint": "出発の {{minutes}} 分前から開始できます。",
+    "confirmCancel": "中止すると、保留中・確定済みのリクエストはすべて取り消されます。よろしいですか？",
+    "confirmStart": "まだ {{count}} 件のリクエストが回答待ちです。開始すると拒否されます。続けますか？",
+    "done": {
+      "start": "よい旅を！🚗",
+      "finish": "乗車が完了しました。同乗者の評価を忘れずに ⭐",
+      "cancel": "乗車を中止しました。"
+    }
+  },
+  "tracking": {
+    "title": "ライブ追跡",
+    "eta": "到着予定",
+    "remaining": "残り距離",
+    "waiting": "ドライバーの位置情報を待っています...",
+    "startSharing": "位置情報を共有",
+    "stopSharing": "共有を停止",
+    "sharing": "位置情報を乗客と共有中",
+    "alerts": {
+      "off_route": "ルート外",
+      "long_stop": "長時間停止中",
+      "signal_lost": "信号なし"
+    },
+    "geoErrors": {
+      "denied": "位置情報の許可がありません。ブラウザの設定で許可してください。",
+      "unavailable": "位置情報を取得できません。",
+      "unsupported": "この端末は位置情報の共有に対応していません。"
+    }
+  },
+  "report": {
+    "open": "問題を報告",
+    "title": "問題を報告",
+    "hint": "報告は管理者にのみ届き、相手には見えません。",
+    "reason": "理由",
+    "reasons": {
+      "unsafe_driving": "危険な運転",
+      "no_show": "来なかった",
+      "harassment": "嫌がらせ",
+      "fake_profile": "偽のプロフィール",
+      "other": "その他"
+    },
+    "descriptionPlaceholder": "何がありましたか？（任意）",
+    "submit": "送信",
+    "sent": "報告を管理者に送りました。",
+    "sentNote": "報告を受け付けました。ありがとう！"
+  },
+  "publicProfile": {
+    "memberSince": "{{date}} から利用",
+    "noAbout": "まだ自己紹介がありません。",
+    "reviews": "レビュー",
+    "noReviews": "まだレビューはありません。",
+    "notFound": "ユーザーが見つかりません"
+  },
+  "admin": {
+    "title": "管理パネル",
+    "tabs": {
+      "overview": "概要",
+      "flags": "報告",
+      "users": "ユーザー",
+      "live": "ライブ",
+      "logs": "ログ"
+    },
+    "stats": {
+      "students": "学生",
+      "upcoming_rides": "予定の乗車",
+      "rides_in_progress": "走行中",
+      "pending_bookings": "保留中のリクエスト",
+      "open_flags": "未処理の報告",
+      "suspended_users": "停止中のアカウント"
+    },
+    "workerOk": "期限切れ処理は稼働中",
+    "workerError": "期限切れ処理でエラー",
+    "flags": {
+      "status": {
+        "open": "未処理",
+        "resolved": "解決済み",
+        "dismissed": "却下",
+        "all": "すべて"
+      },
+      "resolve": "解決",
+      "dismiss": "却下",
+      "resolvedToast": "報告を解決しました。",
+      "dismissedToast": "報告を却下しました。",
+      "empty": "このリストに報告はありません。",
+      "reportCount": "未処理の報告 {{count}} 件",
+      "reporter": "報告者：{{name}}"
+    },
+    "users": {
+      "search": "名前またはメールで検索",
+      "suspend": "停止",
+      "unsuspend": "停止解除",
+      "suspended": "停止中",
+      "reason": "停止理由",
+      "suspendedToast": "ユーザーを停止しました。",
+      "unsuspendedToast": "停止を解除しました。"
+    },
+    "live": {
+      "empty": "現在走行中の乗車はありません。",
+      "passengers": "乗客 {{count}} 人"
+    }
+  }
+}

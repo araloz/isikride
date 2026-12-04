@@ -1,0 +1,474 @@
+{
+  "common": {
+    "loading": "Yükleniyor...",
+    "retry": "Tekrar dene",
+    "submitting": "Gönderiliyor...",
+    "back": "Geri",
+    "free": "Ücretsiz",
+    "postRide": "İlan ver",
+    "backHome": "Ana sayfaya dön",
+    "language": "Dil"
+  },
+  "errors": {
+    "network": "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "unexpected": "Beklenmeyen bir hata oluştu.",
+    "codes": {
+      "AUTH_REQUIRED": "Bu işlem için giriş yapmalısın.",
+      "SESSION_INVALID": "Oturumun sona erdi, lütfen tekrar giriş yap.",
+      "PASSWORD_CHANGED": "Şifren değiştiği için oturumun kapandı. Yeni şifrenle giriş yap.",
+      "ACCOUNT_SUSPENDED": "Hesabın askıya alındı. Destek için yöneticilerle iletişime geç.",
+      "ADMIN_REQUIRED": "Bu işlem için yönetici yetkisi gerekiyor.",
+      "EMAIL_NOT_VERIFIED": "Bu işlem için önce Işık e-posta adresini doğrulamalısın.",
+      "INVALID_CREDENTIALS": "E-posta ya da şifre hatalı.",
+      "ACCOUNT_EXISTS": "Bu e-posta ya da öğrenci numarasıyla zaten bir hesap var.",
+      "EMAIL_DOMAIN_NOT_ALLOWED": "Sadece @isik.edu.tr ve @isikun.edu.tr adresleriyle kayıt olunabilir.",
+      "MISSING_FIELDS": "Lütfen tüm alanları doldur.",
+      "SEATS_UNAVAILABLE": "Bu kadar boş koltuk kalmadı.",
+      "OWN_RIDE": "Kendi ilanından koltuk isteyemezsin.",
+      "RIDE_NOT_BOOKABLE": "Bu yolculuk artık koltuk isteğine açık değil.",
+      "RIDE_ALREADY_DEPARTED": "Bu yolculuk zaten yola çıktı.",
+      "BOOKING_ALREADY_EXISTS": "Bu yolculuk için zaten bekleyen ya da onaylı bir isteğin var.",
+      "BOOKING_NOT_PENDING": "Bu istek artık yanıt beklemiyor.",
+      "BOOKING_ALREADY_CLOSED": "Bu istek zaten kapanmış.",
+      "BOOKING_EXPIRED": "İsteğin yanıt süresi doldu.",
+      "BOOKING_NOT_FOUND": "İstek bulunamadı.",
+      "NOT_BOOKING_OWNER": "Bu isteği sadece gönderen kişi iptal edebilir.",
+      "NOT_RIDE_OWNER": "Bu işlemi sadece ilan sahibi yapabilir.",
+      "INVALID_RIDE_STATUS": "Yolculuğun şu anki durumunda bu işlem yapılamaz.",
+      "RIDE_START_TOO_EARLY": "Yolculuk en erken kalkıştan 30 dakika önce başlatılabilir.",
+      "RIDE_NOT_COMPLETED": "Sadece tamamlanmış yolculuklar puanlanabilir.",
+      "RIDE_NOT_FOUND": "Yolculuk bulunamadı.",
+      "RIDE_NOT_IN_PROGRESS": "Konum sadece yoldaki yolculuklar için gönderilebilir.",
+      "LOCATION_TOO_FREQUENT": "Konum çok sık gönderiliyor; birkaç saniye bekle.",
+      "REVIEW_ALREADY_EXISTS": "Bu kişiyi bu yolculuk için zaten puanladın.",
+      "NOT_PARTICIPANT": "Bu işlemi sadece yolculuğa katılanlar yapabilir.",
+      "INVALID_REVIEW_TARGET": "Bu kişiyi bu yolculuk için puanlayamazsın.",
+      "CANNOT_TARGET_SELF": "Bu işlemi kendi hesabın için yapamazsın.",
+      "FLAG_ALREADY_OPEN": "Bu konuda zaten açık bir bildirimin var.",
+      "FLAG_ALREADY_CLOSED": "Bu bildirim zaten kapatılmış.",
+      "FLAG_NOT_FOUND": "Bildirim bulunamadı.",
+      "USER_NOT_FOUND": "Kullanıcı bulunamadı.",
+      "USER_ALREADY_SUSPENDED": "Bu kullanıcı zaten askıda.",
+      "USER_NOT_SUSPENDED": "Bu kullanıcı askıda değil.",
+      "CANNOT_MANAGE_ADMIN": "Başka bir yöneticinin hesabı askıya alınamaz.",
+      "RESEND_TOO_SOON": "Yeni bir e-posta istemeden önce biraz bekle.",
+      "EMAIL_ALREADY_VERIFIED": "E-posta adresin zaten doğrulanmış.",
+      "EMAIL_SEND_FAILED": "E-posta şu an gönderilemedi, biraz sonra tekrar dene.",
+      "INVALID_OR_EXPIRED_TOKEN": "Bağlantı geçersiz ya da süresi dolmuş.",
+      "INVALID_JSON": "Gönderilen veri okunamadı.",
+      "TOO_MANY_REQUESTS": "Çok fazla deneme yaptın, biraz bekleyip tekrar dene.",
+      "SERVICE_UNAVAILABLE": "Servis şu an kullanılamıyor, biraz sonra tekrar dene.",
+      "ROUTE_NOT_FOUND": "İstenen adres bulunamadı."
+    }
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "search": "Ara",
+    "post": "İlan ver",
+    "myRides": "Yolculuklarım",
+    "profile": "Profil",
+    "menu": "Ana menü"
+  },
+  "server": {
+    "title": "Sunucuya ulaşılamıyor",
+    "generic": "İnternet bağlantını kontrol et ya da biraz sonra tekrar dene.",
+    "dbDown": "Sunucu çalışıyor ama veritabanına bağlanamıyor. Biraz sonra tekrar dene.",
+    "serverDown": "Sunucu şu an yanıt vermiyor. İnternet bağlantını kontrol et ya da biraz sonra tekrar dene."
+  },
+  "auth": {
+    "footnote": "Sadece @isik.edu.tr ve @isikun.edu.tr hesapları",
+    "email": "Üniversite e-postası",
+    "emailValid": "✓ Geçerli Işık Üniversitesi adresi",
+    "emailInvalid": "⚠ Sadece @isik.edu.tr veya @isikun.edu.tr adresleri kabul edilir.",
+    "password": "Şifre"
+  },
+  "login": {
+    "subtitle": "Işık öğrencilerine özel kampüs araç paylaşımı",
+    "title": "Tekrar hoş geldin",
+    "submit": "Giriş Yap",
+    "noAccount": "Hesabın yok mu?",
+    "register": "Kayıt ol",
+    "forgot": "Şifremi unuttum",
+    "reason": {
+      "default": "Oturumun kapandı, lütfen tekrar giriş yap.",
+      "PASSWORD_CHANGED": "Şifren değiştiği için oturumun kapandı. Yeni şifrenle giriş yap.",
+      "ACCOUNT_SUSPENDED": "Hesabın askıya alındı. Destek için yöneticilerle iletişime geç.",
+      "SESSION_INVALID": "Oturumunun süresi doldu, lütfen tekrar giriş yap."
+    }
+  },
+  "register": {
+    "subtitle": "Tek hesap – istediğin zaman sürücü ya da yolcu ol.",
+    "title": "Hesap oluştur",
+    "fullName": "Ad soyad",
+    "fullNamePlaceholder": "Ad Soyad",
+    "studentNumber": "Öğrenci numarası",
+    "passwordPlaceholder": "En az {{count}} karakter",
+    "passwordHint": "En az {{count}} karakter.",
+    "passwordShort": "⚠ Şifre en az {{count}} karakter olmalı.",
+    "kvkk": "KVKK aydınlatma metnini okudum ve kabul ediyorum",
+    "submit": "Kayıt Ol",
+    "haveAccount": "Zaten hesabın var mı?",
+    "login": "Giriş yap",
+    "successVerify": "Hesabın oluşturuldu! Işık e-postana bir doğrulama bağlantısı gönderdik.",
+    "successNoMail": "Hesabın oluşturuldu! Doğrulama e-postası gönderilemedi, profilinden tekrar isteyebilirsin."
+  },
+  "home": {
+    "searchPlaceholder": "Nereye?",
+    "searchHint": "ör. Kadıköy",
+    "upcoming": "Yaklaşan yolculuklar",
+    "activeCount": "{{count}} aktif",
+    "empty": "Henüz yolculuk yok. İlk ilanı sen ver!",
+    "seeDetail": "Detayı gör",
+    "greeting": "Merhaba {{name}}! 👋",
+    "greetingSub": "Bugün kiminle yol arkadaşı oluyorsun?"
+  },
+  "search": {
+    "title": "Yolculuk ara",
+    "from": "Nereden",
+    "to": "Nereye",
+    "fromPlaceholder": "ör. Şile Kampüsü",
+    "toPlaceholder": "ör. Kadıköy",
+    "swap": "⇅ Yer değiştir",
+    "quickPick": "Hızlı seçim",
+    "results": "Sonuçlar",
+    "resultCount": "{{count}} yolculuk",
+    "empty": "Aramana uyan yaklaşan bir yolculuk bulunamadı.",
+    "submit": "Ara",
+    "allUpcoming": "Tüm yaklaşan yolculuklar",
+    "emptyFor": "“{{query}}” için yaklaşan yolculuk bulunamadı.",
+    "clear": "Aramayı temizle",
+    "postInstead": "Bu rotada sen ilan ver",
+    "moreFilters": "Daha fazla filtre",
+    "hideFilters": "Filtreleri gizle",
+    "date": "Tarih",
+    "timeFrom": "En erken",
+    "timeTo": "En geç",
+    "seats": "Kaç kişi?",
+    "minRating": "Sürücü puanı",
+    "anyRating": "Fark etmez",
+    "radius": "Yakınlık",
+    "radiusKm": "{{km}} km içinde",
+    "sort": "Sırala",
+    "sortBy": {
+      "departure": "Kalkış saati",
+      "rating": "Sürücü puanı",
+      "seats": "Boş koltuk"
+    },
+    "loadMore": "Daha fazla göster",
+    "distanceKm": "{{km}} km uzakta",
+    "placeNotFound": "“{{places}}” haritada bulunamadı; bu alan aramaya katılmadı."
+  },
+  "myRides": {
+    "title": "Yolculuklarım",
+    "upcoming": "Yaklaşan ilanlarım",
+    "empty": "Yaklaşan bir ilanın yok.",
+    "joined": "Katıldığım yolculuklar",
+    "joinedEmpty": "Henüz bir yolculuğa katılmadın.",
+    "tabDriver": "İlanlarım",
+    "tabPassenger": "Katıldıklarım",
+    "past": "Geçmiş ilanlarım"
+  },
+  "status": {
+    "cancelled": "İptal edildi",
+    "done": "Tamamlandı",
+    "inProgress": "Yolda",
+    "full": "Dolu",
+    "departed": "Kalkış saati geçti",
+    "seatsLeft": "{{count}} koltuk kaldı",
+    "seatsOf": "{{available}} / {{total}} koltuk boş"
+  },
+  "trip": {
+    "new": "Yeni",
+    "newDriver": "Yeni sürücü",
+    "arrow": "→"
+  },
+  "detail": {
+    "loading": "Yolculuk yükleniyor...",
+    "notFound": "Yolculuk bulunamadı",
+    "origin": "Kalkış",
+    "stop": "Ara durak",
+    "destination": "Varış",
+    "note": "Not:",
+    "createdAt": "İlan tarihi:",
+    "price": "Ücret:",
+    "priceText": "ücretsiz / nakit paylaşımlı (uygulama içi ödeme yok)",
+    "requestSeat": "Koltuk İste",
+    "plateHidden": "Plaka, isteğin onaylanınca görünür."
+  },
+  "post": {
+    "title": "Yolculuk ilanı ver",
+    "from": "Nereden",
+    "to": "Nereye",
+    "stop": "Ara durak {{n}}",
+    "addStop": "+ Ara durak ekle",
+    "date": "Tarih",
+    "time": "Kalkış saati",
+    "pastTime": "⚠ Geçmiş bir saat seçtin. Lütfen ileri bir zaman seç.",
+    "seats": "Boş koltuk",
+    "notes": "Not (araç bilgisi vb.)",
+    "notesPlaceholder": "ör. Gri Renault Clio · 34 ABC 123",
+    "preview": "Rota önizleme",
+    "bookingWarning": "⚠ Koltuk isteklerine {{minutes}} dakika içinde yanıt vermelisin.",
+    "submit": "İlanı Yayınla",
+    "requiredHint": "Nereden, Nereye, tarih ve saat zorunlu. Eklediğin ara durakları da seçmelisin.",
+    "success": "İlanın yayınlandı!"
+  },
+  "place": {
+    "remove": "Sil",
+    "pickedOnMap": "Haritadan seçildi",
+    "choosePreset": "Hazır nokta seç...",
+    "closeMap": "Haritayı kapat",
+    "pickOnMap": "Haritadan seç",
+    "tapHint": "Haritada istediğin noktaya dokun.",
+    "nameLabel": "{{label}} adı"
+  },
+  "stepper": {
+    "decrease": "Bir azalt",
+    "increase": "Bir artır"
+  },
+  "profile": {
+    "verified": "✓ Doğrulanmış öğrenci",
+    "admin": "Yönetici",
+    "rating": "Puan",
+    "noRating": "Henüz puan yok",
+    "memberSince": "Üyelik tarihi",
+    "logout": "Çıkış Yap",
+    "loggedOut": "Çıkış yapıldı",
+    "prefs": {
+      "noSmoking": "Sigara içilmez",
+      "music": "Müzik açık",
+      "chatty": "Sohbet severim",
+      "quiet": "Sessiz yolculuk",
+      "pets": "Evcil hayvan olur",
+      "luggage": "Bagaj yeri var",
+      "iqosOk": "Araçta sigara yok, IQOS olur",
+      "petAllergy": "Evcil hayvan alerjim var"
+    },
+    "about": "Hakkımda",
+    "aboutPlaceholder": "Kendinden biraz bahset: bölümün, nereden nereye gidip geldiğin...",
+    "noAbout": "Henüz bir şey yazmadın. Yol arkadaşların seni tanısın!",
+    "edit": "Düzenle",
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "saved": "Profilin güncellendi",
+    "saveFailed": "Kaydedilemedi, tarayıcı alanı dolu olabilir",
+    "photoChange": "Fotoğrafı değiştir",
+    "photoRemove": "Fotoğrafı kaldır",
+    "photoUpdated": "Fotoğrafın güncellendi",
+    "photoInvalid": "Bu dosya bir fotoğraf değil",
+    "preferences": "Yolculuk tercihlerim",
+    "car": "Aracım",
+    "carModel": "Marka / model",
+    "carColor": "Renk",
+    "carPlate": "Plaka",
+    "noCar": "Araç bilgisi eklenmedi.",
+    "nextRide": "Sıradaki yolculuğum",
+    "noNextRide": "Yaklaşan bir ilanın yok.",
+    "notVerified": "✉ E-posta doğrulanmadı",
+    "reviewCount": "{{count}} değerlendirme",
+    "ridesAsDriver": "Sürücü olarak",
+    "ridesAsPassenger": "Yolcu olarak",
+    "phone": "Telefon",
+    "phoneHint": "Sadece yöneticiler acil durumda görebilir.",
+    "phoneInvalid": "Geçerli bir cep telefonu yaz (ör. 0532 123 45 67).",
+    "plateHint": "Plakan sadece onayladığın yolculara görünür.",
+    "plateInvalid": "Geçerli bir plaka yaz (ör. 34 ABC 123).",
+    "plateVisibility": "Plakan sadece onayladığın yolculara görünür.",
+    "photoLocalNote": "Profil fotoğrafı şimdilik sadece bu cihazda saklanıyor."
+  },
+  "date": {
+    "today": "Bugün",
+    "tomorrow": "Yarın"
+  },
+  "map": {
+    "attribution": "katkıcıları"
+  },
+  "booking": {
+    "status": {
+      "pending": "Onay bekliyor",
+      "rejected": "Reddedildi",
+      "confirmed": "Onaylandı",
+      "timeout_cancelled": "Süresi doldu",
+      "cancelled_by_user": "İptal edildi",
+      "ride_cancelled": "Yolculuk iptal edildi"
+    },
+    "seatsToRequest": "Kaç koltuk?",
+    "sent": "Koltuk isteğin gönderildi!",
+    "yourRequest": "İsteğin",
+    "cancel": "İsteği iptal et",
+    "cancelledToast": "İsteğin iptal edildi",
+    "requestsTitle": "Koltuk istekleri",
+    "noRequests": "Henüz istek yok.",
+    "accept": "Onayla",
+    "reject": "Reddet",
+    "acceptedToast": "İstek onaylandı",
+    "rejectedToast": "İstek reddedildi",
+    "seatsCount": "{{count}} koltuk",
+    "previous": {
+      "rejected": "Önceki isteğin reddedildi.",
+      "timeout_cancelled": "Önceki isteğine sürücü zamanında yanıt vermedi.",
+      "ride_cancelled": "Sürücü bu yolculuğu iptal etti."
+    },
+    "timeLeft": "Sürücünün yanıt vermesi için {{count}} dk kaldı",
+    "answerWithin": "Yanıtlamak için {{count}} dk kaldı",
+    "expiring": "Süre doluyor...",
+    "confirmedHint": "Harika! Kalkış saatinde buluşma noktasında ol. Plaka bilgisi yukarıda.",
+    "confirmedSeats": "{{count}} koltuk onaylandı",
+    "pendingCount": "{{count}} istek bekliyor",
+    "addDetails": "Buluşma noktası / not ekle",
+    "pickupPoint": "Buluşma noktası",
+    "pickupPlaceholder": "ör. Ümraniye Metro çıkışı",
+    "noteToDriver": "Sürücüye not",
+    "notePlaceholder": "ör. Küçük bir valizim var",
+    "holdHint": "Koltuk sen isteyince ayrılır; sürücü 30 dakika içinde yanıt vermezse istek kendiliğinden düşer."
+  },
+  "rating": {
+    "title": "Puan ver",
+    "rateDriver": "Sürücünü puanla",
+    "ratePassengers": "Yolcularını puanla",
+    "commentPlaceholder": "İstersen kısa bir yorum yaz...",
+    "submit": "Puanı gönder",
+    "thanks": "Teşekkürler, puanın kaydedildi!",
+    "yourRating": "Verdiğin puan:",
+    "starLabel": "{{count}} yıldız",
+    "rateNow": "Puan ver",
+    "pendingTitle": "Puanlamayı bekleyenler",
+    "role": {
+      "driver": "Sürücü",
+      "passenger": "Yolcu"
+    },
+    "tags": {
+      "punctual": "Dakik",
+      "safe_driving": "Güvenli sürüş",
+      "friendly": "Güler yüzlü",
+      "clean_car": "Temiz araç",
+      "good_route": "İyi rota",
+      "respectful": "Saygılı"
+    }
+  },
+  "forgot": {
+    "title": "Şifremi unuttum",
+    "subtitle": "Endişelenme, birlikte halledelim.",
+    "hint": "Işık e-posta adresini yaz; şifreni yenilemen için bir bağlantı gönderelim.",
+    "submit": "Bağlantı gönder",
+    "sent": "Bu adres kayıtlıysa birkaç dakika içinde bir şifre sıfırlama bağlantısı gelecek. Gelen kutunu (ve gereksiz klasörünü) kontrol et.",
+    "backToLogin": "Girişe dön"
+  },
+  "verify": {
+    "banner": "{{email}} adresini doğrula; ilan vermek ve koltuk istemek için gerekli.",
+    "resend": "Tekrar gönder",
+    "check": "Doğruladım",
+    "resent": "Doğrulama e-postası tekrar gönderildi.",
+    "done": "Teşekkürler, e-postan doğrulandı!",
+    "notYet": "Henüz doğrulanmamış görünüyor. E-postadaki bağlantıya tıkladın mı?",
+    "neededToBook": "Koltuk isteyebilmek için önce Işık e-posta adresini doğrulamalısın.",
+    "neededToPost": "İlan verebilmek için önce Işık e-posta adresini doğrulamalısın. Gelen kutundaki bağlantıya tıkla.",
+    "goVerify": "Profilime git"
+  },
+  "rideActions": {
+    "start": "Yolculuğu başlat",
+    "finish": "Yolculuğu bitir",
+    "cancel": "İlanı iptal et",
+    "cancelYes": "Evet, iptal et",
+    "back": "Vazgeç",
+    "startHint": "Kalkışa {{minutes}} dakika kala başlatabilirsin.",
+    "confirmCancel": "İlanı iptal edersen bekleyen ve onaylanan tüm istekler iptal olur. Emin misin?",
+    "confirmStart": "{{count}} istek hâlâ yanıt bekliyor; yolculuğu başlatırsan reddedilecekler. Devam edilsin mi?",
+    "done": {
+      "start": "İyi yolculuklar! 🚗",
+      "finish": "Yolculuk tamamlandı. Yol arkadaşlarını puanlamayı unutma ⭐",
+      "cancel": "İlan iptal edildi."
+    }
+  },
+  "tracking": {
+    "title": "Canlı takip",
+    "eta": "Tahmini varış",
+    "remaining": "Kalan yol",
+    "waiting": "Sürücünün konumu bekleniyor...",
+    "startSharing": "Konumumu paylaş",
+    "stopSharing": "Paylaşımı durdur",
+    "sharing": "Konumun yolcularla paylaşılıyor",
+    "alerts": {
+      "off_route": "Rotadan çıkıldı",
+      "long_stop": "Uzun süredir duruyor",
+      "signal_lost": "Sinyal yok"
+    },
+    "geoErrors": {
+      "denied": "Konum izni verilmedi. Tarayıcı ayarlarından izin ver.",
+      "unavailable": "Konum alınamadı.",
+      "unsupported": "Bu cihaz konum paylaşımını desteklemiyor."
+    }
+  },
+  "report": {
+    "open": "Sorun bildir",
+    "title": "Sorun bildir",
+    "hint": "Bildirimin sadece yöneticilere gider; karşı taraf görmez.",
+    "reason": "Sebep",
+    "reasons": {
+      "unsafe_driving": "Tehlikeli sürüş",
+      "no_show": "Gelmedi",
+      "harassment": "Taciz / rahatsız edici davranış",
+      "fake_profile": "Sahte profil",
+      "other": "Diğer"
+    },
+    "descriptionPlaceholder": "Ne oldu? (isteğe bağlı)",
+    "submit": "Gönder",
+    "sent": "Bildirimin yöneticilere iletildi.",
+    "sentNote": "Bildirimin alındı. Teşekkürler!"
+  },
+  "publicProfile": {
+    "memberSince": "{{date}} tarihinden beri üye",
+    "noAbout": "Henüz kendinden bahsetmemiş.",
+    "reviews": "Hakkında yazılanlar",
+    "noReviews": "Henüz değerlendirme yok.",
+    "notFound": "Kullanıcı bulunamadı"
+  },
+  "admin": {
+    "title": "Yönetici paneli",
+    "tabs": {
+      "overview": "Özet",
+      "flags": "Bildirimler",
+      "users": "Kullanıcılar",
+      "live": "Canlı",
+      "logs": "Kayıtlar"
+    },
+    "stats": {
+      "students": "Öğrenci",
+      "upcoming_rides": "Yaklaşan ilan",
+      "rides_in_progress": "Yolda",
+      "pending_bookings": "Bekleyen istek",
+      "open_flags": "Açık bildirim",
+      "suspended_users": "Askıdaki hesap"
+    },
+    "workerOk": "Zaman aşımı görevi çalışıyor",
+    "workerError": "Zaman aşımı görevinde hata var",
+    "flags": {
+      "status": {
+        "open": "Açık",
+        "resolved": "Çözüldü",
+        "dismissed": "Geçersiz",
+        "all": "Tümü"
+      },
+      "resolve": "Çözüldü",
+      "dismiss": "Geçersiz say",
+      "resolvedToast": "Bildirim çözüldü olarak kapatıldı.",
+      "dismissedToast": "Bildirim geçersiz sayıldı.",
+      "empty": "Bu listede bildirim yok.",
+      "reportCount": "{{count}} açık bildirim",
+      "reporter": "Bildiren: {{name}}"
+    },
+    "users": {
+      "search": "İsim ya da e-posta ara",
+      "suspend": "Askıya al",
+      "unsuspend": "Askıyı kaldır",
+      "suspended": "Askıda",
+      "reason": "Askıya alma sebebi",
+      "suspendedToast": "Kullanıcı askıya alındı.",
+      "unsuspendedToast": "Kullanıcının askısı kaldırıldı."
+    },
+    "live": {
+      "empty": "Şu an yolda olan yolculuk yok.",
+      "passengers": "{{count}} yolcu"
+    }
+  }
+}

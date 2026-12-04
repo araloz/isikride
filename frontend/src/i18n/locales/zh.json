@@ -1,0 +1,474 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "retry": "重试",
+    "submitting": "发送中...",
+    "back": "返回",
+    "free": "免费",
+    "postRide": "发布行程",
+    "backHome": "返回首页",
+    "language": "语言"
+  },
+  "errors": {
+    "network": "无法连接服务器，请检查网络。",
+    "unexpected": "发生了意外错误。",
+    "codes": {
+      "AUTH_REQUIRED": "请先登录。",
+      "SESSION_INVALID": "会话已过期，请重新登录。",
+      "PASSWORD_CHANGED": "密码已更改，你已退出登录。请用新密码登录。",
+      "ACCOUNT_SUSPENDED": "你的账号已被停用，请联系管理员。",
+      "ADMIN_REQUIRED": "此操作需要管理员权限。",
+      "EMAIL_NOT_VERIFIED": "请先验证你的 Işık 邮箱。",
+      "INVALID_CREDENTIALS": "邮箱或密码错误。",
+      "ACCOUNT_EXISTS": "该邮箱或学号已注册。",
+      "EMAIL_DOMAIN_NOT_ALLOWED": "仅支持 @isik.edu.tr 和 @isikun.edu.tr 邮箱注册。",
+      "MISSING_FIELDS": "请填写所有字段。",
+      "SEATS_UNAVAILABLE": "剩余空座不足。",
+      "OWN_RIDE": "不能在自己的行程中申请座位。",
+      "RIDE_NOT_BOOKABLE": "该行程已不再接受申请。",
+      "RIDE_ALREADY_DEPARTED": "该行程已出发。",
+      "BOOKING_ALREADY_EXISTS": "你在该行程已有待处理或已确认的申请。",
+      "BOOKING_NOT_PENDING": "该申请已不在等待回复。",
+      "BOOKING_ALREADY_CLOSED": "该申请已关闭。",
+      "BOOKING_EXPIRED": "该申请的回复时间已过。",
+      "BOOKING_NOT_FOUND": "未找到申请。",
+      "NOT_BOOKING_OWNER": "只有申请人可以取消此申请。",
+      "NOT_RIDE_OWNER": "只有该行程的司机可以操作。",
+      "INVALID_RIDE_STATUS": "行程当前状态下无法执行此操作。",
+      "RIDE_START_TOO_EARLY": "最早可在出发前 30 分钟开始行程。",
+      "RIDE_NOT_COMPLETED": "只能评价已完成的行程。",
+      "RIDE_NOT_FOUND": "未找到行程。",
+      "RIDE_NOT_IN_PROGRESS": "只有进行中的行程才能发送位置。",
+      "LOCATION_TOO_FREQUENT": "位置发送过于频繁，请稍等几秒。",
+      "REVIEW_ALREADY_EXISTS": "你已为此行程评价过此人。",
+      "NOT_PARTICIPANT": "只有行程参与者可以操作。",
+      "INVALID_REVIEW_TARGET": "你不能在此行程中评价此人。",
+      "CANNOT_TARGET_SELF": "不能对自己的账号执行此操作。",
+      "FLAG_ALREADY_OPEN": "你已有关于此事的未处理举报。",
+      "FLAG_ALREADY_CLOSED": "该举报已关闭。",
+      "FLAG_NOT_FOUND": "未找到举报。",
+      "USER_NOT_FOUND": "未找到用户。",
+      "USER_ALREADY_SUSPENDED": "该用户已被停用。",
+      "USER_NOT_SUSPENDED": "该用户未被停用。",
+      "CANNOT_MANAGE_ADMIN": "不能停用其他管理员的账号。",
+      "RESEND_TOO_SOON": "请稍后再请求新的邮件。",
+      "EMAIL_ALREADY_VERIFIED": "你的邮箱已验证。",
+      "EMAIL_SEND_FAILED": "邮件暂时无法发送，请稍后再试。",
+      "INVALID_OR_EXPIRED_TOKEN": "链接无效或已过期。",
+      "INVALID_JSON": "无法读取发送的数据。",
+      "TOO_MANY_REQUESTS": "尝试次数过多，请稍后再试。",
+      "SERVICE_UNAVAILABLE": "服务暂不可用，请稍后再试。",
+      "ROUTE_NOT_FOUND": "未找到请求的地址。"
+    }
+  },
+  "nav": {
+    "home": "首页",
+    "search": "搜索",
+    "post": "发布",
+    "myRides": "我的行程",
+    "profile": "我的",
+    "menu": "主菜单"
+  },
+  "server": {
+    "title": "无法连接服务器",
+    "generic": "请检查网络连接，或稍后再试。",
+    "dbDown": "服务器在运行，但无法连接数据库。请稍后再试。",
+    "serverDown": "服务器暂时没有响应。请检查网络或稍后再试。"
+  },
+  "auth": {
+    "footnote": "仅限 @isik.edu.tr 和 @isikun.edu.tr 账号",
+    "email": "学校邮箱",
+    "emailValid": "✓ 有效的 Işık 大学邮箱",
+    "emailInvalid": "⚠ 仅接受 @isik.edu.tr 或 @isikun.edu.tr 邮箱。",
+    "password": "密码"
+  },
+  "login": {
+    "subtitle": "Işık 学生专属校园拼车",
+    "title": "欢迎回来",
+    "submit": "登录",
+    "noAccount": "还没有账号？",
+    "register": "注册",
+    "forgot": "忘记密码？",
+    "reason": {
+      "default": "你已退出登录，请重新登录。",
+      "PASSWORD_CHANGED": "密码已更改，你已退出登录。",
+      "ACCOUNT_SUSPENDED": "你的账号已被停用，请联系管理员。",
+      "SESSION_INVALID": "会话已过期，请重新登录。"
+    }
+  },
+  "register": {
+    "subtitle": "一个账号，随时做司机或乘客。",
+    "title": "创建账号",
+    "fullName": "姓名",
+    "fullNamePlaceholder": "名 姓",
+    "studentNumber": "学号",
+    "passwordPlaceholder": "至少 {{count}} 个字符",
+    "passwordHint": "至少 {{count}} 个字符。",
+    "passwordShort": "⚠ 密码至少需要 {{count}} 个字符。",
+    "kvkk": "我已阅读并接受 KVKK 隐私声明",
+    "submit": "注册",
+    "haveAccount": "已有账号？",
+    "login": "登录",
+    "successVerify": "账号已创建！我们已向你的 Işık 邮箱发送验证链接。",
+    "successNoMail": "账号已创建！验证邮件未能发送，可在个人资料中重新申请。"
+  },
+  "home": {
+    "searchPlaceholder": "去哪里？",
+    "searchHint": "例如 Kadıköy",
+    "upcoming": "即将出发的行程",
+    "activeCount": "{{count}} 个可预约",
+    "empty": "还没有行程。来发布第一个吧！",
+    "seeDetail": "查看详情",
+    "greeting": "你好，{{name}}！👋",
+    "greetingSub": "今天和谁一起出发？"
+  },
+  "search": {
+    "title": "搜索行程",
+    "from": "出发地",
+    "to": "目的地",
+    "fromPlaceholder": "例如 Şile 校区",
+    "toPlaceholder": "例如 Kadıköy",
+    "swap": "⇅ 交换",
+    "quickPick": "快速选择",
+    "results": "结果",
+    "resultCount": "{{count}} 个行程",
+    "empty": "没有符合条件的行程。",
+    "submit": "搜索",
+    "allUpcoming": "所有即将出发的行程",
+    "emptyFor": "没有找到“{{query}}”的行程。",
+    "clear": "清除搜索",
+    "postInstead": "在这条路线上发布行程",
+    "moreFilters": "更多筛选",
+    "hideFilters": "隐藏筛选",
+    "date": "日期",
+    "timeFrom": "最早",
+    "timeTo": "最晚",
+    "seats": "几个人？",
+    "minRating": "司机评分",
+    "anyRating": "不限",
+    "radius": "距离",
+    "radiusKm": "{{km}} 公里内",
+    "sort": "排序",
+    "sortBy": {
+      "departure": "出发时间",
+      "rating": "司机评分",
+      "seats": "空座"
+    },
+    "loadMore": "加载更多",
+    "distanceKm": "距离 {{km}} 公里",
+    "placeNotFound": "地图上未找到“{{places}}”，未计入搜索。"
+  },
+  "myRides": {
+    "title": "我的行程",
+    "upcoming": "我发布的行程",
+    "empty": "你还没有即将出发的行程。",
+    "joined": "我加入的行程",
+    "joinedEmpty": "你还没有加入任何行程。",
+    "tabDriver": "我发布的",
+    "tabPassenger": "我加入的",
+    "past": "我过去的行程"
+  },
+  "status": {
+    "cancelled": "已取消",
+    "done": "已完成",
+    "inProgress": "行驶中",
+    "full": "已满",
+    "departed": "已出发",
+    "seatsLeft": "剩余 {{count}} 个座位",
+    "seatsOf": "空座 {{available}} / {{total}}"
+  },
+  "trip": {
+    "new": "新",
+    "newDriver": "新司机",
+    "arrow": "→"
+  },
+  "detail": {
+    "loading": "正在加载行程...",
+    "notFound": "找不到该行程",
+    "origin": "出发",
+    "stop": "途经点",
+    "destination": "到达",
+    "note": "备注：",
+    "createdAt": "发布日期：",
+    "price": "费用：",
+    "priceText": "免费 / 现金分摊（无应用内支付）",
+    "requestSeat": "申请座位",
+    "plateHidden": "申请确认后可见车牌。"
+  },
+  "post": {
+    "title": "发布行程",
+    "from": "出发地",
+    "to": "目的地",
+    "stop": "途经点 {{n}}",
+    "addStop": "+ 添加途经点",
+    "date": "日期",
+    "time": "出发时间",
+    "pastTime": "⚠ 这个时间已经过去了，请选择之后的时间。",
+    "seats": "空座位",
+    "notes": "备注（车辆信息等）",
+    "notesPlaceholder": "例如 灰色雷诺 Clio · 34 ABC 123",
+    "preview": "路线预览",
+    "bookingWarning": "⚠ 你需要在 {{minutes}} 分钟内回复座位申请。",
+    "submit": "发布行程",
+    "requiredHint": "出发地、目的地、日期和时间为必填项，添加的途经点也必须选择。",
+    "success": "行程已发布！"
+  },
+  "place": {
+    "remove": "删除",
+    "pickedOnMap": "已在地图上选择",
+    "choosePreset": "选择地点...",
+    "closeMap": "关闭地图",
+    "pickOnMap": "在地图上选择",
+    "tapHint": "点击地图上的任意位置。",
+    "nameLabel": "{{label}}名称"
+  },
+  "stepper": {
+    "decrease": "减少",
+    "increase": "增加"
+  },
+  "profile": {
+    "verified": "✓ 已认证学生",
+    "admin": "管理员",
+    "rating": "评分",
+    "noRating": "暂无评分",
+    "memberSince": "注册时间",
+    "logout": "退出登录",
+    "loggedOut": "已退出登录",
+    "prefs": {
+      "noSmoking": "禁止吸烟",
+      "music": "放音乐",
+      "chatty": "喜欢聊天",
+      "quiet": "安静出行",
+      "pets": "可带宠物",
+      "luggage": "有行李空间",
+      "iqosOk": "车内禁烟，可以用 IQOS",
+      "petAllergy": "我对宠物过敏"
+    },
+    "about": "关于我",
+    "aboutPlaceholder": "介绍一下自己：你的专业、常走的路线……",
+    "noAbout": "还没有写任何内容。让同行的人认识你吧！",
+    "edit": "编辑",
+    "save": "保存",
+    "cancel": "取消",
+    "saved": "资料已更新",
+    "saveFailed": "保存失败，浏览器存储空间可能已满",
+    "photoChange": "更换照片",
+    "photoRemove": "移除照片",
+    "photoUpdated": "照片已更新",
+    "photoInvalid": "这个文件不是照片",
+    "preferences": "出行偏好",
+    "car": "我的车",
+    "carModel": "品牌 / 型号",
+    "carColor": "颜色",
+    "carPlate": "车牌",
+    "noCar": "还没有添加车辆信息。",
+    "nextRide": "我的下一趟行程",
+    "noNextRide": "你还没有即将出发的行程。",
+    "notVerified": "✉ 邮箱未验证",
+    "reviewCount": "{{count}} 条评价",
+    "ridesAsDriver": "作为司机",
+    "ridesAsPassenger": "作为乘客",
+    "phone": "电话",
+    "phoneHint": "仅管理员在紧急情况下可见。",
+    "phoneInvalid": "请输入有效的手机号（例如 0532 123 45 67）。",
+    "plateHint": "车牌仅对你确认的乘客可见。",
+    "plateInvalid": "请输入有效的车牌（例如 34 ABC 123）。",
+    "plateVisibility": "车牌仅对你确认的乘客可见。",
+    "photoLocalNote": "头像目前只保存在此设备上。"
+  },
+  "date": {
+    "today": "今天",
+    "tomorrow": "明天"
+  },
+  "map": {
+    "attribution": "贡献者"
+  },
+  "booking": {
+    "status": {
+      "pending": "等待确认",
+      "rejected": "已拒绝",
+      "confirmed": "已确认",
+      "timeout_cancelled": "已过期",
+      "cancelled_by_user": "已取消",
+      "ride_cancelled": "行程已取消"
+    },
+    "seatsToRequest": "要几个座位？",
+    "sent": "座位申请已发送！",
+    "yourRequest": "你的申请",
+    "cancel": "取消申请",
+    "cancelledToast": "申请已取消",
+    "requestsTitle": "座位申请",
+    "noRequests": "暂无申请。",
+    "accept": "接受",
+    "reject": "拒绝",
+    "acceptedToast": "已接受申请",
+    "rejectedToast": "已拒绝申请",
+    "seatsCount": "{{count}} 个座位",
+    "previous": {
+      "rejected": "你之前的申请被拒绝了。",
+      "timeout_cancelled": "司机未及时回复你之前的申请。",
+      "ride_cancelled": "司机取消了此行程。"
+    },
+    "timeLeft": "司机还有 {{count}} 分钟回复",
+    "answerWithin": "还剩 {{count}} 分钟回复",
+    "expiring": "时间快到了...",
+    "confirmedHint": "太好了！请准时到达上车点。车牌见上方。",
+    "confirmedSeats": "已确认 {{count}} 个座位",
+    "pendingCount": "{{count}} 个申请待处理",
+    "addDetails": "添加上车点 / 备注",
+    "pickupPoint": "上车点",
+    "pickupPlaceholder": "例如 Ümraniye 地铁出口",
+    "noteToDriver": "给司机的备注",
+    "notePlaceholder": "例如 我有一个小行李箱",
+    "holdHint": "申请后座位立即保留；司机 30 分钟内未回复，申请将自动失效。"
+  },
+  "rating": {
+    "title": "评分",
+    "rateDriver": "给司机评分",
+    "ratePassengers": "给乘客评分",
+    "commentPlaceholder": "可以写一句简短评价……",
+    "submit": "提交评分",
+    "thanks": "谢谢，评分已保存！",
+    "yourRating": "你的评分：",
+    "starLabel": "{{count}} 星",
+    "rateNow": "去评分",
+    "pendingTitle": "等待你的评价",
+    "role": {
+      "driver": "司机",
+      "passenger": "乘客"
+    },
+    "tags": {
+      "punctual": "准时",
+      "safe_driving": "驾驶安全",
+      "friendly": "友好",
+      "clean_car": "车内整洁",
+      "good_route": "路线合理",
+      "respectful": "有礼貌"
+    }
+  },
+  "forgot": {
+    "title": "忘记密码",
+    "subtitle": "别担心，我们一起解决。",
+    "hint": "输入你的 Işık 邮箱，我们会发送重置密码的链接。",
+    "submit": "发送链接",
+    "sent": "如果该邮箱已注册，几分钟内会收到链接。也请检查垃圾邮件。",
+    "backToLogin": "返回登录"
+  },
+  "verify": {
+    "banner": "请验证 {{email}}，发布行程和申请座位都需要。",
+    "resend": "重新发送",
+    "check": "我已验证",
+    "resent": "验证邮件已重新发送。",
+    "done": "谢谢，邮箱已验证！",
+    "notYet": "似乎还未验证。你点击邮件中的链接了吗？",
+    "neededToBook": "申请座位前请先验证 Işık 邮箱。",
+    "neededToPost": "发布行程前请先验证 Işık 邮箱。",
+    "goVerify": "前往我的资料"
+  },
+  "rideActions": {
+    "start": "开始行程",
+    "finish": "结束行程",
+    "cancel": "取消行程",
+    "cancelYes": "是的，取消",
+    "back": "返回",
+    "startHint": "可在出发前 {{minutes}} 分钟开始。",
+    "confirmCancel": "取消后所有待处理和已确认的申请都会被取消。确定吗？",
+    "confirmStart": "还有 {{count}} 个申请待处理；开始行程会将其拒绝。继续吗？",
+    "done": {
+      "start": "一路顺风！🚗",
+      "finish": "行程已完成。别忘了评价你的同行者 ⭐",
+      "cancel": "行程已取消。"
+    }
+  },
+  "tracking": {
+    "title": "实时追踪",
+    "eta": "预计到达",
+    "remaining": "剩余距离",
+    "waiting": "正在等待司机位置...",
+    "startSharing": "共享我的位置",
+    "stopSharing": "停止共享",
+    "sharing": "你的位置正在与乘客共享",
+    "alerts": {
+      "off_route": "偏离路线",
+      "long_stop": "长时间停留",
+      "signal_lost": "无信号"
+    },
+    "geoErrors": {
+      "denied": "位置权限被拒绝，请在浏览器设置中允许。",
+      "unavailable": "无法获取位置。",
+      "unsupported": "此设备不支持位置共享。"
+    }
+  },
+  "report": {
+    "open": "举报问题",
+    "title": "举报问题",
+    "hint": "举报只发送给管理员，对方看不到。",
+    "reason": "原因",
+    "reasons": {
+      "unsafe_driving": "危险驾驶",
+      "no_show": "未到场",
+      "harassment": "骚扰",
+      "fake_profile": "虚假资料",
+      "other": "其他"
+    },
+    "descriptionPlaceholder": "发生了什么？（可选）",
+    "submit": "发送",
+    "sent": "举报已发送给管理员。",
+    "sentNote": "举报已收到，谢谢！"
+  },
+  "publicProfile": {
+    "memberSince": "{{date}} 加入",
+    "noAbout": "还没有写自我介绍。",
+    "reviews": "评价",
+    "noReviews": "暂无评价。",
+    "notFound": "未找到用户"
+  },
+  "admin": {
+    "title": "管理后台",
+    "tabs": {
+      "overview": "概览",
+      "flags": "举报",
+      "users": "用户",
+      "live": "实时",
+      "logs": "日志"
+    },
+    "stats": {
+      "students": "学生",
+      "upcoming_rides": "即将出发",
+      "rides_in_progress": "行驶中",
+      "pending_bookings": "待处理申请",
+      "open_flags": "未处理举报",
+      "suspended_users": "已停用账号"
+    },
+    "workerOk": "超时任务运行正常",
+    "workerError": "超时任务出错",
+    "flags": {
+      "status": {
+        "open": "未处理",
+        "resolved": "已解决",
+        "dismissed": "已驳回",
+        "all": "全部"
+      },
+      "resolve": "已解决",
+      "dismiss": "驳回",
+      "resolvedToast": "举报已解决。",
+      "dismissedToast": "举报已驳回。",
+      "empty": "此列表没有举报。",
+      "reportCount": "{{count}} 个未处理举报",
+      "reporter": "举报人：{{name}}"
+    },
+    "users": {
+      "search": "搜索姓名或邮箱",
+      "suspend": "停用",
+      "unsuspend": "恢复",
+      "suspended": "已停用",
+      "reason": "停用原因",
+      "suspendedToast": "用户已停用。",
+      "unsuspendedToast": "用户已恢复。"
+    },
+    "live": {
+      "empty": "目前没有行驶中的行程。",
+      "passengers": "{{count}} 名乘客"
+    }
+  }
+}
