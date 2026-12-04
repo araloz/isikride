@@ -8,6 +8,12 @@ import { RIDE_START_WINDOW_MINUTES } from "../utils/constants.js";
 
 const router = Router();
 
+// Canlı takip sütunları: ilan detayında sadece katılımcılar ve admin görür.
+const PRIVATE_TRACKING_FIELDS = [
+  "last_lat", "last_lng", "last_location_at", "remaining_distance_m",
+  "eta_at", "eta_updated_at", "off_route", "stopped_since",
+];
+
 router.use(requireAuth); // Tüm rotalar için kimlik doğrulama gerektir
 
 const UUID_REGEX =
@@ -147,16 +153,25 @@ router.get("/:id", async (req, res) => {
     return res.status(404).json({ error: "Yolculuk bulunamadı." });
   }
 
-  // Gizlilik: plakayı sadece sürücü ve onaylı yolcuları görür (arabayı bulabilsinler diye).
-  if (ride.driver_id !== req.user.id) {
+    // Gizlilik: plaka ve canlı konum bilgileri sadece sürücüye, onaylı yolculara ve admin'e.
+  const isDriver = ride.driver_id === req.user.id;
+  const isAdmin = req.user.role === "admin";
+  let isPassenger = false;
+  if (!isDriver && !isAdmin) {
     const confirmed = await pool.query(
       "SELECT 1 FROM bookings WHERE ride_id = $1 AND passenger_id = $2 AND status = 'confirmed'",
       [id, req.user.id],
     );
-    if (confirmed.rowCount === 0) {
-      ride.driver_car_plate = null;
+    isPassenger = confirmed.rowCount > 0;
+  }
+  if (!isDriver && !isAdmin && !isPassenger) {
+    ride.driver_car_plate = null;
+    for (const field of PRIVATE_TRACKING_FIELDS) {
+      delete ride[field];
     }
   }
+  // Rota çizgisi büyük ilan detayında değil /api/tracking/:id'de dönüyor.
+  delete ride.route_geometry;
 
   const stopsResult = await pool.query(
     `SELECT stop_order, stop_name, latitude, longitude

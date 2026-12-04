@@ -35,3 +35,5 @@ export const ETA_REFRESH_MS = 30 * 1000;            // OSRM'den varış tahmini 
 export const OFF_ROUTE_THRESHOLD_M = 500;           // rotaya 500 m'den uzaksa "rotadan saptı"
 export const LONG_STOP_MINUTES = 5;                 // 5 dk boyunca...
 export const LONG_STOP_RADIUS_M = 100;              // ...100 m içinde kaldıysa "uzun süre durdu"
+export const SIGNAL_LOST_SECONDS = 120;              // 2 dk konum gelmezse "sinyal yok"
+export const TRAIL_MAX_POINTS = 500;                // iz için döndürülecek en fazla konum

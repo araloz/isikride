@@ -2,6 +2,7 @@ import { Router } from "express";
 import { pool } from "../db.js";
 import { logAction } from "../utils/audit.js";
 import { requireAuth } from "../middleware/requireAuth.js";
+import { requireAdmin } from "../middleware/requireAdmin.js";
 import {
   ETA_REFRESH_MS,
   LOCATION_MIN_INTERVAL_MS,
@@ -9,6 +10,8 @@ import {
   LONG_STOP_RADIUS_M,
   OFF_ROUTE_THRESHOLD_M,
   UUID_REGEX,
+  SIGNAL_LOST_SECONDS,
+  TRAIL_MAX_POINTS,
 } from "../utils/constants.js";
 import { distanceToRouteMeters, haversineMeters } from "../utils/geo.js";
 import { getRoute } from "../services/routing.js";
@@ -168,6 +171,102 @@ router.post("/:rideId/location", async (req, res) => {
     offRoute,
     distanceFromRoute,
     stoppedSince,
+  });
+});
+
+// Bir yolculuğun uyarılarını tek listede toplar: ["off_route", "long_stop", "signal_lost"]
+function buildAlerts(ride) {
+  const alerts = [];
+  if (ride.off_route) alerts.push("off_route");
+  if (ride.stopped_since) alerts.push("long_stop");
+  if (ride.signal_lost) alerts.push("signal_lost");
+  return alerts;
+}
+
+// GET /api/tracking/live → (admin) yoldaki bütün yolculuklar, son durumlarıyla
+// DİKKAT: "/:rideId" adresinden ÖNCE tanımlı olmalı, yoksa "live" bir id sanılır.
+router.get("/live", requireAdmin, async (req, res) => {
+  const result = await pool.query(
+    `SELECT r.id, r.origin_name, r.destination_name, r.departure_time, r.started_at,
+            r.last_lat, r.last_lng, r.last_location_at,
+            r.remaining_distance_m, r.eta_at, r.route_distance_m, r.route_source,
+            r.off_route, r.stopped_since,
+            u.full_name AS driver_name, u.phone_number AS driver_phone,
+            u.car_model, u.car_color, u.car_plate,
+            (SELECT count(*)::int FROM bookings b
+               WHERE b.ride_id = r.id AND b.status = 'confirmed') AS passenger_count,
+            EXTRACT(EPOCH FROM now() - r.last_location_at)::int AS seconds_since_last_location,
+            (r.last_location_at IS NULL
+               OR r.last_location_at < now() - make_interval(secs => $1)) AS signal_lost
+     FROM rides r
+     JOIN users u ON u.id = r.driver_id
+     WHERE r.status = 'in_progress'
+     ORDER BY r.started_at`,
+    [SIGNAL_LOST_SECONDS],
+  );
+
+  const rides = result.rows.map((ride) => ({ ...ride, alerts: buildAlerts(ride) }));
+  // Uyarısı olanlar listenin başına.
+  rides.sort((a, b) => b.alerts.length - a.alerts.length);
+
+  res.json({ rides, checkedAt: new Date().toISOString() });
+});
+
+// GET /api/tracking/:rideId → bir yolculuğun rotası, gidilen iz ve varış tahmini
+// Görebilenler: sürücü, onaylı yolcular, admin.
+router.get("/:rideId", async (req, res) => {
+  const { rideId } = req.params;
+  if (!UUID_REGEX.test(rideId)) {
+    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+  }
+
+  const rideResult = await pool.query(
+    `SELECT id, driver_id, status, origin_name, origin_lat, origin_lng,
+            destination_name, dest_lat, dest_lng, departure_time, started_at, finished_at,
+            route_geometry, route_distance_m, route_duration_s, route_source,
+            last_lat, last_lng, last_location_at, remaining_distance_m, eta_at,
+            off_route, stopped_since,
+            (last_location_at IS NULL
+               OR last_location_at < now() - make_interval(secs => $2)) AS signal_lost
+     FROM rides WHERE id = $1`,
+    [rideId, SIGNAL_LOST_SECONDS],
+  );
+  const ride = rideResult.rows[0];
+  if (!ride) {
+    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+  }
+
+  // Yetki: konum hassas bir bilgi (KVKK) — sadece yolculukta olanlar ve admin.
+  const isDriver = ride.driver_id === req.user.id;
+  const isAdmin = req.user.role === "admin";
+  let isPassenger = false;
+  if (!isDriver && !isAdmin) {
+    const confirmed = await pool.query(
+      "SELECT 1 FROM bookings WHERE ride_id = $1 AND passenger_id = $2 AND status = 'confirmed'",
+      [rideId, req.user.id],
+    );
+    isPassenger = confirmed.rowCount > 0;
+  }
+  if (!isDriver && !isAdmin && !isPassenger) {
+    return res.status(403).json({ error: "Bu yolculuğun konumunu sadece katılımcılar görebilir." });
+  }
+
+  // Gidilen iz: en yeni TRAIL_MAX_POINTS konumu, eskiden yeniye sıralı.
+  const trailResult = await pool.query(
+    `SELECT latitude, longitude, speed_kmh, recorded_at FROM (
+       SELECT latitude, longitude, speed_kmh, recorded_at
+       FROM ride_locations
+       WHERE ride_id = $1
+       ORDER BY recorded_at DESC
+       LIMIT $2
+     ) AS latest
+     ORDER BY recorded_at`,
+    [rideId, TRAIL_MAX_POINTS],
+  );
+
+  res.json({
+    ride: { ...ride, alerts: ride.status === "in_progress" ? buildAlerts(ride) : [] },
+    trail: trailResult.rows,
   });
 });
 
