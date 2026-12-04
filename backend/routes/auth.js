@@ -1,6 +1,7 @@
 import {Router} from "express";
 import bcrypt from "bcryptjs";
 import {pool} from "../db.js";
+import { logAction } from "../utils/audit.js";
 import {createToken} from "../utils/token.js";
 import {isUniversityEmail} from "../utils/validation.js";
 import {requireAuth} from "../middleware/requireAuth.js";
@@ -59,6 +60,12 @@ router.post("/login", async (req, res) => {
     const passwordOk = user ? await bcrypt.compare(password, user.password_hash) : false;
 
     if (!passwordOk) {
+        await logAction(pool, {
+            userId: user?.id ?? null,
+            action: "auth.login_failed",
+            details: { email: email.toLowerCase() },
+            req,
+        });
         return res.status(401).json({error: "E-posta veya şifre hatalı."});
     }
 

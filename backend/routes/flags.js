@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { pool } from "../db.js";
+import { logAction } from "../utils/audit.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import { FLAG_REASONS, UUID_REGEX } from "../utils/constants.js";
 
@@ -72,6 +73,13 @@ router.post("/", async (req, res) => {
      RETURNING id, ride_id, reported_user_id, reason, description, status, created_at`,
     [reporterId, rideId || null, reportedUserId || null, reason, description?.trim() || null],
   );
+
+    await logAction(pool, {
+    userId: reporterId,
+    action: "flag.created",
+    details: { flagId: result.rows[0].id, rideId: rideId || null, reportedUserId: reportedUserId || null, reason },
+    req,
+  });
 
   res.status(201).json({ message: "Bildirimin yöneticilere iletildi.", flag: result.rows[0] });
 });

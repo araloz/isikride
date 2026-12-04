@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { pool } from "../db.js";
+import { logAction } from "../utils/audit.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import { validateRide } from "../utils/rideValidation.js";
 import { RIDE_TRANSITIONS, RIDE_STATUS_LABELS } from "../utils/rideTransitions.js";
@@ -51,6 +52,13 @@ router.post("/", async (req, res) => {
         [ride.id, i + 1, stops[i].name.trim(), stops[i].lat, stops[i].lng],
       );
     }
+
+    await logAction(client, {
+      userId: req.user.id,
+      action: "ride.created",
+      details: { rideId: ride.id, from: ride.origin_name, to: ride.destination_name },
+      req,
+    });
 
     await client.query("COMMIT");
     res.status(201).json({ message: "Yolculuk yayınlandı.", ride });
@@ -239,6 +247,13 @@ async function changeRideStatus(req, res, action) {
        RETURNING *`,
       [id, transition.to],
     );
+
+    await logAction(client, {
+      userId: req.user.id,
+      action: `ride.${transition.to}`,
+      details: { rideId: id, affectedBookings },
+      req,
+    });
 
     await client.query("COMMIT");
     res.json({ message: transition.message, ride: updated.rows[0], affectedBookings });

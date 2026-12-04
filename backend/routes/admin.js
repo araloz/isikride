@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { pool } from "../db.js";
+import { logAction } from "../utils/audit.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import { requireAdmin } from "../middleware/requireAdmin.js";
 import { UUID_REGEX } from "../utils/constants.js";
@@ -86,6 +87,13 @@ async function closeFlag(req, res, newStatus) {
     return res.status(409).json({ error: "Bu bildirim zaten kapatılmış." });
   }
 
+  await logAction(pool, {
+    userId: req.user.id,
+    action: `flag.${newStatus}`,
+    details: { flagId: id, note: note?.trim() || null },
+    req,
+  });
+
   const message = newStatus === "resolved" ? "Bildirim çözüldü olarak kapatıldı." : "Bildirim reddedildi.";
   res.json({ message, flag: result.rows[0] });
 }
@@ -161,6 +169,13 @@ router.post("/users/:id/suspend", async (req, res) => {
     [user.id, reason.trim()],
   );
 
+  await logAction(pool, {
+    userId: req.user.id,
+    action: "user.suspended",
+    details: { targetUserId: user.id, reason: reason.trim() },
+    req,
+  });
+
   res.json({ message: "Kullanıcı askıya alındı.", user: result.rows[0] });
 });
 
@@ -180,7 +195,34 @@ router.post("/users/:id/unsuspend", async (req, res) => {
     [user.id],
   );
 
+  await logAction(pool, {
+    userId: req.user.id,
+    action: "user.unsuspended",
+    details: { targetUserId: user.id },
+    req,
+  });
+
   res.json({ message: "Kullanıcının askısı kaldırıldı.", user: result.rows[0] });
+});
+
+// GET /api/admin/audit-logs?action=booking&limit=50 → son olaylar (Mockup S12 "Audit log")
+// action verilirse o önekle başlayanlar: "booking" → booking.requested, booking.confirmed...
+router.get("/audit-logs", async (req, res) => {
+  const action = (req.query.action || "").trim();
+  const limit = Math.min(Number.parseInt(req.query.limit, 10) || 50, 200);
+
+  const result = await pool.query(
+    `SELECT a.id, a.action_type, a.details, a.ip_address, a.created_at,
+            u.full_name AS user_name, u.email AS user_email
+     FROM audit_logs a
+     LEFT JOIN users u ON u.id = a.user_id
+     WHERE $1 = '' OR a.action_type LIKE $1 || '%'
+     ORDER BY a.created_at DESC
+     LIMIT $2`,
+    [action, limit],
+  );
+
+  res.json({ logs: result.rows });
 });
 
 export default router;

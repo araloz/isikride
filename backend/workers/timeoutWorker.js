@@ -1,5 +1,6 @@
 import { pool } from "../db.js";
 import { releaseSeats } from "../utils/seats.js";
+import { logAction } from "../utils/audit.js";
 import { TIMEOUT_SWEEP_INTERVAL_MS } from "../utils/constants.js";
 
 // Admin panelinde ve /api/health'te göstermek için son çalışma bilgisi.
@@ -23,8 +24,12 @@ async function sweepExpiredBookings() {
        RETURNING id, ride_id, seats_requested`,
     );
 
-    for (const booking of expired.rows) {
-      await releaseSeats(client, booking.ride_id, booking.seats_requested);
+      for (const booking of expired.rows) {
+        await releaseSeats(client, booking.ride_id, booking.seats_requested);
+        await logAction(client, {
+        action: "booking.timeout_cancelled",
+        details: { bookingId: booking.id, rideId: booking.ride_id },
+      });
     }
 
     await client.query("COMMIT");

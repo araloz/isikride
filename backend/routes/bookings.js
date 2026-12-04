@@ -3,6 +3,7 @@ import { pool } from "../db.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import { BOOKING_TIMEOUT_MS, UUID_REGEX } from "../utils/constants.js";
 import { releaseSeats } from "../utils/seats.js";
+import { logAction } from "../utils/audit.js";
 
 const router = Router();
 
@@ -84,6 +85,13 @@ router.post("/", async (req, res) => {
        WHERE id = $1`,
       [rideId, seats],
     );
+
+    await logAction(client, {
+      userId: req.user.id,
+      action: "booking.requested",
+      details: { bookingId: bookingResult.rows[0].id, rideId, seats },
+      req,
+    });
 
     await client.query("COMMIT");
     res.status(201).json({ message: "Koltuk isteğin sürücüye iletildi.", booking: bookingResult.rows[0] });
@@ -175,6 +183,13 @@ async function driverRespond(req, res, newStatus) {
       await releaseSeats(client, booking.ride_id, booking.seats_requested);
     }
 
+    await logAction(client, {
+      userId: req.user.id,
+      action: `booking.${newStatus}`,
+      details: { bookingId: id, rideId: booking.ride_id },
+      req,
+    });
+
     await client.query("COMMIT");
     const message = newStatus === "confirmed" ? "İstek onaylandı." : "İstek reddedildi.";
     res.json({ message, booking: updated.rows[0] });
@@ -231,6 +246,13 @@ router.post("/:id/cancel", async (req, res) => {
       [id],
     );
     await releaseSeats(client, booking.ride_id, booking.seats_requested);
+
+    await logAction(client, {
+      userId: req.user.id,
+      action: "booking.cancelled_by_user",
+      details: { bookingId: id, rideId: booking.ride_id },
+      req,
+    });
 
     await client.query("COMMIT");
     res.json({ message: "İsteğin iptal edildi.", booking: updated.rows[0] });
