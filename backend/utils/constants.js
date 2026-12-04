@@ -11,3 +11,8 @@ export const TIMEOUT_SWEEP_INTERVAL_MS = 15 * 1000;
 
 // Sürücü yolculuğu kalkıştan en erken kaç dakika önce başlatabilir.
 export const RIDE_START_WINDOW_MINUTES = 30;
+
+
+// Değerlendirmede seçilebilecek hızlı etiketler (Mockup S11).
+export const REVIEW_TAGS = ["punctual", "safe_driving", "friendly", "clean_car", "good_route", "respectful"];
+export const REVIEW_COMMENT_MAX_LENGTH = 300;
