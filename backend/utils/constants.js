@@ -16,3 +16,10 @@ export const RIDE_START_WINDOW_MINUTES = 30;
 // Değerlendirmede seçilebilecek hızlı etiketler (Mockup S11).
 export const REVIEW_TAGS = ["punctual", "safe_driving", "friendly", "clean_car", "good_route", "respectful"];
 export const REVIEW_COMMENT_MAX_LENGTH = 300;
+
+
+// Profilde seçilebilecek yolculuk tercihleri.
+export const PREFERENCES = [
+  "no_smoking", "iqos_ok", "music", "chatty", "quiet", "pets_ok", "pet_allergy", "luggage",
+];
+export const BIO_MAX_LENGTH = 300;

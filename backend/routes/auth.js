@@ -4,6 +4,7 @@ import {pool} from "../db.js";
 import {createToken} from "../utils/token.js";
 import {isUniversityEmail} from "../utils/validation.js";
 import {requireAuth} from "../middleware/requireAuth.js";
+import { buildProfileUpdates } from "../utils/profileValidation.js";
 
 const router = Router();
 
@@ -76,7 +77,9 @@ router.post("/login", async (req, res) => {
 
 router.get("/me", requireAuth, async (req, res) => {
     const result = await pool.query(
-        "SELECT id, full_name, student_id, email, role, avg_rating, created_at FROM users WHERE id = $1",
+        `SELECT id, full_name, student_id, email, role, avg_rating, created_at,
+            phone_number, bio, preferences, car_model, car_color, car_plate
+        FROM users WHERE id = $1`,
         [req.user.id]
     );
     const user = result.rows[0];
@@ -86,6 +89,32 @@ router.get("/me", requireAuth, async (req, res) => {
     }
 
     res.json({user});
+});
+
+// PATCH /api/auth/me → kendi profilimi güncelle
+// body (hepsi isteğe bağlı): { fullName, phoneNumber, bio, preferences, carModel, carColor, carPlate }
+router.patch("/me", requireAuth, async (req, res) => {
+  const result = buildProfileUpdates(req.body);
+  if (result.error) {
+    return res.status(400).json({ error: result.error });
+  }
+
+  // { car_model: "Clio", car_plate: "34 ABC 123" } →
+  //   "car_model = $2, car_plate = $3"  ve  değerler ["Clio", "34 ABC 123"]
+  // Sütun adları kullanıcıdan değil buildProfileUpdates'ten geliyor (sabit liste), bu yüzden güvenli.
+  const columns = Object.keys(result.updates);
+  const values = Object.values(result.updates);
+  const setClause = columns.map((column, i) => `${column} = $${i + 2}`).join(", ");
+
+  const updated = await pool.query(
+    `UPDATE users SET ${setClause}
+     WHERE id = $1
+     RETURNING id, full_name, student_id, email, role, avg_rating, created_at,
+               phone_number, bio, preferences, car_model, car_color, car_plate`,
+    [req.user.id, ...values],
+  );
+
+  res.json({ message: "Profilin güncellendi.", user: updated.rows[0] });
 });
 
 export default router;

@@ -124,8 +124,10 @@ router.get("/:id", async (req, res) => {
     return res.status(404).json({ error: "Yolculuk bulunamadı." });
   }
 
-  const rideResult = await pool.query(
-    `SELECT r.*, u.full_name AS driver_name, u.avg_rating AS driver_rating
+    const rideResult = await pool.query(
+    `SELECT r.*, u.full_name AS driver_name, u.avg_rating AS driver_rating,
+            u.car_model AS driver_car_model, u.car_color AS driver_car_color,
+            u.car_plate AS driver_car_plate
      FROM rides r
      JOIN users u ON u.id = r.driver_id
      WHERE r.id = $1`,
@@ -135,6 +137,17 @@ router.get("/:id", async (req, res) => {
 
   if (!ride) {
     return res.status(404).json({ error: "Yolculuk bulunamadı." });
+  }
+
+  // Gizlilik: plakayı sadece sürücü ve onaylı yolcuları görür (arabayı bulabilsinler diye).
+  if (ride.driver_id !== req.user.id) {
+    const confirmed = await pool.query(
+      "SELECT 1 FROM bookings WHERE ride_id = $1 AND passenger_id = $2 AND status = 'confirmed'",
+      [id, req.user.id],
+    );
+    if (confirmed.rowCount === 0) {
+      ride.driver_car_plate = null;
+    }
   }
 
   const stopsResult = await pool.query(
