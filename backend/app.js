@@ -1,3 +1,4 @@
+import bookingRoutes from "./routes/bookings.js";
 import express from "express";
 import healthRoutes from "./routes/health.js";
 import authRoutes from "./routes/auth.js";
@@ -14,6 +15,7 @@ app.get("/", (req, res) => {
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/rides", rideRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

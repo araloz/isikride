@@ -1,0 +1,117 @@
+import { Router } from "express";
+import { pool } from "../db.js";
+import { requireAuth } from "../middleware/requireAuth.js";
+import { BOOKING_TIMEOUT_MS, UUID_REGEX } from "../utils/constants.js";
+
+const router = Router();
+
+router.use(requireAuth);
+
+// POST /api/bookings → koltuk iste (UC-04)
+// body: { rideId, seats?, pickupPoint?, notes? }
+router.post("/", async (req, res) => {
+  const { rideId, seats = 1, pickupPoint, notes } = req.body;
+
+  if (typeof rideId !== "string" || !UUID_REGEX.test(rideId)) {
+    return res.status(404).json({ error: "Yolculuk bulunamadı." });
+  }
+  if (!Number.isInteger(seats) || seats < 1 || seats > 7) {
+    return res.status(400).json({ error: "Koltuk sayısı 1 ile 7 arasında olmalıdır." });
+  }
+  if (pickupPoint !== undefined && (typeof pickupPoint !== "string" || pickupPoint.length > 100)) {
+    return res.status(400).json({ error: "Buluşma noktası en fazla 100 karakter olabilir." });
+  }
+  if (notes !== undefined && (typeof notes !== "string" || notes.length > 300)) {
+    return res.status(400).json({ error: "Not en fazla 300 karakter olabilir." });
+  }
+
+  const client = await pool.connect();
+
+  // İşlemi geri alıp hata cevabı veren küçük yardımcı.
+  async function rollbackWith(status, message) {
+    await client.query("ROLLBACK");
+    return res.status(status).json({ error: message });
+  }
+
+  try {
+    await client.query("BEGIN");
+
+    // FOR UPDATE: bu yolculuk satırını işlem bitene kadar KİLİTLE.
+    // Aynı anda gelen diğer koltuk istekleri burada sırasını bekler.
+    const rideResult = await client.query(
+      `SELECT id, driver_id, available_seats, status, departure_time
+       FROM rides
+       WHERE id = $1
+       FOR UPDATE`,
+      [rideId],
+    );
+    const ride = rideResult.rows[0];
+
+    if (!ride) {
+      return rollbackWith(404, "Yolculuk bulunamadı.");
+    }
+    if (ride.driver_id === req.user.id) {
+      return rollbackWith(400, "Kendi ilanına koltuk isteyemezsin.");
+    }
+    if (ride.status !== "active" && ride.status !== "full") {
+      return rollbackWith(409, "Bu yolculuk artık rezervasyona açık değil.");
+    }
+    if (new Date(ride.departure_time) <= new Date()) {
+      return rollbackWith(409, "Bu yolculuk zaten kalktı.");
+    }
+    if (ride.available_seats < seats) {
+      return rollbackWith(409, "Yeterli boş koltuk kalmadı.");
+    }
+
+    // Son yanıt zamanı: şimdi + 30 dk, ama kalkıştan sonra olamaz.
+    const expiresAt = new Date(
+      Math.min(Date.now() + BOOKING_TIMEOUT_MS, new Date(ride.departure_time).getTime()),
+    );
+
+    const bookingResult = await client.query(
+      `INSERT INTO bookings (ride_id, passenger_id, seats_requested, pickup_point, passenger_notes, expires_at)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       RETURNING *`,
+      [rideId, req.user.id, seats, pickupPoint?.trim() || null, notes?.trim() || null, expiresAt],
+    );
+
+    // Koltuğu ayır. Hiç koltuk kalmadıysa yolculuk "full" olur.
+    await client.query(
+      `UPDATE rides
+       SET available_seats = available_seats - $2,
+           status = CASE WHEN available_seats - $2 = 0 THEN 'full' ELSE status END
+       WHERE id = $1`,
+      [rideId, seats],
+    );
+
+    await client.query("COMMIT");
+    res.status(201).json({ message: "Koltuk isteğin sürücüye iletildi.", booking: bookingResult.rows[0] });
+  } catch (err) {
+    await client.query("ROLLBACK");
+    if (err.code === "23505") {
+      return res.status(409).json({ error: "Bu yolculuk için zaten bekleyen veya onaylı bir isteğin var." });
+    }
+    throw err;
+  } finally {
+    client.release();
+  }
+});
+
+// GET /api/bookings/mine → yolcu olarak isteklerim (S07)
+router.get("/mine", async (req, res) => {
+  const result = await pool.query(
+    `SELECT b.id, b.status, b.seats_requested, b.pickup_point, b.requested_at, b.expires_at, b.responded_at,
+            r.id AS ride_id, r.origin_name, r.destination_name, r.departure_time,
+            u.full_name AS driver_name, u.avg_rating AS driver_rating
+     FROM bookings b
+     JOIN rides r ON r.id = b.ride_id
+     JOIN users u ON u.id = r.driver_id
+     WHERE b.passenger_id = $1
+     ORDER BY b.requested_at DESC`,
+    [req.user.id],
+  );
+
+  res.json({ bookings: result.rows });
+});
+
+export default router;
