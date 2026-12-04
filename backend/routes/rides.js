@@ -2,6 +2,7 @@ import { Router } from "express";
 import { pool } from "../db.js";
 import { logAction } from "../utils/audit.js";
 import { requireAuth } from "../middleware/requireAuth.js";
+import { requireVerified } from "../middleware/requireVerified.js";
 import { validateRide } from "../utils/rideValidation.js";
 import { RIDE_TRANSITIONS, RIDE_STATUS_LABELS } from "../utils/rideTransitions.js";
 import { RIDE_START_WINDOW_MINUTES } from "../utils/constants.js";
@@ -20,8 +21,8 @@ const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 
-  // POST /api/rides → yeni yolculuk ilanı (UC-02)
-router.post("/", async (req, res) => {
+  // POST /api/rides → yeni yolculuk ilanı (UC-02) — sadece e-postası doğrulanmış öğrenciler
+router.post("/", requireVerified, async (req, res) => {
   const errorMessage = validateRide(req.body);
   if (errorMessage) {
     return res.status(400).json({ error: errorMessage });

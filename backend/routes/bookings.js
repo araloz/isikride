@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { pool } from "../db.js";
 import { requireAuth } from "../middleware/requireAuth.js";
+import { requireVerified } from "../middleware/requireVerified.js";
 import { BOOKING_TIMEOUT_MS, UUID_REGEX } from "../utils/constants.js";
 import { releaseSeats } from "../utils/seats.js";
 import { logAction } from "../utils/audit.js";
@@ -9,9 +10,9 @@ const router = Router();
 
 router.use(requireAuth);
 
-// POST /api/bookings → koltuk iste (UC-04)
+// POST /api/bookings → koltuk iste (UC-04) — sadece e-postası doğrulanmış öğrenciler
 // body: { rideId, seats?, pickupPoint?, notes? }
-router.post("/", async (req, res) => {
+router.post("/", requireVerified, async (req, res) => {
   const { rideId, seats = 1, pickupPoint, notes } = req.body;
 
   if (typeof rideId !== "string" || !UUID_REGEX.test(rideId)) {
