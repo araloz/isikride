@@ -46,3 +46,9 @@ export const RESEND_COOLDOWN_SECONDS = 60;          // "tekrar gönder" en fazla
 // Şifre sıfırlama.
 export const RESET_PASSWORD_TTL_MINUTES = 30;       // sıfırlama bağlantısı 30 dk geçerli
 export const MIN_PASSWORD_LENGTH = 8;
+
+// Sohbet.
+export const MESSAGE_MAX_LENGTH = 1000;
+export const MESSAGE_MIN_INTERVAL_MS = 1000;          // aynı kişi saniyede en fazla 1 mesaj
+export const CHAT_OPEN_AFTER_RIDE_HOURS = 24;        // yolculuk bittikten sonra 24 saat daha yazılabilir
+export const MESSAGES_PAGE_SIZE = 50;

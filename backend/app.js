@@ -9,6 +9,7 @@ import rideRoutes from "./routes/rides.js";
 import flagRoutes from "./routes/flags.js";
 import adminRoutes from "./routes/admin.js";
 import trackingRoutes from "./routes/tracking.js";
+import chatRoutes from "./routes/chats.js";
 import { addErrorCodes } from "./middleware/errorCodes.js";
 
 export const app = express();
@@ -29,6 +30,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/flags", flagRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/tracking", trackingRoutes);
+app.use("/api/chats", chatRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
