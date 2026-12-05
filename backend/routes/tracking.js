@@ -13,8 +13,9 @@ import {
   SIGNAL_LOST_SECONDS,
   TRAIL_MAX_POINTS,
 } from "../utils/constants.js";
-import { distanceToRouteMeters, haversineMeters } from "../utils/geo.js";
+import { haversineMeters, locateOnRoute } from "../utils/geo.js";
 import { getRoute } from "../services/routing.js";
+import { broadcastRideEvent } from "../realtime/socket.js";
 
 const router = Router();
 
@@ -67,7 +68,10 @@ async function isLongStopped(rideId, current) {
 // body: { lat, lng, speedKmh?, accuracyM? }
 router.post("/:rideId/location", async (req, res) => {
   const { rideId } = req.params;
-  const { lat, lng, speedKmh, accuracyM } = req.body;
+  const { lat, lng } = req.body;
+  // Tarayıcılar hız/hassasiyeti bilmiyorsa null verir: "gönderilmemiş" sayıyoruz.
+  const speedKmh = req.body.speedKmh ?? undefined;
+  const rawAccuracyM = req.body.accuracyM ?? undefined;
 
   if (!UUID_REGEX.test(rideId)) {
     return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
@@ -78,13 +82,16 @@ router.post("/:rideId/location", async (req, res) => {
   if (speedKmh !== undefined && (typeof speedKmh !== "number" || speedKmh < 0 || speedKmh > 300)) {
     return res.status(400).json({ error: "Hız geçersiz." });
   }
-  if (accuracyM !== undefined && (!Number.isInteger(accuracyM) || accuracyM < 0 || accuracyM > 10000)) {
+  // Telefonlar hassasiyeti küsuratlı verir (ör. 12.7 m); geçerliyse en yakın metreye yuvarla.
+  if (rawAccuracyM !== undefined && (typeof rawAccuracyM !== "number" || !Number.isFinite(rawAccuracyM) || rawAccuracyM < 0 || rawAccuracyM > 10000)) {
     return res.status(400).json({ error: "Konum hassasiyeti geçersiz." });
   }
+  const accuracyM = rawAccuracyM === undefined ? undefined : Math.round(rawAccuracyM);
 
   const rideResult = await pool.query(
     `SELECT id, driver_id, status, origin_lat, origin_lng, dest_lat, dest_lng,
-            route_geometry, last_location_at, eta_updated_at, off_route, stopped_since,
+            route_geometry, route_distance_m, route_duration_s,
+            last_location_at, eta_updated_at, off_route, stopped_since,
             remaining_distance_m, eta_at
      FROM rides WHERE id = $1`,
     [rideId],
@@ -111,17 +118,23 @@ router.post("/:rideId/location", async (req, res) => {
   await pool.query(
     `INSERT INTO ride_locations (ride_id, latitude, longitude, speed_kmh, accuracy_m)
      VALUES ($1, $2, $3, $4, $5)`,
-    [rideId, lat, lng, speedKmh ?? null, accuracyM ?? null],
+    [rideId, lat, lng, speedKmh === undefined ? null : Math.round(speedKmh * 10) / 10, accuracyM ?? null],
   );
 
   // 2) İlk konumda planlanan rotayı çek.
   let geometry = ride.route_geometry;
+  let routeDistanceM = ride.route_distance_m;
+  let routeDurationS = ride.route_duration_s;
   if (!geometry) {
-    geometry = (await savePlannedRoute(ride)).geometry;
+    const planned = await savePlannedRoute(ride);
+    geometry = planned.geometry;
+    routeDistanceM = planned.distanceM;
+    routeDurationS = planned.durationS;
   }
 
-  // 3) Rotadan sapma.
-  const distanceFromRoute = Math.round(distanceToRouteMeters(current, geometry));
+  // 3) Araç rotanın neresinde? (rotaya uzaklık + rota boyunca kalan yol)
+  const position = locateOnRoute(current, geometry);
+  const distanceFromRoute = Math.round(position.distanceFromRoute);
   const offRoute = distanceFromRoute > OFF_ROUTE_THRESHOLD_M;
 
   // 4) Uzun süre durma.
@@ -131,17 +144,31 @@ router.post("/:rideId/location", async (req, res) => {
     stoppedSince = ride.stopped_since ?? new Date(Date.now() - LONG_STOP_MINUTES * 60 * 1000);
   }
 
-  // 5) Kalan mesafe ve tahmini varış (OSRM'i yormamak için en fazla 30 sn'de bir).
+  // 5) Kalan mesafe ve tahmini varış.
   let remainingDistanceM = ride.remaining_distance_m;
   let etaAt = ride.eta_at;
   let etaUpdatedAt = ride.eta_updated_at;
   let etaSource = null;
-  if (!ride.eta_updated_at || Date.now() - new Date(ride.eta_updated_at).getTime() >= ETA_REFRESH_MS) {
-    const remaining = await getRoute([current, { lat: ride.dest_lat, lng: ride.dest_lng }]);
-    remainingDistanceM = remaining.distanceM;
-    etaAt = new Date(Date.now() + remaining.durationS * 1000);
+  if (!offRoute) {
+    // Rotada: kayıtlı rota boyunca kalan yol, planlanan ortalama hızla. Her konumda taze,
+    // dış servise gitmeden hesaplanır.
+    const secondsPerMeter = routeDistanceM > 0 ? routeDurationS / routeDistanceM : 0;
+    remainingDistanceM = Math.round(position.remainingM);
+    etaAt = new Date(Date.now() + remainingDistanceM * secondsPerMeter * 1000);
     etaUpdatedAt = new Date();
-    etaSource = remaining.source;
+    etaSource = "route";
+  } else {
+    // Rota dışında: planlanan rota geçersiz; OSRM'e sor. Rotadan YENİ çıktıysa hemen,
+    // sonra OSRM'i yormamak için en fazla ETA_REFRESH_MS'de bir.
+    const justLeftRoute = !ride.off_route;
+    const stale = !ride.eta_updated_at || Date.now() - new Date(ride.eta_updated_at).getTime() >= ETA_REFRESH_MS;
+    if (justLeftRoute || stale) {
+      const remaining = await getRoute([current, { lat: ride.dest_lat, lng: ride.dest_lng }]);
+      remainingDistanceM = remaining.distanceM;
+      etaAt = new Date(Date.now() + remaining.durationS * 1000);
+      etaUpdatedAt = new Date();
+      etaSource = remaining.source;
+    }
   }
 
   await pool.query(
@@ -163,6 +190,20 @@ router.post("/:rideId/location", async (req, res) => {
   if (stopped && !ride.stopped_since) {
     await logAction(pool, { action: "ride.long_stop", details: { rideId, lat, lng } });
   }
+
+  // 7) Haritası açık olanlara (sürücü, onaylı yolcular, adminler) anında ilet.
+  await broadcastRideEvent(rideId, "ride:location", {
+    rideId,
+    lat,
+    lng,
+    speedKmh: speedKmh ?? null,
+    recordedAt: new Date().toISOString(),
+    remainingDistanceM,
+    etaAt,
+    offRoute,
+    stoppedSince,
+    alerts: buildAlerts({ off_route: offRoute, stopped_since: stoppedSince, signal_lost: false }),
+  });
 
   res.status(201).json({
     remainingDistanceM,

@@ -3,8 +3,9 @@ import { apiFetch } from "./client.js";
 const num = (value) => (value === null || value === undefined ? null : Number(value));
 
 // Backend konumları 5 saniyeden sık kabul etmiyor (LOCATION_TOO_FREQUENT).
-export const LOCATION_SEND_INTERVAL_MS = 10000;
-export const TRACKING_POLL_INTERVAL_MS = 10000;
+export const LOCATION_SEND_INTERVAL_MS = 6000;
+// Konumlar WebSocket'ten anında geliyor; bu sadece yedek yoklama (kopan bağlantı, "sinyal yok").
+export const TRACKING_POLL_INTERVAL_MS = 30000;
 
 // Sürücü: anlık konumu gönder (sadece yolculuk "in_progress" iken).
 export async function sendLocation(rideId, { lat, lng, speedKmh, accuracyM }) {

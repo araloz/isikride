@@ -6,6 +6,7 @@ import {
   removeToken,
   setUnauthorizedHandler
 } from "../api/client.js";
+import { disconnectSocket } from "../realtime/socket.js";
 
 const AuthContext = createContext(null);
 
@@ -21,6 +22,8 @@ export function AuthProvider({ children }) {
   const [logoutReason, setLogoutReason] = useState(null);
 
   function logout(reason = null) {
+    // Çıkış yapan tarayıcıya artık canlı konum / mesaj gelmesin.
+    disconnectSocket();
     removeToken();
     setToken(null);
     setUser(null);

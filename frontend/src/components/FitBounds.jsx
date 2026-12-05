@@ -4,7 +4,8 @@ import { DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM } from "../utils/constants.js";
 
 // Haritayı verilen noktaların hepsi görünecek şekilde yakınlaştırır.
 // points: [{ lat, lng }, ...]. MapContainer'ın İÇİNDE kullanılmalı.
-export default function FitBounds({ points }) {
+// padding: kenar boşluğu (px); büyük işaretçiler (ör. canlı takipteki araç) kenarda kesilmesin diye artırılabilir.
+export default function FitBounds({ points, padding = 32 }) {
   const map = useMap();
 
   // Noktalar değişmediği sürece haritayı tekrar oynatmamak için
@@ -19,7 +20,7 @@ export default function FitBounds({ points }) {
     } else {
       map.fitBounds(
         points.map((p) => [p.lat, p.lng]),
-        { padding: [32, 32] }
+        { padding: [padding, padding] }
       );
     }
     // (points yerine key: her render'da yeni dizi gelse de anahtar aynıysa çalışmaz)

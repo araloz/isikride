@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import * as adminApi from "../api/admin.js";
@@ -6,8 +6,10 @@ import BackButton from "../components/BackButton.jsx";
 import BottomNav from "../components/BottomNav.jsx";
 import Button from "../components/Button.jsx";
 import ErrorBox from "../components/ErrorBox.jsx";
+import LiveMap from "../components/LiveMap.jsx";
 import TripCardSkeleton from "../components/TripCardSkeleton.jsx";
 import { showToast } from "../utils/toast.js";
+import { useSocketEvent, useSocketReconnect } from "../realtime/socket.js";
 import { formatDate, formatDistance, formatTime } from "../utils/format.js";
 
 const TABS = ["overview", "flags", "users", "live", "logs"];
@@ -281,44 +283,122 @@ function Users() {
 function Live() {
   const { t } = useTranslation();
   const { data, error, loading, reload } = useLoad(adminApi.listLiveRides);
+  // WebSocket'ten gelen en yeni konumlar (yolculuk id → son durum). Liste 15 sn'de bir
+  // tazelenirken araçlar arada da anında hareket etsin diye listenin üstüne yazılır.
+  const [updates, setUpdates] = useState({});
+  // Seçili araç: harita onu ortalar ve her yeni konumda takip eder.
+  const [selectedId, setSelectedId] = useState(null);
+  const [focus, setFocus] = useState(null);
 
-  // 15 sn'de bir tazele
+  // 15 sn'de bir tazele (yeni başlayan yolculuklar ve "sinyal yok" uyarısı için yedek)
   useEffect(() => {
     const timer = setInterval(reload, 15000);
     return () => clearInterval(timer);
   }, []);
 
+  useSocketEvent("ride:location", (update) => {
+    // Listede olmayan (yeni başlamış) yolculuk: listeyi baştan çek.
+    if (data && !data.some((ride) => ride.id === update.rideId)) {
+      reload();
+      return;
+    }
+    setUpdates((all) => ({ ...all, [update.rideId]: update }));
+    if (update.rideId === selectedId) setFocus({ lat: update.lat, lng: update.lng });
+  });
+
+  // Yolculuk başladı / bitti / iptal: listeyi hemen tazele.
+  useSocketEvent("ride:status", () => reload());
+  useSocketReconnect(reload);
+
+  // Listedeki satır + (daha yeniyse) WebSocket'ten gelen son konum.
+  const rides = (data || []).map((ride) => {
+    const update = updates[ride.id];
+    const isNewer =
+      update && (!ride.last_location_at || new Date(update.recordedAt) > new Date(ride.last_location_at));
+    if (!isNewer) return ride;
+    return {
+      ...ride,
+      last_lat: update.lat,
+      last_lng: update.lng,
+      last_location_at: update.recordedAt,
+      remaining_distance_m: update.remainingDistanceM,
+      eta_at: update.etaAt,
+      // "sinyal yok" konum gelince kalkar; diğer uyarılar sunucudan gelir.
+      alerts: update.alerts
+    };
+  });
+
+  const cars = rides
+    .filter((ride) => ride.last_lat !== null && ride.last_lng !== null)
+    .map((ride) => ({
+      id: ride.id,
+      lat: Number(ride.last_lat),
+      lng: Number(ride.last_lng),
+      label: `${ride.driver_name} · ${ride.origin_name} → ${ride.destination_name}`,
+      alert: ride.alerts.length > 0,
+      selected: ride.id === selectedId
+    }));
+
+  // Harita sadece yolculuk listesi değişince sığdırılsın (her konumda zıplamasın).
+  const carIdsKey = cars.map((car) => car.id).sort().join(",");
+  const fitTo = useMemo(() => cars.map((car) => ({ lat: car.lat, lng: car.lng })), [carIdsKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Seçince harita araca gider ve takip eder; aynı araca tekrar dokununca bırakır.
+  function select(id) {
+    if (id === selectedId) {
+      setSelectedId(null);
+      return;
+    }
+    setSelectedId(id);
+    const car = cars.find((c) => c.id === id);
+    if (car) setFocus({ lat: car.lat, lng: car.lng });
+  }
+
   if (!data && (loading || error)) return <Status loading={loading} error={error} reload={reload} />;
   if (data.length === 0) return <p className="muted-text">{t("admin.live.empty")}</p>;
   return (
-    <ul className="admin-list">
-      {data.map((ride) => (
-        <li key={ride.id} className={`admin-item ${ride.alerts.length ? "admin-item--alert" : ""}`}>
-          <div className="admin-item-head">
-            <Link to={`/rides/${ride.id}`}>
-              <bdi>{ride.origin_name}</bdi> {t("trip.arrow")} <bdi>{ride.destination_name}</bdi>
-            </Link>
-          </div>
-          <p className="muted-text">
-            {ride.driver_name}
-            {ride.car_plate && <span className="plate">{ride.car_plate}</span>}
-            {" · "}{t("admin.live.passengers", { count: ride.passenger_count })}
-          </p>
-          <p className="muted-text">
-            {ride.eta_at && `${t("tracking.eta")}: ${formatTime(ride.eta_at)}`}
-            {ride.remaining_distance_m !== null && ` · ${formatDistance(Number(ride.remaining_distance_m))}`}
-          </p>
-          {ride.alerts.length > 0 && (
-            <div className="pref-chips">
-              {ride.alerts.map((a) => (
-                <span key={a} className="tag tag--error">⚠️ {t(`tracking.alerts.${a}`)}</span>
-              ))}
+    <>
+      <div className="admin-live-map">
+        <LiveMap cars={cars} fitTo={fitTo} focus={focus} onCarClick={select} height={320} />
+      </div>
+      <ul className="admin-list">
+        {rides.map((ride) => (
+          <li
+            key={ride.id}
+            className={`admin-item ${ride.alerts.length ? "admin-item--alert" : ""} ${
+              ride.id === selectedId ? "admin-item--selected" : ""
+            }`}
+            onClick={(event) => {
+              // Bağlantıya (yolculuk detayı, telefon) tıklanınca seçme.
+              if (!event.target.closest("a")) select(ride.id);
+            }}
+          >
+            <div className="admin-item-head">
+              <Link to={`/rides/${ride.id}`}>
+                <bdi>{ride.origin_name}</bdi> {t("trip.arrow")} <bdi>{ride.destination_name}</bdi>
+              </Link>
             </div>
-          )}
-          {ride.driver_phone && <a href={`tel:${ride.driver_phone}`}>📞 {ride.driver_phone}</a>}
-        </li>
-      ))}
-    </ul>
+            <p className="muted-text">
+              {ride.driver_name}
+              {ride.car_plate && <span className="plate">{ride.car_plate}</span>}
+              {" · "}{t("admin.live.passengers", { count: ride.passenger_count })}
+            </p>
+            <p className="muted-text">
+              {ride.eta_at && `${t("tracking.eta")}: ${formatTime(ride.eta_at)}`}
+              {ride.remaining_distance_m !== null && ` · ${formatDistance(Number(ride.remaining_distance_m))}`}
+            </p>
+            {ride.alerts.length > 0 && (
+              <div className="pref-chips">
+                {ride.alerts.map((a) => (
+                  <span key={a} className="tag tag--error">⚠️ {t(`tracking.alerts.${a}`)}</span>
+                ))}
+              </div>
+            )}
+            {ride.driver_phone && <a href={`tel:${ride.driver_phone}`}>📞 {ride.driver_phone}</a>}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 

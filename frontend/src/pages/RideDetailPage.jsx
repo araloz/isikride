@@ -16,6 +16,7 @@ import RideActions from "../components/RideActions.jsx";
 import LiveTrackingPanel from "../components/LiveTrackingPanel.jsx";
 import ReportForm from "../components/ReportForm.jsx";
 import { useLiveTracking, useShareLocation } from "../hooks/useTracking.js";
+import { useSocketEvent } from "../realtime/socket.js";
 import { getRideStatusInfo } from "../utils/rideStatus.js";
 import { formatDate, formatDayLabel, formatRating, formatTime, getInitials } from "../utils/format.js";
 
@@ -108,6 +109,11 @@ export default function RideDetailPage() {
     loadRide().catch(() => {});
     loadBookings();
   }
+
+  // Sürücü yolculuğu başlattı / bitirdi / iptal etti: yolcunun ekranı sayfa yenilemeden güncellensin.
+  useSocketEvent("ride:status", (update) => {
+    if (update.rideId === id) refresh();
+  });
 
   if (loading) {
     return (

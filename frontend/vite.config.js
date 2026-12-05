@@ -9,7 +9,9 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      "/api": "http://localhost:4000"
+      "/api": "http://localhost:4000",
+      // Anlık iletim (canlı konum, sohbet): WebSocket bağlantısı da backend'e gitsin.
+      "/socket.io": { target: "http://localhost:4000", ws: true }
     }
   }
 });

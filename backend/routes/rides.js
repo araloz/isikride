@@ -7,6 +7,7 @@ import { validateRide } from "../utils/rideValidation.js";
 import { parseSearchQuery } from "../utils/searchValidation.js";
 import { RIDE_TRANSITIONS, RIDE_STATUS_LABELS } from "../utils/rideTransitions.js";
 import { RIDE_START_WINDOW_MINUTES } from "../utils/constants.js";
+import { broadcastRideEvent } from "../realtime/socket.js";
 
 const router = Router();
 
@@ -244,7 +245,8 @@ router.get("/:id", async (req, res) => {
     [id],
   );
 
-  res.json({ ride: { ...ride, stops: stopsResult.rows } });
+  // can_track: bu kullanıcı canlı takip ekranını açabilir mi (sürücü, onaylı yolcu, admin).
+  res.json({ ride: { ...ride, can_track: isDriver || isAdmin || isPassenger, stops: stopsResult.rows } });
 });
 
 // Sürücünün yolculuk durumunu değiştirmesi: başlat / bitir / iptal et.
@@ -335,6 +337,8 @@ async function changeRideStatus(req, res, action) {
     });
 
     await client.query("COMMIT");
+    // Canlı haritası açık olanlar (sürücü, yolcular, adminler) durumu anında görsün.
+    await broadcastRideEvent(id, "ride:status", { rideId: id, status: transition.to });
     res.json({ message: transition.message, ride: updated.rows[0], affectedBookings });
   } catch (err) {
     await client.query("ROLLBACK");
