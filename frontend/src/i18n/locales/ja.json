@@ -58,7 +58,11 @@
       "INVALID_JSON": "送信データを読み取れませんでした。",
       "TOO_MANY_REQUESTS": "試行回数が多すぎます。少し待ってから再試行してください。",
       "SERVICE_UNAVAILABLE": "現在サービスを利用できません。しばらくして再試行してください。",
-      "ROUTE_NOT_FOUND": "要求されたアドレスが見つかりません。"
+      "ROUTE_NOT_FOUND": "要求されたアドレスが見つかりません。",
+      "CHAT_NOT_FOUND": "チャットが見つかりません。",
+      "NOT_CHAT_PARTICIPANT": "このチャットはドライバーと乗客のみが開けます。",
+      "CHAT_CLOSED": "このチャットは終了しました。",
+      "MESSAGE_TOO_FREQUENT": "送信が速すぎます。1秒待ってください。"
     }
   },
   "nav": {
@@ -67,7 +71,8 @@
     "post": "投稿",
     "myRides": "マイ相乗り",
     "profile": "プロフィール",
-    "menu": "メインメニュー"
+    "menu": "メインメニュー",
+    "chats": "メッセージ"
   },
   "server": {
     "title": "サーバーに接続できません",
@@ -470,5 +475,25 @@
       "empty": "現在走行中の乗車はありません。",
       "passengers": "乗客 {{count}} 人"
     }
+  },
+  "chat": {
+    "title": "メッセージ",
+    "empty": "まだチャットはありません。座席をリクエストするか、あなたの乗車にリクエストが来るとここに表示されます。",
+    "you": "あなた",
+    "noMessagesYet": "まだメッセージはありません",
+    "unread": "未読 {{count}} 件",
+    "backToList": "メッセージに戻る",
+    "adminReadOnly": "管理者は閲覧のみ可能です。",
+    "closed": "このチャットは終了しました。",
+    "typing": "入力中...",
+    "loadOlder": "以前のメッセージ",
+    "startHintDriver": "{{name}} さんと集合場所と時間をここで決めましょう。",
+    "startHintPassenger": "ドライバーの {{name}} さんと集合場所と時間をここで決めましょう。",
+    "read": "既読",
+    "sent": "送信済み",
+    "placeholder": "メッセージを入力...",
+    "send": "送信",
+    "messageDriver": "ドライバーにメッセージ",
+    "message": "メッセージ"
   }
 }

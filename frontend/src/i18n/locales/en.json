@@ -58,7 +58,11 @@
       "INVALID_JSON": "The data sent couldn't be read.",
       "TOO_MANY_REQUESTS": "Too many attempts. Wait a little and try again.",
       "SERVICE_UNAVAILABLE": "The service is unavailable right now. Try again shortly.",
-      "ROUTE_NOT_FOUND": "The requested address was not found."
+      "ROUTE_NOT_FOUND": "The requested address was not found.",
+      "CHAT_NOT_FOUND": "Chat not found.",
+      "NOT_CHAT_PARTICIPANT": "Only the driver and the passenger can open this chat.",
+      "CHAT_CLOSED": "This chat is closed.",
+      "MESSAGE_TOO_FREQUENT": "You're sending messages too fast, wait a second."
     }
   },
   "nav": {
@@ -67,7 +71,8 @@
     "post": "Post",
     "myRides": "My rides",
     "profile": "Profile",
-    "menu": "Main menu"
+    "menu": "Main menu",
+    "chats": "Messages"
   },
   "server": {
     "title": "Can't reach the server",
@@ -480,5 +485,26 @@
       "passengers_one": "{{count}} passenger",
       "passengers_other": "{{count}} passengers"
     }
+  },
+  "chat": {
+    "title": "Messages",
+    "empty": "No chats yet. A chat opens here when you request a seat or someone requests one on your ride.",
+    "you": "You",
+    "noMessagesYet": "No messages yet",
+    "backToList": "Back to messages",
+    "adminReadOnly": "As an admin you can only read.",
+    "closed": "This chat is closed.",
+    "typing": "typing...",
+    "loadOlder": "Older messages",
+    "startHintDriver": "Agree on the pickup point and time with {{name}} here.",
+    "startHintPassenger": "Agree on the pickup point and time with your driver {{name}} here.",
+    "read": "Read",
+    "sent": "Sent",
+    "placeholder": "Write a message...",
+    "send": "Send",
+    "messageDriver": "Message the driver",
+    "message": "Message",
+    "unread_one": "{{count}} unread message",
+    "unread_other": "{{count}} unread messages"
   }
 }

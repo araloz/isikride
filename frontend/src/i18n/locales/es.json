@@ -58,7 +58,11 @@
       "INVALID_JSON": "No se pudieron leer los datos enviados.",
       "TOO_MANY_REQUESTS": "Demasiados intentos. Espera un poco y vuelve a intentarlo.",
       "SERVICE_UNAVAILABLE": "El servicio no está disponible ahora. Inténtalo en un momento.",
-      "ROUTE_NOT_FOUND": "No se encontró la dirección solicitada."
+      "ROUTE_NOT_FOUND": "No se encontró la dirección solicitada.",
+      "CHAT_NOT_FOUND": "Chat no encontrado.",
+      "NOT_CHAT_PARTICIPANT": "Solo el conductor y el pasajero pueden abrir este chat.",
+      "CHAT_CLOSED": "Este chat está cerrado.",
+      "MESSAGE_TOO_FREQUENT": "Envías mensajes demasiado rápido, espera un segundo."
     }
   },
   "nav": {
@@ -67,7 +71,8 @@
     "post": "Publicar",
     "myRides": "Mis viajes",
     "profile": "Perfil",
-    "menu": "Menú principal"
+    "menu": "Menú principal",
+    "chats": "Mensajes"
   },
   "server": {
     "title": "No se puede conectar con el servidor",
@@ -472,5 +477,25 @@
       "empty": "Ahora no hay viajes en ruta.",
       "passengers": "{{count}} pasajero(s)"
     }
+  },
+  "chat": {
+    "title": "Mensajes",
+    "empty": "Aún no tienes chats. Se abre uno aquí cuando pides plaza o alguien la pide en tu viaje.",
+    "you": "Tú",
+    "noMessagesYet": "Aún no hay mensajes",
+    "unread": "{{count}} sin leer",
+    "backToList": "Volver a mensajes",
+    "adminReadOnly": "Como administrador solo puedes leer.",
+    "closed": "Este chat está cerrado.",
+    "typing": "escribiendo...",
+    "loadOlder": "Mensajes anteriores",
+    "startHintDriver": "Acuerda aquí con {{name}} el punto y la hora de encuentro.",
+    "startHintPassenger": "Acuerda aquí con tu conductor {{name}} el punto y la hora de encuentro.",
+    "read": "Leído",
+    "sent": "Enviado",
+    "placeholder": "Escribe un mensaje...",
+    "send": "Enviar",
+    "messageDriver": "Escribir al conductor",
+    "message": "Mensaje"
   }
 }

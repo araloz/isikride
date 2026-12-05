@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { respondToBooking } from "../api/bookings.js";
 import BookingStatusTag from "./BookingStatusTag.jsx";
@@ -70,6 +71,9 @@ export default function RideRequestsList({ bookings, canRespond = true, onChange
                   {booking.pickupPoint && ` · 📍 ${booking.pickupPoint}`}
                 </p>
                 {booking.notes && <p className="request-note">“{booking.notes}”</p>}
+                {["pending", "confirmed"].includes(booking.status) && (
+                  <Link to={`/chats/${booking.id}`} className="chat-link">✉ {t("chat.message")}</Link>
+                )}
                 {booking.status === "pending" && (
                   <Countdown until={booking.expiresAt} labelKey="booking.answerWithin" onExpire={onChange} />
                 )}

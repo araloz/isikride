@@ -30,7 +30,7 @@ const GENERIC_CODES = new Set([
 // Oturumu hemen kapatan durumlar.
 const LOGOUT_CODES = new Set(["SESSION_INVALID", "PASSWORD_CHANGED", "ACCOUNT_SUSPENDED"]);
 
-function messageFor(code, fallback) {
+export function messageFor(code, fallback) {
   if (code && !GENERIC_CODES.has(code)) {
     const key = `errors.codes.${code}`;
     if (i18n.exists(key)) return i18n.t(key);
