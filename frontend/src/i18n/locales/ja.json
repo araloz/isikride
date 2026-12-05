@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "チャットが見つかりません。",
       "NOT_CHAT_PARTICIPANT": "このチャットはドライバーと乗客のみが開けます。",
       "CHAT_CLOSED": "このチャットは終了しました。",
-      "MESSAGE_TOO_FREQUENT": "送信が速すぎます。1秒待ってください。"
+      "MESSAGE_TOO_FREQUENT": "送信が速すぎます。1秒待ってください。",
+      "CODE_INVALID": "コードが正しくありません。",
+      "CODE_EXPIRED": "コードの有効期限が切れました。新しいコードを請求してください。",
+      "TOO_MANY_ATTEMPTS": "誤りが多すぎます。新しいコードを請求してください。",
+      "SIGNUP_NOT_FOUND": "保留中の登録が見つかりません。もう一度入力してください。"
     }
   },
   "nav": {
@@ -113,12 +117,24 @@
     "passwordHint": "{{count}} 文字以上。",
     "passwordShort": "⚠ パスワードは {{count}} 文字以上にしてください。",
     "kvkk": "KVKK プライバシー通知を読み、同意します",
-    "submit": "登録する",
+    "submit": "確認コードを送信",
     "haveAccount": "すでにアカウントをお持ちの方",
     "login": "ログイン",
     "successVerify": "アカウントを作成しました！Işık のメールに認証リンクを送りました。",
     "successNoMail": "アカウントを作成しました！認証メールを送れなかったので、プロフィールから再送できます。",
-    "kvkkRead": "プライバシー通知（KVKK）を読む"
+    "kvkkRead": "プライバシー通知（KVKK）を読む",
+    "codeSent": "確認コードをメールに送信しました。",
+    "codeResent": "新しいコードを送信しました。",
+    "success": "アカウントを作成しました。ようこそ！",
+    "codeTitle": "メールを確認",
+    "codeIntro": "{{email}} に6桁のコードを送信しました。有効期限は{{minutes}}分です。",
+    "codeLabel": "確認コード",
+    "codeHint": "届かない場合は迷惑メールフォルダも確認してください。",
+    "codeSubmit": "確認してアカウントを作成",
+    "resend": "コードを再送信",
+    "resendIn": "再送信（{{seconds}}秒）",
+    "changeInfo": "入力内容を修正",
+    "attemptsLeft": "残り{{count}}回。"
   },
   "home": {
     "searchPlaceholder": "どこへ行く？",

@@ -52,3 +52,7 @@ export const MESSAGE_MAX_LENGTH = 1000;
 export const MESSAGE_MIN_INTERVAL_MS = 1000;          // aynı kişi saniyede en fazla 1 mesaj
 export const CHAT_OPEN_AFTER_RIDE_HOURS = 24;        // yolculuk bittikten sonra 24 saat daha yazılabilir
 export const MESSAGES_PAGE_SIZE = 50;
+
+// ---- Kayıt doğrulama kodu ----
+export const SIGNUP_CODE_TTL_MINUTES = 10;          // kod 10 dakika geçerli
+export const SIGNUP_CODE_MAX_ATTEMPTS = 5;          // 5 yanlış denemeden sonra yeni kod gerekir

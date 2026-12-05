@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "Söhbət tapılmadı.",
       "NOT_CHAT_PARTICIPANT": "Bu söhbətə yalnız sürücü və sərnişin girə bilər.",
       "CHAT_CLOSED": "Bu söhbət bağlanıb.",
-      "MESSAGE_TOO_FREQUENT": "Çox tez mesaj göndərirsən, bir saniyə gözlə."
+      "MESSAGE_TOO_FREQUENT": "Çox tez mesaj göndərirsən, bir saniyə gözlə.",
+      "CODE_INVALID": "Kod yanlışdır.",
+      "CODE_EXPIRED": "Kodun vaxtı bitib. Yeni kod istə.",
+      "TOO_MANY_ATTEMPTS": "Çox səhv cəhd. Yeni kod istə.",
+      "SIGNUP_NOT_FOUND": "Gözləyən qeydiyyat tapılmadı. Məlumatlarını yenidən daxil et."
     }
   },
   "nav": {
@@ -113,12 +117,24 @@
     "passwordHint": "Ən az {{count}} simvol.",
     "passwordShort": "⚠ Şifrə ən az {{count}} simvol olmalıdır.",
     "kvkk": "KVKK məxfilik bildirişini oxudum və qəbul edirəm",
-    "submit": "Qeydiyyatdan keç",
+    "submit": "Təsdiq kodunu göndər",
     "haveAccount": "Artıq hesabın var?",
     "login": "Daxil ol",
     "successVerify": "Hesabın hazırdır! Işık e-poçtuna təsdiq keçidi göndərdik.",
     "successNoMail": "Hesabın hazırdır! Təsdiq e-poçtu göndərilə bilmədi; profilindən yenidən istəyə bilərsən.",
-    "kvkkRead": "KVKK məlumat mətnini oxu"
+    "kvkkRead": "KVKK məlumat mətnini oxu",
+    "codeSent": "Təsdiq kodunu e-poçtuna göndərdik.",
+    "codeResent": "Yeni kod göndərildi.",
+    "success": "Hesabın yaradıldı, xoş gəldin!",
+    "codeTitle": "E-poçtunu təsdiqlə",
+    "codeIntro": "{{email}} ünvanına 6 rəqəmli kod göndərdik. Kod {{minutes}} dəqiqə keçərlidir.",
+    "codeLabel": "Təsdiq kodu",
+    "codeHint": "Gəlməyibsə, spam qovluğuna da bax.",
+    "codeSubmit": "Təsdiqlə və hesab yarat",
+    "resend": "Kodu yenidən göndər",
+    "resendIn": "Yenidən göndər ({{seconds}} san)",
+    "changeInfo": "Məlumatlarımı düzəlt",
+    "attemptsLeft": "{{count}} cəhd haqqın qaldı."
   },
   "home": {
     "searchPlaceholder": "Hara?",

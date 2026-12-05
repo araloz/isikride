@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "Chat no encontrado.",
       "NOT_CHAT_PARTICIPANT": "Solo el conductor y el pasajero pueden abrir este chat.",
       "CHAT_CLOSED": "Este chat está cerrado.",
-      "MESSAGE_TOO_FREQUENT": "Envías mensajes demasiado rápido, espera un segundo."
+      "MESSAGE_TOO_FREQUENT": "Envías mensajes demasiado rápido, espera un segundo.",
+      "CODE_INVALID": "El código es incorrecto.",
+      "CODE_EXPIRED": "El código ha caducado. Pide uno nuevo.",
+      "TOO_MANY_ATTEMPTS": "Demasiados intentos. Pide un código nuevo.",
+      "SIGNUP_NOT_FOUND": "No hay un registro pendiente. Vuelve a introducir tus datos."
     }
   },
   "nav": {
@@ -113,12 +117,24 @@
     "passwordHint": "Al menos {{count}} caracteres.",
     "passwordShort": "⚠ La contraseña debe tener al menos {{count}} caracteres.",
     "kvkk": "He leído y acepto el aviso de privacidad KVKK",
-    "submit": "Registrarse",
+    "submit": "Enviar código de verificación",
     "haveAccount": "¿Ya tienes cuenta?",
     "login": "Inicia sesión",
     "successVerify": "¡Tu cuenta está lista! Te enviamos un enlace de verificación a tu correo de Işık.",
     "successNoMail": "¡Tu cuenta está lista! No se pudo enviar el correo de verificación; puedes pedirlo de nuevo desde tu perfil.",
-    "kvkkRead": "Leer el aviso de privacidad (KVKK)"
+    "kvkkRead": "Leer el aviso de privacidad (KVKK)",
+    "codeSent": "Enviamos un código de verificación a tu correo.",
+    "codeResent": "Se envió un código nuevo.",
+    "success": "¡Tu cuenta está lista, bienvenido!",
+    "codeTitle": "Verifica tu correo",
+    "codeIntro": "Enviamos un código de 6 dígitos a {{email}}. Es válido {{minutes}} minutos.",
+    "codeLabel": "Código de verificación",
+    "codeHint": "Si no llegó, revisa la carpeta de spam.",
+    "codeSubmit": "Verificar y crear cuenta",
+    "resend": "Reenviar código",
+    "resendIn": "Reenviar código ({{seconds}} s)",
+    "changeInfo": "Editar mis datos",
+    "attemptsLeft": "Te quedan {{count}} intentos."
   },
   "home": {
     "searchPlaceholder": "¿A dónde vas?",

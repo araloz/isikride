@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "Chat not found.",
       "NOT_CHAT_PARTICIPANT": "Only the driver and the passenger can open this chat.",
       "CHAT_CLOSED": "This chat is closed.",
-      "MESSAGE_TOO_FREQUENT": "You're sending messages too fast, wait a second."
+      "MESSAGE_TOO_FREQUENT": "You're sending messages too fast, wait a second.",
+      "CODE_INVALID": "The code is incorrect.",
+      "CODE_EXPIRED": "The code has expired. Request a new one.",
+      "TOO_MANY_ATTEMPTS": "Too many wrong attempts. Request a new code.",
+      "SIGNUP_NOT_FOUND": "No pending sign-up found. Enter your details again."
     }
   },
   "nav": {
@@ -113,12 +117,25 @@
     "passwordHint": "At least {{count}} characters.",
     "passwordShort": "⚠ Password must be at least {{count}} characters.",
     "kvkk": "I have read and accept the KVKK privacy notice",
-    "submit": "Sign up",
+    "submit": "Send verification code",
     "haveAccount": "Already have an account?",
     "login": "Log in",
     "successVerify": "Your account is ready! We sent a verification link to your Işık email.",
     "successNoMail": "Your account is ready! The verification email couldn't be sent; you can request it again from your profile.",
-    "kvkkRead": "Read the privacy notice (KVKK)"
+    "kvkkRead": "Read the privacy notice (KVKK)",
+    "codeSent": "We sent a verification code to your e-mail.",
+    "codeResent": "A new code was sent.",
+    "success": "Your account is ready, welcome!",
+    "codeTitle": "Verify your e-mail",
+    "codeIntro": "We sent a 6-digit code to {{email}}. It is valid for {{minutes}} minutes.",
+    "codeLabel": "Verification code",
+    "codeHint": "If it didn't arrive, check your spam folder.",
+    "codeSubmit": "Verify and create account",
+    "resend": "Resend code",
+    "resendIn": "Resend code ({{seconds}} s)",
+    "changeInfo": "Edit my details",
+    "attemptsLeft_one": "{{count}} attempt left.",
+    "attemptsLeft_other": "{{count}} attempts left."
   },
   "home": {
     "searchPlaceholder": "Where to?",

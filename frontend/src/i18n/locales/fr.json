@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "Discussion introuvable.",
       "NOT_CHAT_PARTICIPANT": "Seuls le conducteur et le passager peuvent ouvrir cette discussion.",
       "CHAT_CLOSED": "Cette discussion est fermée.",
-      "MESSAGE_TOO_FREQUENT": "Tu envoies des messages trop vite, attends une seconde."
+      "MESSAGE_TOO_FREQUENT": "Tu envoies des messages trop vite, attends une seconde.",
+      "CODE_INVALID": "Le code est incorrect.",
+      "CODE_EXPIRED": "Le code a expiré. Demande-en un nouveau.",
+      "TOO_MANY_ATTEMPTS": "Trop d'essais. Demande un nouveau code.",
+      "SIGNUP_NOT_FOUND": "Aucune inscription en attente. Saisis à nouveau tes informations."
     }
   },
   "nav": {
@@ -113,12 +117,24 @@
     "passwordHint": "Au moins {{count}} caractères.",
     "passwordShort": "⚠ Le mot de passe doit contenir au moins {{count}} caractères.",
     "kvkk": "J'ai lu et j'accepte la notice de confidentialité KVKK",
-    "submit": "S'inscrire",
+    "submit": "Envoyer le code de vérification",
     "haveAccount": "Déjà un compte ?",
     "login": "Se connecter",
     "successVerify": "Ton compte est prêt ! Nous avons envoyé un lien de vérification à ton e-mail Işık.",
     "successNoMail": "Ton compte est prêt ! L'e-mail de vérification n'a pas pu partir ; tu peux le redemander depuis ton profil.",
-    "kvkkRead": "Lire la notice de confidentialité (KVKK)"
+    "kvkkRead": "Lire la notice de confidentialité (KVKK)",
+    "codeSent": "Nous avons envoyé un code de vérification à ton e-mail.",
+    "codeResent": "Un nouveau code a été envoyé.",
+    "success": "Ton compte est prêt, bienvenue !",
+    "codeTitle": "Vérifie ton e-mail",
+    "codeIntro": "Nous avons envoyé un code à 6 chiffres à {{email}}. Il est valable {{minutes}} minutes.",
+    "codeLabel": "Code de vérification",
+    "codeHint": "Pas reçu ? Regarde dans les spams.",
+    "codeSubmit": "Vérifier et créer le compte",
+    "resend": "Renvoyer le code",
+    "resendIn": "Renvoyer le code ({{seconds}} s)",
+    "changeInfo": "Modifier mes informations",
+    "attemptsLeft": "Il te reste {{count}} essai(s)."
   },
   "home": {
     "searchPlaceholder": "Où vas-tu ?",

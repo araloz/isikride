@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "未找到聊天。",
       "NOT_CHAT_PARTICIPANT": "只有司机和乘客可以打开此聊天。",
       "CHAT_CLOSED": "此聊天已关闭。",
-      "MESSAGE_TOO_FREQUENT": "发送太快了，请稍等一秒。"
+      "MESSAGE_TOO_FREQUENT": "发送太快了，请稍等一秒。",
+      "CODE_INVALID": "验证码错误。",
+      "CODE_EXPIRED": "验证码已过期，请重新获取。",
+      "TOO_MANY_ATTEMPTS": "错误次数过多，请重新获取验证码。",
+      "SIGNUP_NOT_FOUND": "未找到待完成的注册，请重新填写信息。"
     }
   },
   "nav": {
@@ -113,12 +117,24 @@
     "passwordHint": "至少 {{count}} 个字符。",
     "passwordShort": "⚠ 密码至少需要 {{count}} 个字符。",
     "kvkk": "我已阅读并接受 KVKK 隐私声明",
-    "submit": "注册",
+    "submit": "发送验证码",
     "haveAccount": "已有账号？",
     "login": "登录",
     "successVerify": "账号已创建！我们已向你的 Işık 邮箱发送验证链接。",
     "successNoMail": "账号已创建！验证邮件未能发送，可在个人资料中重新申请。",
-    "kvkkRead": "阅读隐私声明（KVKK）"
+    "kvkkRead": "阅读隐私声明（KVKK）",
+    "codeSent": "验证码已发送到你的邮箱。",
+    "codeResent": "新验证码已发送。",
+    "success": "账号已创建，欢迎！",
+    "codeTitle": "验证你的邮箱",
+    "codeIntro": "我们已向 {{email}} 发送 6 位验证码，{{minutes}} 分钟内有效。",
+    "codeLabel": "验证码",
+    "codeHint": "没收到？请查看垃圾邮件。",
+    "codeSubmit": "验证并创建账号",
+    "resend": "重新发送验证码",
+    "resendIn": "重新发送（{{seconds}} 秒）",
+    "changeInfo": "修改我的信息",
+    "attemptsLeft": "还剩 {{count}} 次机会。"
   },
   "home": {
     "searchPlaceholder": "去哪里？",

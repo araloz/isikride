@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "Chat nicht gefunden.",
       "NOT_CHAT_PARTICIPANT": "Nur Fahrer und Mitfahrer können diesen Chat öffnen.",
       "CHAT_CLOSED": "Dieser Chat ist geschlossen.",
-      "MESSAGE_TOO_FREQUENT": "Du schreibst zu schnell, warte eine Sekunde."
+      "MESSAGE_TOO_FREQUENT": "Du schreibst zu schnell, warte eine Sekunde.",
+      "CODE_INVALID": "Der Code ist falsch.",
+      "CODE_EXPIRED": "Der Code ist abgelaufen. Fordere einen neuen an.",
+      "TOO_MANY_ATTEMPTS": "Zu viele Fehlversuche. Fordere einen neuen Code an.",
+      "SIGNUP_NOT_FOUND": "Keine offene Registrierung gefunden. Gib deine Daten erneut ein."
     }
   },
   "nav": {
@@ -113,12 +117,24 @@
     "passwordHint": "Mindestens {{count}} Zeichen.",
     "passwordShort": "⚠ Das Passwort muss mindestens {{count}} Zeichen haben.",
     "kvkk": "Ich habe den KVKK-Datenschutzhinweis gelesen und akzeptiere ihn",
-    "submit": "Registrieren",
+    "submit": "Bestätigungscode senden",
     "haveAccount": "Schon ein Konto?",
     "login": "Anmelden",
     "successVerify": "Dein Konto ist bereit! Wir haben dir einen Bestätigungslink an deine Işık-E-Mail geschickt.",
     "successNoMail": "Dein Konto ist bereit! Die Bestätigungs-E-Mail konnte nicht gesendet werden; du kannst sie im Profil erneut anfordern.",
-    "kvkkRead": "Datenschutzhinweis (KVKK) lesen"
+    "kvkkRead": "Datenschutzhinweis (KVKK) lesen",
+    "codeSent": "Wir haben dir einen Bestätigungscode geschickt.",
+    "codeResent": "Ein neuer Code wurde gesendet.",
+    "success": "Dein Konto ist bereit, willkommen!",
+    "codeTitle": "E-Mail bestätigen",
+    "codeIntro": "Wir haben einen 6-stelligen Code an {{email}} gesendet. Er ist {{minutes}} Minuten gültig.",
+    "codeLabel": "Bestätigungscode",
+    "codeHint": "Nicht angekommen? Sieh im Spam-Ordner nach.",
+    "codeSubmit": "Bestätigen und Konto erstellen",
+    "resend": "Code erneut senden",
+    "resendIn": "Code erneut senden ({{seconds}} s)",
+    "changeInfo": "Angaben bearbeiten",
+    "attemptsLeft": "Noch {{count}} Versuche."
   },
   "home": {
     "searchPlaceholder": "Wohin?",

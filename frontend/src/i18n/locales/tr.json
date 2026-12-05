@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "Sohbet bulunamadı.",
       "NOT_CHAT_PARTICIPANT": "Bu sohbete sadece sürücü ve yolcu erişebilir.",
       "CHAT_CLOSED": "Bu sohbet kapandı.",
-      "MESSAGE_TOO_FREQUENT": "Çok hızlı mesaj gönderiyorsun, bir saniye bekle."
+      "MESSAGE_TOO_FREQUENT": "Çok hızlı mesaj gönderiyorsun, bir saniye bekle.",
+      "CODE_INVALID": "Kod hatalı.",
+      "CODE_EXPIRED": "Kodun süresi doldu. Yeni kod iste.",
+      "TOO_MANY_ATTEMPTS": "Çok fazla yanlış deneme. Yeni kod iste.",
+      "SIGNUP_NOT_FOUND": "Bekleyen bir kayıt bulunamadı. Bilgilerini yeniden gir."
     }
   },
   "nav": {
@@ -113,12 +117,24 @@
     "passwordHint": "En az {{count}} karakter.",
     "passwordShort": "⚠ Şifre en az {{count}} karakter olmalı.",
     "kvkk": "KVKK aydınlatma metnini okudum ve kabul ediyorum",
-    "submit": "Kayıt Ol",
+    "submit": "Doğrulama kodu gönder",
     "haveAccount": "Zaten hesabın var mı?",
     "login": "Giriş yap",
     "successVerify": "Hesabın oluşturuldu! Işık e-postana bir doğrulama bağlantısı gönderdik.",
     "successNoMail": "Hesabın oluşturuldu! Doğrulama e-postası gönderilemedi, profilinden tekrar isteyebilirsin.",
-    "kvkkRead": "KVKK aydınlatma metnini oku"
+    "kvkkRead": "KVKK aydınlatma metnini oku",
+    "codeSent": "Doğrulama kodunu e-postana gönderdik.",
+    "codeResent": "Yeni kod gönderildi.",
+    "success": "Hesabın oluşturuldu, hoş geldin!",
+    "codeTitle": "E-postanı doğrula",
+    "codeIntro": "{{email}} adresine 6 haneli bir kod gönderdik. Kod {{minutes}} dakika geçerli.",
+    "codeLabel": "Doğrulama kodu",
+    "codeHint": "Mail gelmediyse gereksiz (spam) klasörüne de bak.",
+    "codeSubmit": "Doğrula ve hesabı oluştur",
+    "resend": "Kodu tekrar gönder",
+    "resendIn": "Kodu tekrar gönder ({{seconds}} sn)",
+    "changeInfo": "Bilgilerimi düzenle",
+    "attemptsLeft": "{{count}} deneme hakkın kaldı."
   },
   "home": {
     "searchPlaceholder": "Nereye?",

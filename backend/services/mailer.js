@@ -77,6 +77,21 @@ export function verificationEmail(fullName, link) {
   };
 }
 
+export function signupCodeEmail(fullName, code, minutes) {
+  return {
+    subject: `IşıkRide · Doğrulama kodun: ${code}`,
+    text:
+      `Merhaba ${fullName},\n\n` +
+      `IşıkRide hesabını oluşturmak için doğrulama kodun: ${code}\n\n` +
+      `Kod ${minutes} dakika geçerlidir. Bu kaydı sen yapmadıysan bu e-postayı yok sayabilirsin.`,
+    html:
+      `<p>Merhaba ${escapeHtml(fullName)},</p>` +
+      "<p>IşıkRide hesabını oluşturmak için doğrulama kodun:</p>" +
+      `<p style="font-size:28px;font-weight:700;letter-spacing:6px;color:#16315b">${code}</p>` +
+      `<p style="color:#666">Kod ${minutes} dakika geçerlidir. Bu kaydı sen yapmadıysan bu e-postayı yok sayabilirsin.</p>`,
+  };
+}
+
 export function resetPasswordEmail(fullName, link) {
   return {
     subject: "IşıkRide · Şifre sıfırlama",

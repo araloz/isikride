@@ -1,5 +1,6 @@
 import {Router} from "express";
 import bcrypt from "bcryptjs";
+import crypto from "node:crypto";
 import {pool} from "../db.js";
 import { logAction } from "../utils/audit.js";
 import {createToken} from "../utils/token.js";
@@ -11,10 +12,12 @@ import {
   MIN_PASSWORD_LENGTH,
   RESEND_COOLDOWN_SECONDS,
   RESET_PASSWORD_TTL_MINUTES,
+  SIGNUP_CODE_MAX_ATTEMPTS,
+  SIGNUP_CODE_TTL_MINUTES,
   VERIFY_EMAIL_TTL_HOURS,
 } from "../utils/constants.js";
 import { createEmailToken, consumeEmailToken } from "../utils/emailTokens.js";
-import { passwordChangedEmail, resetPasswordEmail, sendMail, verificationEmail } from "../services/mailer.js";
+import { passwordChangedEmail, resetPasswordEmail, sendMail, signupCodeEmail, verificationEmail } from "../services/mailer.js";
 
 const router = Router();
 
@@ -34,8 +37,37 @@ function resultPage(title, message) {
 <p><a href="${config.appUrl}/login">IşıkRide'a dön</a></p></body></html>`;
 }
 
+// ---------- Kayıt: önce e-postaya kod, kod doğruysa hesap ----------
+// 1) POST /register         → bilgiler kontrol edilir, hesap AÇILMAZ, e-postaya 6 haneli kod gider
+// 2) POST /register/verify  → kod doğruysa hesap (e-postası doğrulanmış olarak) açılır, token döner
+//    POST /register/resend  → yeni kod (dakikada bir)
+
+const sha256 = (value) => crypto.createHash("sha256").update(value).digest("hex");
+const newSignupCode = () => String(crypto.randomInt(0, 1_000_000)).padStart(6, "0");
+
+// Yeni kod üretir, bekleyen kayda yazar ve gönderir. Gönderildiyse true.
+async function sendSignupCode(email, fullName) {
+  const code = newSignupCode();
+  await pool.query(
+    `UPDATE pending_registrations
+        SET code_hash = $2, attempts = 0, last_sent_at = now(),
+            expires_at = now() + make_interval(mins => $3)
+      WHERE email = $1`,
+    [email, sha256(code), SIGNUP_CODE_TTL_MINUTES],
+  );
+  const sent = await sendMail({ to: email, ...signupCodeEmail(fullName, code, SIGNUP_CODE_TTL_MINUTES) });
+  // Gönderilemediyse "tekrar gönder" beklemeden denenebilsin.
+  if (!sent) await pool.query("UPDATE pending_registrations SET last_sent_at = NULL WHERE email = $1", [email]);
+  return sent;
+}
+
+function tooSoon(lastSentAt) {
+  return lastSentAt && Date.now() - new Date(lastSentAt).getTime() < RESEND_COOLDOWN_SECONDS * 1000;
+}
+
 router.post("/register", async (req, res) => {
-    const {fullName, studentNumber, email, password} = req.body;
+    const {fullName, studentNumber, password} = req.body;
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
 
     if (!fullName || !studentNumber || !email || !password) {
         return res.status(400).json({error: "Tüm alanlar zorunludur.", code: "MISSING_FIELDS"});
@@ -47,37 +79,123 @@ router.post("/register", async (req, res) => {
         });
     }
 
-    if (password.length < 8) {
+    if (password.length < MIN_PASSWORD_LENGTH) {
         return res.status(400).json({error: "Şifre en az 8 karakter olmalıdır."});
     }
 
+    const existing = await pool.query(
+        "SELECT 1 FROM users WHERE email = $1 OR student_id = $2",
+        [email, studentNumber.trim()],
+    );
+    if (existing.rowCount > 0) {
+        return res.status(409).json({error: "Bu e-posta veya öğrenci numarası zaten kayıtlı.", code: "ACCOUNT_EXISTS"});
+    }
+
+    const pending = await pool.query("SELECT last_sent_at FROM pending_registrations WHERE email = $1", [email]);
+    if (pending.rowCount > 0 && tooSoon(pending.rows[0].last_sent_at)) {
+        return res.status(429).json({ error: "Yeni bir kod istemek için biraz bekle.", code: "RESEND_TOO_SOON" });
+    }
+
     const passwordHash = await bcrypt.hash(password, 10);
+    // Aynı e-postayla yarım kalmış kayıt varsa bilgileri güncellenir (ör. geri dönüp düzeltti).
+    await pool.query(
+        `INSERT INTO pending_registrations (email, full_name, student_id, password_hash, code_hash, expires_at)
+         VALUES ($1, $2, $3, $4, '', now())
+         ON CONFLICT (email) DO UPDATE
+           SET full_name = EXCLUDED.full_name, student_id = EXCLUDED.student_id,
+               password_hash = EXCLUDED.password_hash`,
+        [email, fullName.trim(), studentNumber.trim(), passwordHash],
+    );
 
-    try {
-        const result = await pool.query(
-            `INSERT INTO users (full_name, student_id, email, password_hash)
-             VALUES ($1, $2, $3, $4)
-             RETURNING id, full_name, email, role, email_verified, created_at`,
-            [fullName, studentNumber, email.toLowerCase(), passwordHash],
+    const emailSent = await sendSignupCode(email, fullName.trim());
+    if (!emailSent) {
+        return res.status(503).json({ error: "Doğrulama kodu şu an gönderilemedi, lütfen biraz sonra tekrar dene.", code: "EMAIL_SEND_FAILED" });
+    }
+
+    res.status(202).json({
+        message: "E-posta adresine 6 haneli bir doğrulama kodu gönderdik.",
+        email,
+        expiresInMinutes: SIGNUP_CODE_TTL_MINUTES,
+        resendAfterSeconds: RESEND_COOLDOWN_SECONDS,
+    });
+});
+
+router.post("/register/verify", async (req, res) => {
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const code = typeof req.body.code === "string" ? req.body.code.trim() : "";
+
+    if (!email || !/^\d{6}$/.test(code)) {
+        return res.status(400).json({ error: "6 haneli kodu gir.", code: "CODE_INVALID" });
+    }
+
+    const result = await pool.query("SELECT * FROM pending_registrations WHERE email = $1", [email]);
+    const pending = result.rows[0];
+    if (!pending) {
+        return res.status(404).json({ error: "Bu e-posta için bekleyen bir kayıt yok. Formu yeniden doldur.", code: "SIGNUP_NOT_FOUND" });
+    }
+    if (pending.attempts >= SIGNUP_CODE_MAX_ATTEMPTS) {
+        return res.status(429).json({ error: "Çok fazla yanlış deneme. Yeni kod iste.", code: "TOO_MANY_ATTEMPTS" });
+    }
+    if (new Date(pending.expires_at) <= new Date()) {
+        return res.status(410).json({ error: "Kodun süresi doldu. Yeni kod iste.", code: "CODE_EXPIRED" });
+    }
+
+    const ok = crypto.timingSafeEqual(Buffer.from(sha256(code)), Buffer.from(pending.code_hash));
+    if (!ok) {
+        const upd = await pool.query(
+            "UPDATE pending_registrations SET attempts = attempts + 1 WHERE email = $1 RETURNING attempts",
+            [email],
         );
-        const user = result.rows[0];
+        const attemptsLeft = Math.max(0, SIGNUP_CODE_MAX_ATTEMPTS - upd.rows[0].attempts);
+        return res.status(400).json({ error: "Kod hatalı.", code: "CODE_INVALID", attemptsLeft });
+    }
 
-        // Doğrulama maili. Gönderilemese bile kayıt başarılı (sonra tekrar istenebilir).
-        const emailSent = await sendVerificationEmail(user);
+    const client = await pool.connect();
+    try {
+        await client.query("BEGIN");
+        const created = await client.query(
+            `INSERT INTO users (full_name, student_id, email, password_hash, email_verified)
+             VALUES ($1, $2, $3, $4, true)
+             RETURNING id, full_name, email, role, email_verified, created_at`,
+            [pending.full_name, pending.student_id, pending.email, pending.password_hash],
+        );
+        await client.query("DELETE FROM pending_registrations WHERE email = $1", [email]);
+        const user = created.rows[0];
+        await logAction(client, { userId: user.id, action: "user.registered", req });
+        await client.query("COMMIT");
 
         res.status(201).json({
-            message: emailSent
-                ? "Kayıt başarılı. E-posta adresine bir doğrulama bağlantısı gönderdik."
-                : "Kayıt başarılı, ancak doğrulama e-postası gönderilemedi. Daha sonra tekrar isteyebilirsin.",
-            user,
-            emailSent,
+            message: "Hesabın oluşturuldu.",
+            token: createToken(user),
+            user: { id: user.id, fullName: user.full_name, email: user.email, role: user.role },
         });
-    }catch(err){
-        if(err.code === "23505") {
+    } catch (err) {
+        await client.query("ROLLBACK");
+        if (err.code === "23505") {
+            await pool.query("DELETE FROM pending_registrations WHERE email = $1", [email]);
             return res.status(409).json({error: "Bu e-posta veya öğrenci numarası zaten kayıtlı.", code: "ACCOUNT_EXISTS"});
         }
         throw err;
+    } finally {
+        client.release();
     }
+});
+
+router.post("/register/resend", async (req, res) => {
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const result = await pool.query("SELECT full_name, last_sent_at FROM pending_registrations WHERE email = $1", [email]);
+    const pending = result.rows[0];
+    if (!pending) {
+        return res.status(404).json({ error: "Bu e-posta için bekleyen bir kayıt yok. Formu yeniden doldur.", code: "SIGNUP_NOT_FOUND" });
+    }
+    if (tooSoon(pending.last_sent_at)) {
+        return res.status(429).json({ error: "Yeni bir kod istemek için biraz bekle.", code: "RESEND_TOO_SOON" });
+    }
+    const emailSent = await sendSignupCode(email, pending.full_name);
+    if (!emailSent) {
+        return res.status(503).json({ error: "Doğrulama kodu şu an gönderilemedi, lütfen biraz sonra tekrar dene.", code: "EMAIL_SEND_FAILED" });
+    }
+    res.json({ message: "Yeni kod gönderildi.", expiresInMinutes: SIGNUP_CODE_TTL_MINUTES, resendAfterSeconds: RESEND_COOLDOWN_SECONDS });
 });
 
 router.post("/login", async (req, res) => {
