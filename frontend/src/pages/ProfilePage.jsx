@@ -256,34 +256,41 @@ export default function ProfilePage() {
               </div>
             </div>
 
+            <h3 className="profile-subtitle">🚗 {t("profile.car")}</h3>
             <div className="field">
-              <span className="field-label">{t("profile.car")}</span>
-              <div className="field-row">
-                <div className="field-box">
-                  <input
-                    className="field-input"
-                    aria-label={t("profile.carModel")}
-                    placeholder={t("profile.carModel")}
-                    maxLength={50}
-                    value={draft.carModel}
-                    onChange={(e) => setDraft({ ...draft, carModel: e.target.value })}
-                  />
-                </div>
-                <div className="field-box">
-                  <input
-                    className="field-input"
-                    aria-label={t("profile.carColor")}
-                    placeholder={t("profile.carColor")}
-                    maxLength={30}
-                    value={draft.carColor}
-                    onChange={(e) => setDraft({ ...draft, carColor: e.target.value })}
-                  />
-                </div>
-              </div>
-              <div className="field-box profile-plate">
+              <label className="field-label" htmlFor="carModel">{t("profile.carModel")}</label>
+              <div className="field-box">
                 <input
+                  id="carModel"
                   className="field-input"
-                  aria-label={t("profile.carPlate")}
+                  placeholder={t("profile.carModelPlaceholder")}
+                  maxLength={50}
+                  value={draft.carModel}
+                  onChange={(e) => setDraft({ ...draft, carModel: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div className="field">
+              <label className="field-label" htmlFor="carColor">{t("profile.carColor")}</label>
+              <div className="field-box">
+                <input
+                  id="carColor"
+                  className="field-input"
+                  placeholder={t("profile.carColorPlaceholder")}
+                  maxLength={30}
+                  value={draft.carColor}
+                  onChange={(e) => setDraft({ ...draft, carColor: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div className="field">
+              <label className="field-label" htmlFor="carPlate">{t("profile.carPlate")}</label>
+              <div className={`field-box profile-plate ${plateInvalid ? "field-box--error" : ""}`}>
+                <input
+                  id="carPlate"
+                  className="field-input"
                   placeholder="34 ABC 123"
                   maxLength={12}
                   value={draft.carPlate}
@@ -322,10 +329,26 @@ export default function ProfilePage() {
             <section className="profile-section">
               <h2 className="profile-section-title">🚗 {t("profile.car")}</h2>
               {car || user.carPlate ? (
-                <p className="profile-car">
-                  {car}
-                  {user.carPlate && <span className="plate">{user.carPlate}</span>}
-                </p>
+                <dl className="profile-car-list">
+                  {user.carModel && (
+                    <div>
+                      <dt>{t("profile.carModel")}</dt>
+                      <dd>{user.carModel}</dd>
+                    </div>
+                  )}
+                  {user.carColor && (
+                    <div>
+                      <dt>{t("profile.carColor")}</dt>
+                      <dd>{user.carColor}</dd>
+                    </div>
+                  )}
+                  {user.carPlate && (
+                    <div>
+                      <dt>{t("profile.carPlate")}</dt>
+                      <dd><span className="plate">{user.carPlate}</span></dd>
+                    </div>
+                  )}
+                </dl>
               ) : (
                 <p className="muted-text">{t("profile.noCar")}</p>
               )}

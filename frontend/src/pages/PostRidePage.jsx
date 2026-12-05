@@ -3,6 +3,7 @@ import { showToast } from "../utils/toast.js";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createRide } from "../api/rides.js";
+import { resendVerification } from "../api/auth.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import BackButton from "../components/BackButton.jsx";
 import BottomNav from "../components/BottomNav.jsx";
@@ -43,7 +44,8 @@ function toApiPlace(place) {
 export default function PostRidePage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
+  const [resending, setResending] = useState(false);
 
   const [origin, setOrigin] = useState(null);
   const [destination, setDestination] = useState(null);
@@ -84,6 +86,29 @@ export default function PostRidePage() {
     departure !== null &&
     !isPast &&
     notes.length <= MAX_NOTES_LENGTH;
+
+  // İlan neden henüz yayınlanamıyor? Butonun hemen üstünde madde madde gösterilir.
+  const blockers = [];
+  if (!user.emailVerified) blockers.push("verify");
+  if (!isPlaceComplete(origin)) blockers.push("origin");
+  if (!stops.every((s) => isPlaceComplete(s.place))) blockers.push("stops");
+  if (!isPlaceComplete(destination)) blockers.push("destination");
+  if (!date) blockers.push("date");
+  if (!time) blockers.push("time");
+  if (isPast) blockers.push("past");
+
+  async function resend() {
+    setResending(true);
+    try {
+      await resendVerification();
+      showToast(t("verify.resent"), "success");
+    } catch (err) {
+      if (err.code === "EMAIL_ALREADY_VERIFIED") await refreshUser().catch(() => {});
+      else showToast(err.message, "error");
+    } finally {
+      setResending(false);
+    }
+  }
 
   // Önizleme haritası için seçilmiş noktalar (sırayla).
   const previewPoints = [];
@@ -233,14 +258,32 @@ export default function PostRidePage() {
           {t("post.bookingWarning", { minutes: BOOKING_TIMEOUT_MINUTES })}
         </div>
 
-        <Button type="submit" loading={submitting} disabled={!canSubmit || !user.emailVerified}>
+        {blockers.length > 0 && !submitting && (
+          <div className="blockers-box" role="status">
+            <p className="blockers-title">{t("post.blockersTitle")}</p>
+            <ul className="blockers-list">
+              {blockers.map((key) => (
+                <li key={key}>
+                  {t(`post.blocker.${key}`)}
+                  {key === "verify" && (
+                    <button
+                      type="button"
+                      className="link-button blockers-action"
+                      disabled={resending}
+                      onClick={resend}
+                    >
+                      {t("verify.resend")}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <Button type="submit" loading={submitting} disabled={blockers.length > 0 || !canSubmit}>
           {t("post.submit")}
         </Button>
-        {!canSubmit && !submitting && (
-          <p className="field-hint form-hint">
-            {t("post.requiredHint")}
-          </p>
-        )}
       </form>
 
       <BottomNav />

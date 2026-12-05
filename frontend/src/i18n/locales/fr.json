@@ -85,7 +85,9 @@
     "email": "E-mail universitaire",
     "emailValid": "✓ Adresse valide de l'Université Işık",
     "emailInvalid": "⚠ Seules les adresses @isik.edu.tr ou @isikun.edu.tr sont acceptées.",
-    "password": "Mot de passe"
+    "password": "Mot de passe",
+    "showPassword": "Afficher",
+    "hidePassword": "Masquer"
   },
   "login": {
     "subtitle": "Covoiturage campus pour les étudiants de Işık",
@@ -115,7 +117,8 @@
     "haveAccount": "Déjà un compte ?",
     "login": "Se connecter",
     "successVerify": "Ton compte est prêt ! Nous avons envoyé un lien de vérification à ton e-mail Işık.",
-    "successNoMail": "Ton compte est prêt ! L'e-mail de vérification n'a pas pu partir ; tu peux le redemander depuis ton profil."
+    "successNoMail": "Ton compte est prêt ! L'e-mail de vérification n'a pas pu partir ; tu peux le redemander depuis ton profil.",
+    "kvkkRead": "Lire la notice de confidentialité (KVKK)"
   },
   "home": {
     "searchPlaceholder": "Où vas-tu ?",
@@ -218,7 +221,17 @@
     "bookingWarning": "⚠ Tu dois répondre aux demandes de place sous {{minutes}} minutes.",
     "submit": "Publier le trajet",
     "requiredHint": "Départ, arrivée, date et heure sont obligatoires. Les arrêts ajoutés doivent aussi être choisis.",
-    "success": "Ton trajet est en ligne !"
+    "success": "Ton trajet est en ligne !",
+    "blockersTitle": "Pour publier ce trajet :",
+    "blocker": {
+      "verify": "Vérifie ton adresse e-mail Işık. Regarde ta boîte de réception (et les spams).",
+      "origin": "Choisis le lieu de départ.",
+      "stops": "Choisis un lieu pour chaque arrêt ajouté, ou supprime-le.",
+      "destination": "Choisis la destination.",
+      "date": "Choisis une date.",
+      "time": "Choisis une heure de départ.",
+      "past": "L'heure choisie est passée ; choisis une heure plus tard."
+    }
   },
   "place": {
     "remove": "Supprimer",
@@ -281,7 +294,9 @@
     "plateHint": "Ta plaque n'est visible que par les passagers confirmés.",
     "plateInvalid": "Saisis une plaque valide (ex. 34 ABC 123).",
     "plateVisibility": "Ta plaque n'est visible que par les passagers confirmés.",
-    "photoLocalNote": "Ta photo de profil n'est enregistrée que sur cet appareil pour l'instant."
+    "photoLocalNote": "Ta photo de profil n'est enregistrée que sur cet appareil pour l'instant.",
+    "carModelPlaceholder": "ex. Fiat Egea",
+    "carColorPlaceholder": "ex. Blanc"
   },
   "date": {
     "today": "Aujourd'hui",
@@ -497,5 +512,11 @@
     "send": "Envoyer",
     "messageDriver": "Écrire au conducteur",
     "message": "Message"
+  },
+  "kvkk": {
+    "title": "Notice de confidentialité (KVKK)",
+    "body": "This notice explains, under Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK), how your personal data is processed when you use IşıkRide. IşıkRide is a graduation project developed by Işık University students.\n\n1. Data controller: the IşıkRide project team. You can reach us through the app or by e-mail to the project team.\n\n2. Data processed: full name, student number, Işık University e-mail address, a one-way hash of your password (the password itself is never stored), and optionally your phone number, short bio, profile photo and car details (make/model, colour, plate); rides you post or join (origin, destination, stops, date and time), seat requests, live location during a ride, messages between driver and passenger, ratings and reviews, reports, and security logs (date, IP address).\n\n3. Purposes: creating your account and making sure only Işık University students use the app; posting, searching and booking rides; letting drivers and passengers talk and follow the ride live; keeping the service safe and reviewing reports; meeting legal obligations.\n\n4. Legal grounds: necessity for providing the service (KVKK Art. 5/2-c), legitimate interest (Art. 5/2-f), legal obligation (Art. 5/2-ç), and your explicit consent for optional features such as live location sharing (Art. 5/1).\n\n5. Who sees it: your plate and phone number are shown only to people in rides you approved. Your name, rating and reviews are visible to other users. Data is stored with the hosting provider (a data centre in the European Union); only location coordinates are sent to the map/routing service to draw routes. Data is not shared with other third parties or sold unless the law requires it.\n\n6. Retention: data is kept while your account is open. Live location data is deleted shortly after the ride ends. When you delete your account, your data is deleted or anonymised, subject to legal retention periods.\n\n7. Your rights (KVKK Art. 11): you can ask whether your data is processed, request information, learn the purpose and recipients, ask for incomplete or wrong data to be corrected, deleted or destroyed, object to a result against you produced only by automated analysis, and claim compensation for damage. Contact the project team to use these rights.",
+    "close": "Fermer",
+    "accept": "J'ai lu et j'accepte"
   }
 }

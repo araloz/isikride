@@ -8,6 +8,7 @@ import EmailInput from "../components/EmailInput.jsx";
 import Input from "../components/Input.jsx";
 import Button from "../components/Button.jsx";
 import ErrorBox from "../components/ErrorBox.jsx";
+import KvkkModal from "../components/KvkkModal.jsx";
 import { isUniversityEmail, MIN_PASSWORD_LENGTH } from "../utils/validation.js";
 
 // S02 - Kayıt ekranı
@@ -23,6 +24,7 @@ export default function RegisterPage() {
     password: ""
   });
   const [kvkkAccepted, setKvkkAccepted] = useState(false);
+  const [kvkkOpen, setKvkkOpen] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -127,6 +129,9 @@ export default function RegisterPage() {
             />
             <span>{t("register.kvkk")}</span>
           </label>
+          <button type="button" className="link-button kvkk-read" onClick={() => setKvkkOpen(true)}>
+            {t("register.kvkkRead")}
+          </button>
 
           <Button type="submit" loading={submitting} disabled={!canSubmit}>
             {t("register.submit")}
@@ -139,6 +144,16 @@ export default function RegisterPage() {
       </main>
 
       <p className="page-footnote">{t("auth.footnote")}</p>
+
+      {kvkkOpen && (
+        <KvkkModal
+          onClose={() => setKvkkOpen(false)}
+          onAccept={() => {
+            setKvkkAccepted(true);
+            setKvkkOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 }
