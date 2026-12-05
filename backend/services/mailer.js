@@ -1,20 +1,58 @@
 // E-posta gönderme servisi (SDD: INotificationService).
-// Geliştirmede Mailpit'e (sahte posta kutusu, http://localhost:8025) gönderir;
-// gerçek sunucuda sadece .env'deki SMTP ayarları değişir.
+// Geliştirmede Mailpit'e (sahte posta kutusu, http://localhost:8025) gönderir.
+// Canlıda iki seçenek var:
+//   1) BREVO_API_KEY tanımlıysa Brevo'nun HTTP API'si (HTTPS, 443) kullanılır.
+//      Render'ın ücretsiz planı SMTP portlarını kapattığı için canlıda bu yol kullanılır.
+//   2) Değilse SMTP: SMTP_HOST/SMTP_PORT, gerekirse SMTP_USER/SMTP_PASS ve SMTP_SECURE.
 import nodemailer from "nodemailer";
 import { config } from "../config.js";
 
 const transporter = nodemailer.createTransport({
   host: config.smtpHost,
   port: config.smtpPort,
-  secure: false, // Mailpit şifresiz; gerçek SMTP'de 587 + STARTTLS kullanılır
+  secure: config.smtpSecure, // Mailpit şifresiz; 465 için true, 587 (STARTTLS) için false
+  ...(config.smtpUser ? { auth: { user: config.smtpUser, pass: config.smtpPass } } : {}),
 });
+
+// "IşıkRide <no-reply@ornek.com>" → { name: "IşıkRide", email: "no-reply@ornek.com" }
+function parseAddress(value) {
+  const match = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(value);
+  if (match) return { name: match[1].replace(/^"|"$/g, "") || undefined, email: match[2].trim() };
+  return { email: value.trim() };
+}
+
+async function sendWithBrevo({ to, subject, text, html }) {
+  const res = await fetch(config.brevoApiUrl, {
+    method: "POST",
+    headers: {
+      "api-key": config.brevoApiKey,
+      "content-type": "application/json",
+      accept: "application/json",
+    },
+    body: JSON.stringify({
+      sender: parseAddress(config.mailFrom),
+      to: [{ email: to }],
+      subject,
+      textContent: text,
+      htmlContent: html,
+    }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`Brevo ${res.status}: ${detail.slice(0, 200)}`);
+  }
+}
 
 // Mail gönderir. Başarılıysa true, gönderilemezse false (hata fırlatmaz:
 // mail sunucusu çöktü diye kayıt gibi asıl işlemler başarısız olmasın).
 export async function sendMail({ to, subject, text, html }) {
   try {
-    await transporter.sendMail({ from: config.mailFrom, to, subject, text, html });
+    if (config.brevoApiKey) {
+      await sendWithBrevo({ to, subject, text, html });
+    } else {
+      await transporter.sendMail({ from: config.mailFrom, to, subject, text, html });
+    }
     return true;
   } catch (err) {
     console.error(`Mail gönderilemedi (${to}):`, err.message || err.code);
