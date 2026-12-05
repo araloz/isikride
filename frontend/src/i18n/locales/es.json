@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "Chat no encontrado.",
       "NOT_CHAT_PARTICIPANT": "Solo el conductor y el pasajero pueden abrir este chat.",
       "CHAT_CLOSED": "Este chat está cerrado.",
-      "MESSAGE_TOO_FREQUENT": "Envías mensajes demasiado rápido, espera un segundo."
+      "MESSAGE_TOO_FREQUENT": "Envías mensajes demasiado rápido, espera un segundo.",
+      "CODE_INVALID": "El código es incorrecto.",
+      "CODE_EXPIRED": "El código ha caducado. Pide uno nuevo.",
+      "TOO_MANY_ATTEMPTS": "Demasiados intentos. Pide un código nuevo.",
+      "SIGNUP_NOT_FOUND": "No hay un registro pendiente. Vuelve a introducir tus datos."
     }
   },
   "nav": {
@@ -85,7 +89,9 @@
     "email": "Correo universitario",
     "emailValid": "✓ Dirección válida de la Universidad Işık",
     "emailInvalid": "⚠ Solo se aceptan direcciones @isik.edu.tr o @isikun.edu.tr.",
-    "password": "Contraseña"
+    "password": "Contraseña",
+    "showPassword": "Mostrar",
+    "hidePassword": "Ocultar"
   },
   "login": {
     "subtitle": "Viajes compartidos en el campus para estudiantes de Işık",
@@ -111,11 +117,24 @@
     "passwordHint": "Al menos {{count}} caracteres.",
     "passwordShort": "⚠ La contraseña debe tener al menos {{count}} caracteres.",
     "kvkk": "He leído y acepto el aviso de privacidad KVKK",
-    "submit": "Registrarse",
+    "submit": "Enviar código de verificación",
     "haveAccount": "¿Ya tienes cuenta?",
     "login": "Inicia sesión",
     "successVerify": "¡Tu cuenta está lista! Te enviamos un enlace de verificación a tu correo de Işık.",
-    "successNoMail": "¡Tu cuenta está lista! No se pudo enviar el correo de verificación; puedes pedirlo de nuevo desde tu perfil."
+    "successNoMail": "¡Tu cuenta está lista! No se pudo enviar el correo de verificación; puedes pedirlo de nuevo desde tu perfil.",
+    "kvkkRead": "Leer el aviso de privacidad (KVKK)",
+    "codeSent": "Enviamos un código de verificación a tu correo.",
+    "codeResent": "Se envió un código nuevo.",
+    "success": "¡Tu cuenta está lista, bienvenido!",
+    "codeTitle": "Verifica tu correo",
+    "codeIntro": "Enviamos un código de 6 dígitos a {{email}}. Es válido {{minutes}} minutos.",
+    "codeLabel": "Código de verificación",
+    "codeHint": "Si no llegó, revisa la carpeta de spam.",
+    "codeSubmit": "Verificar y crear cuenta",
+    "resend": "Reenviar código",
+    "resendIn": "Reenviar código ({{seconds}} s)",
+    "changeInfo": "Editar mis datos",
+    "attemptsLeft": "Te quedan {{count}} intentos."
   },
   "home": {
     "searchPlaceholder": "¿A dónde vas?",
@@ -212,13 +231,29 @@
     "time": "Hora de salida",
     "pastTime": "⚠ Esa hora ya pasó. Elige una hora posterior.",
     "seats": "Plazas libres",
-    "notes": "Nota (datos del coche, etc.)",
-    "notesPlaceholder": "p. ej. Renault Clio gris · 34 ABC 123",
+    "notes": "Nota",
+    "notesPlaceholder": "p. ej. Hay sitio en el maletero, espero en la puerta del campus",
     "preview": "Vista previa de la ruta",
     "bookingWarning": "⚠ Debes responder a las solicitudes de plaza en {{minutes}} minutos.",
     "submit": "Publicar viaje",
     "requiredHint": "Desde, Hasta, fecha y hora son obligatorios. Las paradas que añadas también deben elegirse.",
-    "success": "¡Tu viaje está publicado!"
+    "success": "¡Tu viaje está publicado!",
+    "blockersTitle": "Para publicar este viaje:",
+    "blocker": {
+      "verify": "Verifica tu correo de Işık. Revisa tu bandeja de entrada (y spam).",
+      "origin": "Elige el punto de salida.",
+      "stops": "Elige un lugar para cada parada añadida o elimínala.",
+      "destination": "Elige el destino.",
+      "date": "Elige una fecha.",
+      "time": "Elige una hora de salida.",
+      "past": "La hora elegida ya pasó; elige una más tarde.",
+      "carModel": "Escribe tu coche (marca / modelo).",
+      "carPlate": "Escribe tu matrícula.",
+      "plateInvalid": "La matrícula no es válida (p. ej. 34 ABC 123)."
+    },
+    "carTitle": "Tu coche",
+    "carModel": "Coche (marca / modelo)",
+    "carHint": "Tu matrícula solo la ven los pasajeros que apruebes. Los cambios también se guardan en tu perfil."
   },
   "place": {
     "remove": "Quitar",
@@ -281,7 +316,9 @@
     "plateHint": "Tu matrícula solo la ven los pasajeros que confirmes.",
     "plateInvalid": "Escribe una matrícula válida (p. ej. 34 ABC 123).",
     "plateVisibility": "Tu matrícula solo la ven los pasajeros que confirmes.",
-    "photoLocalNote": "Tu foto de perfil por ahora solo se guarda en este dispositivo."
+    "photoLocalNote": "Tu foto de perfil por ahora solo se guarda en este dispositivo.",
+    "carModelPlaceholder": "p. ej. Fiat Egea",
+    "carColorPlaceholder": "p. ej. Blanco"
   },
   "date": {
     "today": "Hoy",
@@ -497,5 +534,11 @@
     "send": "Enviar",
     "messageDriver": "Escribir al conductor",
     "message": "Mensaje"
+  },
+  "kvkk": {
+    "title": "Aviso de privacidad (KVKK)",
+    "body": "This notice explains, under Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK), how your personal data is processed when you use IşıkRide. IşıkRide is a graduation project developed by Işık University students.\n\n1. Data controller: the IşıkRide project team. You can reach us through the app or by e-mail to the project team.\n\n2. Data processed: full name, student number, Işık University e-mail address, a one-way hash of your password (the password itself is never stored), and optionally your phone number, short bio, profile photo and car details (make/model, colour, plate); rides you post or join (origin, destination, stops, date and time), seat requests, live location during a ride, messages between driver and passenger, ratings and reviews, reports, and security logs (date, IP address).\n\n3. Purposes: creating your account and making sure only Işık University students use the app; posting, searching and booking rides; letting drivers and passengers talk and follow the ride live; keeping the service safe and reviewing reports; meeting legal obligations.\n\n4. Legal grounds: necessity for providing the service (KVKK Art. 5/2-c), legitimate interest (Art. 5/2-f), legal obligation (Art. 5/2-ç), and your explicit consent for optional features such as live location sharing (Art. 5/1).\n\n5. Who sees it: your plate and phone number are shown only to people in rides you approved. Your name, rating and reviews are visible to other users. Data is stored with the hosting provider (a data centre in the European Union); only location coordinates are sent to the map/routing service to draw routes. Data is not shared with other third parties or sold unless the law requires it.\n\n6. Retention: data is kept while your account is open. Live location data is deleted shortly after the ride ends. When you delete your account, your data is deleted or anonymised, subject to legal retention periods.\n\n7. Your rights (KVKK Art. 11): you can ask whether your data is processed, request information, learn the purpose and recipients, ask for incomplete or wrong data to be corrected, deleted or destroyed, object to a result against you produced only by automated analysis, and claim compensation for damage. Contact the project team to use these rights.",
+    "close": "Cerrar",
+    "accept": "Lo he leído y acepto"
   }
 }

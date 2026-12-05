@@ -40,10 +40,11 @@ export function messageFor(code, fallback) {
 
 // Hata nesnesine HTTP durumunu ve backend'in hata kodunu ekler.
 // Ağ hatasında (sunucu kapalı vb.) status 0 olur.
-function createApiError(message, status, code = null) {
+function createApiError(message, status, code = null, data = null) {
   const error = new Error(message);
   error.status = status;
   error.code = code;
+  error.data = data; // backend'in ek bilgileri (ör. attemptsLeft)
   return error;
 }
 
@@ -98,7 +99,7 @@ export async function apiFetch(path, { method = "GET", body } = {}) {
       removeToken();
       if (onUnauthorized) onUnauthorized(code);
     }
-    throw createApiError(messageFor(code, data?.error), response.status, code);
+    throw createApiError(messageFor(code, data?.error), response.status, code, data);
   }
 
   return data;

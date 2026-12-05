@@ -1,18 +1,20 @@
 import { useTranslation } from "react-i18next";
 import { showToast } from "../utils/toast.js";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import { resendRegistrationCode } from "../api/auth.js";
 import AuthHeader from "../components/AuthHeader.jsx";
 import EmailInput from "../components/EmailInput.jsx";
 import Input from "../components/Input.jsx";
 import Button from "../components/Button.jsx";
 import ErrorBox from "../components/ErrorBox.jsx";
+import KvkkModal from "../components/KvkkModal.jsx";
 import { isUniversityEmail, MIN_PASSWORD_LENGTH } from "../utils/validation.js";
 
 // S02 - Kayıt ekranı
 export default function RegisterPage() {
-  const { register } = useAuth();
+  const { register, completeRegistration } = useAuth();
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -23,8 +25,21 @@ export default function RegisterPage() {
     password: ""
   });
   const [kvkkAccepted, setKvkkAccepted] = useState(false);
+  const [kvkkOpen, setKvkkOpen] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // 2. adım: e-postaya gönderilen kod. pendingEmail doluysa kod ekranı gösterilir.
+  const [pendingEmail, setPendingEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [codeMinutes, setCodeMinutes] = useState(10);
+  const [resendIn, setResendIn] = useState(0);
+
+  // "Kodu tekrar gönder" geri sayımı
+  useEffect(() => {
+    if (resendIn <= 0) return undefined;
+    const timer = setTimeout(() => setResendIn((sec) => sec - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendIn]);
 
   // Tek fonksiyonla tüm metin alanlarını güncelle (input'un name'ine göre).
   function handleChange(event) {
@@ -48,18 +63,107 @@ export default function RegisterPage() {
     setError("");
     setSubmitting(true);
     try {
-      const { emailSent } = await register({
+      const result = await register({
         fullName: form.fullName.trim(),
         studentNumber: form.studentNumber.trim(),
         email: form.email.trim(),
         password: form.password
       });
-      showToast(t(emailSent ? "register.successVerify" : "register.successNoMail"), "success");
-      navigate("/", { replace: true });
+      setPendingEmail(result.email || form.email.trim().toLowerCase());
+      setCodeMinutes(result.expiresInMinutes || 10);
+      setResendIn(result.resendAfterSeconds || 60);
+      setCode("");
+      showToast(t("register.codeSent"), "success");
     } catch (err) {
       setError(err.message);
+    } finally {
       setSubmitting(false);
     }
+  }
+
+  async function handleVerify(event) {
+    event.preventDefault();
+    if (!/^\d{6}$/.test(code)) return;
+    setError("");
+    setSubmitting(true);
+    try {
+      await completeRegistration(pendingEmail, code);
+      showToast(t("register.success"), "success");
+      navigate("/", { replace: true });
+    } catch (err) {
+      const left = err.data?.attemptsLeft;
+      setError(
+        err.code === "CODE_INVALID" && typeof left === "number"
+          ? `${err.message} ${t("register.attemptsLeft", { count: left })}`
+          : err.message
+      );
+      setSubmitting(false);
+    }
+  }
+
+  async function handleResend() {
+    setError("");
+    try {
+      const result = await resendRegistrationCode(pendingEmail);
+      setCodeMinutes(result.expiresInMinutes || codeMinutes);
+      setResendIn(result.resendAfterSeconds || 60);
+      setCode("");
+      showToast(t("register.codeResent"), "success");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  function backToForm() {
+    setPendingEmail("");
+    setCode("");
+    setError("");
+  }
+
+  if (pendingEmail) {
+    return (
+      <div className="page">
+        <AuthHeader subtitle={t("register.subtitle")} />
+        <main className="card">
+          <h2 className="card-title">{t("register.codeTitle")}</h2>
+          <p className="code-intro">
+            {t("register.codeIntro", { email: pendingEmail, minutes: codeMinutes })}
+          </p>
+          <form onSubmit={handleVerify} noValidate>
+            <ErrorBox message={error} />
+            <div className="field">
+              <label className="field-label" htmlFor="signupCode">{t("register.codeLabel")}</label>
+              <div className="field-box">
+                <input
+                  id="signupCode"
+                  className="field-input code-input"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  placeholder="••••••"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                  autoFocus
+                />
+              </div>
+              <p className="field-hint">{t("register.codeHint")}</p>
+            </div>
+            <Button type="submit" loading={submitting} disabled={code.length !== 6}>
+              {t("register.codeSubmit")}
+            </Button>
+          </form>
+          <div className="code-actions">
+            <button type="button" className="link-button" disabled={resendIn > 0} onClick={handleResend}>
+              {resendIn > 0 ? t("register.resendIn", { seconds: resendIn }) : t("register.resend")}
+            </button>
+            <button type="button" className="link-button" onClick={backToForm}>
+              {t("register.changeInfo")}
+            </button>
+          </div>
+        </main>
+        <p className="page-footnote">{t("auth.footnote")}</p>
+      </div>
+    );
   }
 
   return (
@@ -127,6 +231,9 @@ export default function RegisterPage() {
             />
             <span>{t("register.kvkk")}</span>
           </label>
+          <button type="button" className="link-button kvkk-read" onClick={() => setKvkkOpen(true)}>
+            {t("register.kvkkRead")}
+          </button>
 
           <Button type="submit" loading={submitting} disabled={!canSubmit}>
             {t("register.submit")}
@@ -139,6 +246,16 @@ export default function RegisterPage() {
       </main>
 
       <p className="page-footnote">{t("auth.footnote")}</p>
+
+      {kvkkOpen && (
+        <KvkkModal
+          onClose={() => setKvkkOpen(false)}
+          onAccept={() => {
+            setKvkkAccepted(true);
+            setKvkkOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 }

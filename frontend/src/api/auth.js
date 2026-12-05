@@ -25,13 +25,27 @@ export function normalizeUser(raw) {
   };
 }
 
-// → { user, emailSent }  (kayıt token döndürmez; doğrulama e-postası gider)
+// Kayıt 1. adım: hesap henüz AÇILMAZ, e-postaya 6 haneli kod gider.
+// → { email, expiresInMinutes, resendAfterSeconds }
 export async function register({ fullName, studentNumber, email, password }) {
-  const data = await apiFetch("/auth/register", {
+  return apiFetch("/auth/register", {
     method: "POST",
     body: { fullName, studentNumber, email, password }
   });
-  return { user: normalizeUser(data.user), emailSent: data.emailSent !== false };
+}
+
+// Kayıt 2. adım: kod doğruysa hesap açılır → { token, user }
+export async function verifyRegistration({ email, code }) {
+  const data = await apiFetch("/auth/register/verify", {
+    method: "POST",
+    body: { email, code }
+  });
+  return { token: data.token, user: normalizeUser(data.user) };
+}
+
+// Yeni kod → { expiresInMinutes, resendAfterSeconds }
+export async function resendRegistrationCode(email) {
+  return apiFetch("/auth/register/resend", { method: "POST", body: { email } });
 }
 
 export async function login({ email, password }) {

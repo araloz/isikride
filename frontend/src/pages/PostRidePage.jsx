@@ -3,6 +3,8 @@ import { showToast } from "../utils/toast.js";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createRide } from "../api/rides.js";
+import { resendVerification, updateMe } from "../api/auth.js";
+import { isValidPlate } from "../utils/validation.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import BackButton from "../components/BackButton.jsx";
 import BottomNav from "../components/BottomNav.jsx";
@@ -43,7 +45,8 @@ function toApiPlace(place) {
 export default function PostRidePage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, refreshUser, setUser } = useAuth();
+  const [resending, setResending] = useState(false);
 
   const [origin, setOrigin] = useState(null);
   const [destination, setDestination] = useState(null);
@@ -54,6 +57,11 @@ export default function PostRidePage() {
   const [time, setTime] = useState("");
   const [seats, setSeats] = useState(DEFAULT_SEATS);
   const [notes, setNotes] = useState("");
+  // Araç bilgileri profilden gelir; burada değiştirilirse ilanla birlikte profile de kaydedilir
+  // (ilan detayında sürücünün aracı profilden gösterilir).
+  const [carModel, setCarModel] = useState(user.carModel || "");
+  const [carColor, setCarColor] = useState(user.carColor || "");
+  const [carPlate, setCarPlate] = useState(user.carPlate || "");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -85,6 +93,32 @@ export default function PostRidePage() {
     !isPast &&
     notes.length <= MAX_NOTES_LENGTH;
 
+  // İlan neden henüz yayınlanamıyor? Butonun hemen üstünde madde madde gösterilir.
+  const blockers = [];
+  if (!user.emailVerified) blockers.push("verify");
+  if (!isPlaceComplete(origin)) blockers.push("origin");
+  if (!stops.every((s) => isPlaceComplete(s.place))) blockers.push("stops");
+  if (!isPlaceComplete(destination)) blockers.push("destination");
+  if (!date) blockers.push("date");
+  if (!time) blockers.push("time");
+  if (isPast) blockers.push("past");
+  if (carModel.trim() === "") blockers.push("carModel");
+  if (carPlate.trim() === "") blockers.push("carPlate");
+  else if (!isValidPlate(carPlate)) blockers.push("plateInvalid");
+
+  async function resend() {
+    setResending(true);
+    try {
+      await resendVerification();
+      showToast(t("verify.resent"), "success");
+    } catch (err) {
+      if (err.code === "EMAIL_ALREADY_VERIFIED") await refreshUser().catch(() => {});
+      else showToast(err.message, "error");
+    } finally {
+      setResending(false);
+    }
+  }
+
   // Önizleme haritası için seçilmiş noktalar (sırayla).
   const previewPoints = [];
   if (origin) previewPoints.push({ ...origin, type: "origin" });
@@ -95,7 +129,7 @@ export default function PostRidePage() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (!canSubmit) return;
+    if (!canSubmit || blockers.length > 0) return;
     setError("");
     setSubmitting(true);
 
@@ -115,6 +149,12 @@ export default function PostRidePage() {
     if (notes.trim() !== "") body.notes = notes.trim();
 
     try {
+      const carChanges = {};
+      if (carModel.trim() !== (user.carModel || "")) carChanges.carModel = carModel.trim();
+      if (carColor.trim() !== (user.carColor || "")) carChanges.carColor = carColor.trim();
+      if (carPlate.trim() !== (user.carPlate || "")) carChanges.carPlate = carPlate.trim();
+      if (Object.keys(carChanges).length > 0) setUser(await updateMe(carChanges));
+
       const ride = await createRide(body);
       showToast(t("post.success"), "success");
       navigate(`/rides/${ride.id}`, { replace: true });
@@ -208,6 +248,48 @@ export default function PostRidePage() {
           <SeatStepper id="seats" value={seats} min={MIN_SEATS} max={MAX_SEATS} onChange={setSeats} />
         </div>
 
+        <h3 className="profile-subtitle">🚗 {t("post.carTitle")}</h3>
+        <div className="field">
+          <label className="field-label" htmlFor="carModel">{t("post.carModel")}</label>
+          <div className="field-box">
+            <input
+              id="carModel"
+              className="field-input"
+              maxLength={50}
+              placeholder={t("profile.carModelPlaceholder")}
+              value={carModel}
+              onChange={(e) => setCarModel(e.target.value)}
+            />
+          </div>
+        </div>
+        <div className="field">
+          <label className="field-label" htmlFor="carColor">{t("profile.carColor")}</label>
+          <div className="field-box">
+            <input
+              id="carColor"
+              className="field-input"
+              maxLength={30}
+              placeholder={t("profile.carColorPlaceholder")}
+              value={carColor}
+              onChange={(e) => setCarColor(e.target.value)}
+            />
+          </div>
+        </div>
+        <div className="field">
+          <label className="field-label" htmlFor="carPlate">{t("profile.carPlate")}</label>
+          <div className={`field-box profile-plate ${carPlate.trim() !== "" && !isValidPlate(carPlate) ? "field-box--error" : ""}`}>
+            <input
+              id="carPlate"
+              className="field-input"
+              maxLength={12}
+              placeholder="34 ABC 123"
+              value={carPlate}
+              onChange={(e) => setCarPlate(e.target.value)}
+            />
+          </div>
+          <p className="field-hint">{t("post.carHint")}</p>
+        </div>
+
         <div className="field">
           <label className="field-label" htmlFor="notes">{t("post.notes")}</label>
           <textarea
@@ -233,14 +315,32 @@ export default function PostRidePage() {
           {t("post.bookingWarning", { minutes: BOOKING_TIMEOUT_MINUTES })}
         </div>
 
-        <Button type="submit" loading={submitting} disabled={!canSubmit || !user.emailVerified}>
+        {blockers.length > 0 && !submitting && (
+          <div className="blockers-box" role="status">
+            <p className="blockers-title">{t("post.blockersTitle")}</p>
+            <ul className="blockers-list">
+              {blockers.map((key) => (
+                <li key={key}>
+                  {t(`post.blocker.${key}`)}
+                  {key === "verify" && (
+                    <button
+                      type="button"
+                      className="link-button blockers-action"
+                      disabled={resending}
+                      onClick={resend}
+                    >
+                      {t("verify.resend")}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <Button type="submit" loading={submitting} disabled={blockers.length > 0 || !canSubmit}>
           {t("post.submit")}
         </Button>
-        {!canSubmit && !submitting && (
-          <p className="field-hint form-hint">
-            {t("post.requiredHint")}
-          </p>
-        )}
       </form>
 
       <BottomNav />

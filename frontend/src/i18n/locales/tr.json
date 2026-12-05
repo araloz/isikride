@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "Sohbet bulunamadı.",
       "NOT_CHAT_PARTICIPANT": "Bu sohbete sadece sürücü ve yolcu erişebilir.",
       "CHAT_CLOSED": "Bu sohbet kapandı.",
-      "MESSAGE_TOO_FREQUENT": "Çok hızlı mesaj gönderiyorsun, bir saniye bekle."
+      "MESSAGE_TOO_FREQUENT": "Çok hızlı mesaj gönderiyorsun, bir saniye bekle.",
+      "CODE_INVALID": "Kod hatalı.",
+      "CODE_EXPIRED": "Kodun süresi doldu. Yeni kod iste.",
+      "TOO_MANY_ATTEMPTS": "Çok fazla yanlış deneme. Yeni kod iste.",
+      "SIGNUP_NOT_FOUND": "Bekleyen bir kayıt bulunamadı. Bilgilerini yeniden gir."
     }
   },
   "nav": {
@@ -85,7 +89,9 @@
     "email": "Üniversite e-postası",
     "emailValid": "✓ Geçerli Işık Üniversitesi adresi",
     "emailInvalid": "⚠ Sadece @isik.edu.tr veya @isikun.edu.tr adresleri kabul edilir.",
-    "password": "Şifre"
+    "password": "Şifre",
+    "showPassword": "Göster",
+    "hidePassword": "Gizle"
   },
   "login": {
     "subtitle": "Işık öğrencilerine özel kampüs araç paylaşımı",
@@ -111,11 +117,24 @@
     "passwordHint": "En az {{count}} karakter.",
     "passwordShort": "⚠ Şifre en az {{count}} karakter olmalı.",
     "kvkk": "KVKK aydınlatma metnini okudum ve kabul ediyorum",
-    "submit": "Kayıt Ol",
+    "submit": "Doğrulama kodu gönder",
     "haveAccount": "Zaten hesabın var mı?",
     "login": "Giriş yap",
     "successVerify": "Hesabın oluşturuldu! Işık e-postana bir doğrulama bağlantısı gönderdik.",
-    "successNoMail": "Hesabın oluşturuldu! Doğrulama e-postası gönderilemedi, profilinden tekrar isteyebilirsin."
+    "successNoMail": "Hesabın oluşturuldu! Doğrulama e-postası gönderilemedi, profilinden tekrar isteyebilirsin.",
+    "kvkkRead": "KVKK aydınlatma metnini oku",
+    "codeSent": "Doğrulama kodunu e-postana gönderdik.",
+    "codeResent": "Yeni kod gönderildi.",
+    "success": "Hesabın oluşturuldu, hoş geldin!",
+    "codeTitle": "E-postanı doğrula",
+    "codeIntro": "{{email}} adresine 6 haneli bir kod gönderdik. Kod {{minutes}} dakika geçerli.",
+    "codeLabel": "Doğrulama kodu",
+    "codeHint": "Mail gelmediyse gereksiz (spam) klasörüne de bak.",
+    "codeSubmit": "Doğrula ve hesabı oluştur",
+    "resend": "Kodu tekrar gönder",
+    "resendIn": "Kodu tekrar gönder ({{seconds}} sn)",
+    "changeInfo": "Bilgilerimi düzenle",
+    "attemptsLeft": "{{count}} deneme hakkın kaldı."
   },
   "home": {
     "searchPlaceholder": "Nereye?",
@@ -210,13 +229,29 @@
     "time": "Kalkış saati",
     "pastTime": "⚠ Geçmiş bir saat seçtin. Lütfen ileri bir zaman seç.",
     "seats": "Boş koltuk",
-    "notes": "Not (araç bilgisi vb.)",
-    "notesPlaceholder": "ör. Gri Renault Clio · 34 ABC 123",
+    "notes": "Not",
+    "notesPlaceholder": "ör. Bagajda yer var, kampüs kapısında beklerim",
     "preview": "Rota önizleme",
     "bookingWarning": "⚠ Koltuk isteklerine {{minutes}} dakika içinde yanıt vermelisin.",
     "submit": "İlanı Yayınla",
     "requiredHint": "Nereden, Nereye, tarih ve saat zorunlu. Eklediğin ara durakları da seçmelisin.",
-    "success": "İlanın yayınlandı!"
+    "success": "İlanın yayınlandı!",
+    "blockersTitle": "İlanı yayınlayabilmek için:",
+    "blocker": {
+      "verify": "Işık e-posta adresini doğrulaman gerekiyor. Gelen kutunu (ve gereksiz klasörünü) kontrol et.",
+      "origin": "Nereden kalkacağını seç.",
+      "stops": "Eklediğin ara durakların yerini seç ya da durağı kaldır.",
+      "destination": "Nereye gideceğini seç.",
+      "date": "Tarih seç.",
+      "time": "Kalkış saatini seç.",
+      "past": "Seçtiğin saat geçmişte kaldı, ileri bir saat seç.",
+      "carModel": "Araç bilgisini (marka / model) yaz.",
+      "carPlate": "Plakanı yaz.",
+      "plateInvalid": "Plaka geçerli değil (ör. 34 ABC 123)."
+    },
+    "carTitle": "Aracın",
+    "carModel": "Araç bilgisi (marka / model)",
+    "carHint": "Plakan sadece onayladığın yolculara görünür. Buradaki değişiklik profiline de kaydedilir."
   },
   "place": {
     "remove": "Sil",
@@ -279,7 +314,9 @@
     "plateHint": "Plakan sadece onayladığın yolculara görünür.",
     "plateInvalid": "Geçerli bir plaka yaz (ör. 34 ABC 123).",
     "plateVisibility": "Plakan sadece onayladığın yolculara görünür.",
-    "photoLocalNote": "Profil fotoğrafı şimdilik sadece bu cihazda saklanıyor."
+    "photoLocalNote": "Profil fotoğrafı şimdilik sadece bu cihazda saklanıyor.",
+    "carModelPlaceholder": "Ör. Fiat Egea",
+    "carColorPlaceholder": "Ör. Beyaz"
   },
   "date": {
     "today": "Bugün",
@@ -495,5 +532,11 @@
     "send": "Gönder",
     "messageDriver": "Sürücüye mesaj yaz",
     "message": "Mesaj"
+  },
+  "kvkk": {
+    "title": "KVKK Aydınlatma Metni",
+    "body": "Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi uyarınca, IşıkRide uygulamasını kullanırken kişisel verilerinin nasıl işlendiğini açıklamak için hazırlanmıştır. IşıkRide, Işık Üniversitesi öğrencileri tarafından geliştirilen bir bitirme projesidir.\n\n1. Veri sorumlusu: IşıkRide proje ekibi. Sorularını uygulama içindeki iletişim kanallarından ya da proje ekibine e-posta ile iletebilirsin.\n\n2. İşlenen veriler: Ad soyad, öğrenci numarası, Işık Üniversitesi e-posta adresi, şifrenin geri çözülemez özeti (şifrenin kendisi saklanmaz), isteğe bağlı olarak telefon numarası, kısa tanıtım yazısı, profil fotoğrafı ve araç bilgileri (marka/model, renk, plaka); verdiğin ve katıldığın yolculuklar (kalkış, varış, ara duraklar, tarih ve saat), koltuk istekleri, yolculuk sırasında canlı konum, sürücü ile yolcu arasındaki mesajlar, puan ve yorumlar, şikâyet bildirimleri ve güvenlik amaçlı işlem kayıtları (tarih, IP adresi).\n\n3. İşleme amaçları: Hesabını oluşturmak ve yalnızca Işık Üniversitesi öğrencilerinin kullanmasını sağlamak; yolculuk ilanı vermek, aramak ve koltuk ayırtmak; sürücü ile yolcunun iletişim kurmasını ve yolculuğun canlı takip edilmesini sağlamak; güvenliği sağlamak, kötüye kullanımı ve şikâyetleri incelemek; yasal yükümlülükleri yerine getirmek.\n\n4. Hukuki sebepler: Hizmetin sunulması için gerekli olması (KVKK m. 5/2-c), veri sorumlusunun meşru menfaati (m. 5/2-f), hukuki yükümlülük (m. 5/2-ç) ve canlı konum paylaşımı gibi isteğe bağlı özellikler için açık rızan (m. 5/1).\n\n5. Kimlerle paylaşılır: Plakan ve telefonun yalnızca onayladığın yolculuktaki kişilere görünür. Adın, puanın ve yorumların diğer kullanıcılara görünür. Veriler uygulamanın barındırıldığı sunucu hizmetinde (Avrupa Birliği'nde bulunan veri merkezi) saklanır; rota çizimi için yalnızca konum koordinatları harita/rota servisine gönderilir. Veriler, yasal zorunluluk olmadıkça başka üçüncü kişilerle paylaşılmaz ve satılmaz.\n\n6. Saklama süresi: Veriler hesabın açık olduğu sürece saklanır. Canlı konum bilgileri yolculuk bittikten sonra kısa süre içinde silinir. Hesabını sildiğinde verilerin, yasal saklama süreleri saklı kalmak üzere silinir ya da anonim hale getirilir.\n\n7. Hakların (KVKK m. 11): Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, işleme amacını öğrenme, aktarıldığı kişileri bilme, eksik veya yanlış verilerin düzeltilmesini, silinmesini ya da yok edilmesini isteme, otomatik sistemlerle analiz sonucu aleyhine bir sonuca itiraz etme ve zarara uğraman hâlinde zararın giderilmesini talep etme haklarına sahipsin. Bu haklar için proje ekibine başvurabilirsin.",
+    "close": "Kapat",
+    "accept": "Okudum, kabul ediyorum"
   }
 }

@@ -1378,3 +1378,171 @@ a.btn {
 .booking-box .chat-link {
   margin-top: 4px;
 }
+
+/* ---- Şifre göster / gizle ---- */
+.reveal-button {
+  flex-shrink: 0;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---- KVKK ---- */
+.kvkk-read {
+  display: block;
+  margin: -12px 0 20px 28px;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 28, 60, 0.45);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(20, 28, 60, 0.3);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 17px;
+  color: var(--color-navy);
+}
+
+.modal-close {
+  padding: 4px 8px;
+  font-size: 16px;
+  color: var(--color-text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 14px 18px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.modal-body p {
+  margin: 0 0 10px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.modal-footer .btn {
+  flex: 1;
+}
+
+/* ---- Profil: araç bilgileri ayrı ayrı ---- */
+.profile-subtitle {
+  margin: 8px 0 10px;
+  font-size: 15px;
+  color: var(--color-navy);
+}
+
+.profile-car-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.profile-car-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-car-list dt {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.profile-car-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ---- İlan ver: neden yayınlanamıyor ---- */
+.blockers-box {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: var(--radius-sm);
+}
+
+.blockers-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.blockers-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.blockers-list li + li {
+  margin-top: 4px;
+}
+
+.blockers-action {
+  margin-left: 8px;
+}
+
+/* ---- Kayıt: doğrulama kodu ---- */
+.code-intro {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.code-input {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+.code-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}

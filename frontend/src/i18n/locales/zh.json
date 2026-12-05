@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "未找到聊天。",
       "NOT_CHAT_PARTICIPANT": "只有司机和乘客可以打开此聊天。",
       "CHAT_CLOSED": "此聊天已关闭。",
-      "MESSAGE_TOO_FREQUENT": "发送太快了，请稍等一秒。"
+      "MESSAGE_TOO_FREQUENT": "发送太快了，请稍等一秒。",
+      "CODE_INVALID": "验证码错误。",
+      "CODE_EXPIRED": "验证码已过期，请重新获取。",
+      "TOO_MANY_ATTEMPTS": "错误次数过多，请重新获取验证码。",
+      "SIGNUP_NOT_FOUND": "未找到待完成的注册，请重新填写信息。"
     }
   },
   "nav": {
@@ -85,7 +89,9 @@
     "email": "学校邮箱",
     "emailValid": "✓ 有效的 Işık 大学邮箱",
     "emailInvalid": "⚠ 仅接受 @isik.edu.tr 或 @isikun.edu.tr 邮箱。",
-    "password": "密码"
+    "password": "密码",
+    "showPassword": "显示",
+    "hidePassword": "隐藏"
   },
   "login": {
     "subtitle": "Işık 学生专属校园拼车",
@@ -111,11 +117,24 @@
     "passwordHint": "至少 {{count}} 个字符。",
     "passwordShort": "⚠ 密码至少需要 {{count}} 个字符。",
     "kvkk": "我已阅读并接受 KVKK 隐私声明",
-    "submit": "注册",
+    "submit": "发送验证码",
     "haveAccount": "已有账号？",
     "login": "登录",
     "successVerify": "账号已创建！我们已向你的 Işık 邮箱发送验证链接。",
-    "successNoMail": "账号已创建！验证邮件未能发送，可在个人资料中重新申请。"
+    "successNoMail": "账号已创建！验证邮件未能发送，可在个人资料中重新申请。",
+    "kvkkRead": "阅读隐私声明（KVKK）",
+    "codeSent": "验证码已发送到你的邮箱。",
+    "codeResent": "新验证码已发送。",
+    "success": "账号已创建，欢迎！",
+    "codeTitle": "验证你的邮箱",
+    "codeIntro": "我们已向 {{email}} 发送 6 位验证码，{{minutes}} 分钟内有效。",
+    "codeLabel": "验证码",
+    "codeHint": "没收到？请查看垃圾邮件。",
+    "codeSubmit": "验证并创建账号",
+    "resend": "重新发送验证码",
+    "resendIn": "重新发送（{{seconds}} 秒）",
+    "changeInfo": "修改我的信息",
+    "attemptsLeft": "还剩 {{count}} 次机会。"
   },
   "home": {
     "searchPlaceholder": "去哪里？",
@@ -210,13 +229,29 @@
     "time": "出发时间",
     "pastTime": "⚠ 这个时间已经过去了，请选择之后的时间。",
     "seats": "空座位",
-    "notes": "备注（车辆信息等）",
-    "notesPlaceholder": "例如 灰色雷诺 Clio · 34 ABC 123",
+    "notes": "备注",
+    "notesPlaceholder": "例如：后备箱有空间，我在校门口等",
     "preview": "路线预览",
     "bookingWarning": "⚠ 你需要在 {{minutes}} 分钟内回复座位申请。",
     "submit": "发布行程",
     "requiredHint": "出发地、目的地、日期和时间为必填项，添加的途经点也必须选择。",
-    "success": "行程已发布！"
+    "success": "行程已发布！",
+    "blockersTitle": "发布此行程前需要：",
+    "blocker": {
+      "verify": "验证你的 Işık 邮箱。请检查收件箱（及垃圾邮件）。",
+      "origin": "选择出发地。",
+      "stops": "为每个添加的途经点选择地点，或将其删除。",
+      "destination": "选择目的地。",
+      "date": "选择日期。",
+      "time": "选择出发时间。",
+      "past": "所选时间已过，请选择更晚的时间。",
+      "carModel": "填写车辆（品牌 / 型号）。",
+      "carPlate": "填写车牌。",
+      "plateInvalid": "车牌无效（例如 34 ABC 123）。"
+    },
+    "carTitle": "你的车辆",
+    "carModel": "车辆（品牌 / 型号）",
+    "carHint": "车牌只对你批准的乘客可见。此处的修改也会保存到你的资料。"
   },
   "place": {
     "remove": "删除",
@@ -279,7 +314,9 @@
     "plateHint": "车牌仅对你确认的乘客可见。",
     "plateInvalid": "请输入有效的车牌（例如 34 ABC 123）。",
     "plateVisibility": "车牌仅对你确认的乘客可见。",
-    "photoLocalNote": "头像目前只保存在此设备上。"
+    "photoLocalNote": "头像目前只保存在此设备上。",
+    "carModelPlaceholder": "例如 Fiat Egea",
+    "carColorPlaceholder": "例如 白色"
   },
   "date": {
     "today": "今天",
@@ -495,5 +532,11 @@
     "send": "发送",
     "messageDriver": "联系司机",
     "message": "消息"
+  },
+  "kvkk": {
+    "title": "隐私声明（KVKK）",
+    "body": "This notice explains, under Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK), how your personal data is processed when you use IşıkRide. IşıkRide is a graduation project developed by Işık University students.\n\n1. Data controller: the IşıkRide project team. You can reach us through the app or by e-mail to the project team.\n\n2. Data processed: full name, student number, Işık University e-mail address, a one-way hash of your password (the password itself is never stored), and optionally your phone number, short bio, profile photo and car details (make/model, colour, plate); rides you post or join (origin, destination, stops, date and time), seat requests, live location during a ride, messages between driver and passenger, ratings and reviews, reports, and security logs (date, IP address).\n\n3. Purposes: creating your account and making sure only Işık University students use the app; posting, searching and booking rides; letting drivers and passengers talk and follow the ride live; keeping the service safe and reviewing reports; meeting legal obligations.\n\n4. Legal grounds: necessity for providing the service (KVKK Art. 5/2-c), legitimate interest (Art. 5/2-f), legal obligation (Art. 5/2-ç), and your explicit consent for optional features such as live location sharing (Art. 5/1).\n\n5. Who sees it: your plate and phone number are shown only to people in rides you approved. Your name, rating and reviews are visible to other users. Data is stored with the hosting provider (a data centre in the European Union); only location coordinates are sent to the map/routing service to draw routes. Data is not shared with other third parties or sold unless the law requires it.\n\n6. Retention: data is kept while your account is open. Live location data is deleted shortly after the ride ends. When you delete your account, your data is deleted or anonymised, subject to legal retention periods.\n\n7. Your rights (KVKK Art. 11): you can ask whether your data is processed, request information, learn the purpose and recipients, ask for incomplete or wrong data to be corrected, deleted or destroyed, object to a result against you produced only by automated analysis, and claim compensation for damage. Contact the project team to use these rights.",
+    "close": "关闭",
+    "accept": "我已阅读并同意"
   }
 }

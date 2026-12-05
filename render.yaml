@@ -42,6 +42,13 @@ services:
         value: https://isikride-api.onrender.com
       - key: APP_URL
         value: https://isikride.onrender.com
+      # Doğrulama / şifre sıfırlama mailleri (Brevo HTTP API). Değerler Render panelinden girilir:
+      #   MAIL_FROM     → IşıkRide <Brevo'da doğruladığın gönderici adresi>
+      #   BREVO_API_KEY → Brevo → SMTP & API → API Keys
+      - key: MAIL_FROM
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
 
   # --- Frontend (frontend/Dockerfile: Vite build + nginx) ---
   # nginx, /api ve /socket.io isteklerini backend'e iletir. Böylece hem normal

@@ -76,13 +76,23 @@ export function AuthProvider({ children }) {
     }
   }
 
-  // → { emailSent } — kayıt sonrası doğrulama e-postası gitti mi
+  // Kayıt 1. adım: e-postaya kod gönderir (hesap henüz yok).
   async function register(form) {
-    const result = await authApi.register(form);
-    // Kayıt token döndürmüyor; aynı bilgilerle hemen giriş yap.
-    // (Giriş için e-posta doğrulaması gerekmiyor; ilan vermek ve koltuk istemek için gerekiyor.)
-    await login(form.email, form.password);
-    return { emailSent: result.emailSent };
+    return authApi.register(form);
+  }
+
+  // Kayıt 2. adım: kod doğruysa hesap açılır ve oturum başlar.
+  async function completeRegistration(email, code) {
+    const result = await authApi.verifyRegistration({ email, code });
+    setLogoutReason(null);
+    saveToken(result.token);
+    setToken(result.token);
+    try {
+      setUser(await authApi.getMe());
+    } catch (error) {
+      logout();
+      throw error;
+    }
   }
 
   const value = {
@@ -95,6 +105,7 @@ export function AuthProvider({ children }) {
     login,
     logout,
     register,
+    completeRegistration,
     refreshUser,
     setUser,
     logoutReason

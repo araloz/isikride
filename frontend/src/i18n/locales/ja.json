@@ -62,7 +62,11 @@
       "CHAT_NOT_FOUND": "チャットが見つかりません。",
       "NOT_CHAT_PARTICIPANT": "このチャットはドライバーと乗客のみが開けます。",
       "CHAT_CLOSED": "このチャットは終了しました。",
-      "MESSAGE_TOO_FREQUENT": "送信が速すぎます。1秒待ってください。"
+      "MESSAGE_TOO_FREQUENT": "送信が速すぎます。1秒待ってください。",
+      "CODE_INVALID": "コードが正しくありません。",
+      "CODE_EXPIRED": "コードの有効期限が切れました。新しいコードを請求してください。",
+      "TOO_MANY_ATTEMPTS": "誤りが多すぎます。新しいコードを請求してください。",
+      "SIGNUP_NOT_FOUND": "保留中の登録が見つかりません。もう一度入力してください。"
     }
   },
   "nav": {
@@ -85,7 +89,9 @@
     "email": "大学のメールアドレス",
     "emailValid": "✓ 有効な Işık 大学のアドレスです",
     "emailInvalid": "⚠ @isik.edu.tr または @isikun.edu.tr のアドレスのみ使えます。",
-    "password": "パスワード"
+    "password": "パスワード",
+    "showPassword": "表示",
+    "hidePassword": "隠す"
   },
   "login": {
     "subtitle": "Işık の学生のためのキャンパス相乗り",
@@ -111,11 +117,24 @@
     "passwordHint": "{{count}} 文字以上。",
     "passwordShort": "⚠ パスワードは {{count}} 文字以上にしてください。",
     "kvkk": "KVKK プライバシー通知を読み、同意します",
-    "submit": "登録する",
+    "submit": "確認コードを送信",
     "haveAccount": "すでにアカウントをお持ちの方",
     "login": "ログイン",
     "successVerify": "アカウントを作成しました！Işık のメールに認証リンクを送りました。",
-    "successNoMail": "アカウントを作成しました！認証メールを送れなかったので、プロフィールから再送できます。"
+    "successNoMail": "アカウントを作成しました！認証メールを送れなかったので、プロフィールから再送できます。",
+    "kvkkRead": "プライバシー通知（KVKK）を読む",
+    "codeSent": "確認コードをメールに送信しました。",
+    "codeResent": "新しいコードを送信しました。",
+    "success": "アカウントを作成しました。ようこそ！",
+    "codeTitle": "メールを確認",
+    "codeIntro": "{{email}} に6桁のコードを送信しました。有効期限は{{minutes}}分です。",
+    "codeLabel": "確認コード",
+    "codeHint": "届かない場合は迷惑メールフォルダも確認してください。",
+    "codeSubmit": "確認してアカウントを作成",
+    "resend": "コードを再送信",
+    "resendIn": "再送信（{{seconds}}秒）",
+    "changeInfo": "入力内容を修正",
+    "attemptsLeft": "残り{{count}}回。"
   },
   "home": {
     "searchPlaceholder": "どこへ行く？",
@@ -210,13 +229,29 @@
     "time": "出発時刻",
     "pastTime": "⚠ 過去の時刻です。これから先の時刻を選んでください。",
     "seats": "空席数",
-    "notes": "メモ（車の情報など）",
-    "notesPlaceholder": "例: グレーの Renault Clio · 34 ABC 123",
+    "notes": "メモ",
+    "notesPlaceholder": "例：トランクに空きあり、キャンパスの門で待ちます",
     "preview": "ルートのプレビュー",
     "bookingWarning": "⚠ 座席リクエストには {{minutes}} 分以内に返信してください。",
     "submit": "投稿する",
     "requiredHint": "出発地・目的地・日付・時刻は必須です。追加した経由地も選んでください。",
-    "success": "相乗りを投稿しました！"
+    "success": "相乗りを投稿しました！",
+    "blockersTitle": "この乗車を公開するには：",
+    "blocker": {
+      "verify": "Işık のメールアドレスを確認してください。受信箱（と迷惑メール）を確認してください。",
+      "origin": "出発地を選んでください。",
+      "stops": "追加した経由地の場所を選ぶか、削除してください。",
+      "destination": "目的地を選んでください。",
+      "date": "日付を選んでください。",
+      "time": "出発時刻を選んでください。",
+      "past": "選んだ時刻は過ぎています。もっと後の時刻を選んでください。",
+      "carModel": "車（メーカー / 車種）を入力してください。",
+      "carPlate": "ナンバーを入力してください。",
+      "plateInvalid": "ナンバーが正しくありません（例：34 ABC 123）。"
+    },
+    "carTitle": "あなたの車",
+    "carModel": "車（メーカー / 車種）",
+    "carHint": "ナンバーは承認した乗客にのみ表示されます。ここでの変更はプロフィールにも保存されます。"
   },
   "place": {
     "remove": "削除",
@@ -279,7 +314,9 @@
     "plateHint": "ナンバーは承認した乗客にのみ表示されます。",
     "plateInvalid": "有効なナンバーを入力してください（例：34 ABC 123）。",
     "plateVisibility": "ナンバーは承認した乗客にのみ表示されます。",
-    "photoLocalNote": "プロフィール写真は今のところこの端末にのみ保存されます。"
+    "photoLocalNote": "プロフィール写真は今のところこの端末にのみ保存されます。",
+    "carModelPlaceholder": "例：Fiat Egea",
+    "carColorPlaceholder": "例：白"
   },
   "date": {
     "today": "今日",
@@ -495,5 +532,11 @@
     "send": "送信",
     "messageDriver": "ドライバーにメッセージ",
     "message": "メッセージ"
+  },
+  "kvkk": {
+    "title": "プライバシー通知（KVKK）",
+    "body": "This notice explains, under Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK), how your personal data is processed when you use IşıkRide. IşıkRide is a graduation project developed by Işık University students.\n\n1. Data controller: the IşıkRide project team. You can reach us through the app or by e-mail to the project team.\n\n2. Data processed: full name, student number, Işık University e-mail address, a one-way hash of your password (the password itself is never stored), and optionally your phone number, short bio, profile photo and car details (make/model, colour, plate); rides you post or join (origin, destination, stops, date and time), seat requests, live location during a ride, messages between driver and passenger, ratings and reviews, reports, and security logs (date, IP address).\n\n3. Purposes: creating your account and making sure only Işık University students use the app; posting, searching and booking rides; letting drivers and passengers talk and follow the ride live; keeping the service safe and reviewing reports; meeting legal obligations.\n\n4. Legal grounds: necessity for providing the service (KVKK Art. 5/2-c), legitimate interest (Art. 5/2-f), legal obligation (Art. 5/2-ç), and your explicit consent for optional features such as live location sharing (Art. 5/1).\n\n5. Who sees it: your plate and phone number are shown only to people in rides you approved. Your name, rating and reviews are visible to other users. Data is stored with the hosting provider (a data centre in the European Union); only location coordinates are sent to the map/routing service to draw routes. Data is not shared with other third parties or sold unless the law requires it.\n\n6. Retention: data is kept while your account is open. Live location data is deleted shortly after the ride ends. When you delete your account, your data is deleted or anonymised, subject to legal retention periods.\n\n7. Your rights (KVKK Art. 11): you can ask whether your data is processed, request information, learn the purpose and recipients, ask for incomplete or wrong data to be corrected, deleted or destroyed, object to a result against you produced only by automated analysis, and claim compensation for damage. Contact the project team to use these rights.",
+    "close": "閉じる",
+    "accept": "読んで同意します"
   }
 }
