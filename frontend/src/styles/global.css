@@ -1053,3 +1053,267 @@ a:hover {
 .detail-card .btn {
   margin-top: 8px;
 }
+
+/* ---------- Canlı takip (S08 ve yönetici canlı izleme) ---------- */
+.live-map .map-box {
+  border-radius: 0;
+}
+
+/* Haritanın sağ altındaki "Araca git" düğmesi */
+.map-fab {
+  position: absolute;
+  right: 12px;
+  bottom: 36px;
+  z-index: 1;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  background: var(--color-surface);
+  border: none;
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+/* Planlanan rota: soluk mavi kalın çizgi; gidilen yol: üstünde turuncu kesikli çizgi */
+.live-route-line {
+  stroke: var(--color-primary);
+  stroke-width: 6;
+  stroke-opacity: 0.35;
+}
+
+.live-trail-line {
+  stroke: #f08a24;
+  stroke-width: 4;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+}
+
+/* Araç işaretçisi (Leaflet divIcon). Etrafındaki halka "canlı" olduğunu gösterir. */
+.car-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  font-size: 18px;
+  background: var(--color-surface);
+  border: 3px solid var(--color-navy);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(22, 49, 91, 0.3);
+}
+
+.car-marker::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--color-navy);
+  border-radius: 50%;
+  animation: car-pulse 2s ease-out infinite;
+}
+
+.car-marker--alert,
+.car-marker--alert::after {
+  border-color: var(--color-error);
+}
+
+.car-marker--selected {
+  transform: scale(1.2);
+}
+
+@keyframes car-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car-marker::after,
+  .live-dot {
+    animation: none;
+  }
+}
+
+.live-route-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Yeşil yanıp sönen "canlı" noktası */
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  vertical-align: 1px;
+  background: var(--color-success);
+  border-radius: 50%;
+  animation: live-blink 1.4s ease-in-out infinite;
+}
+
+.live-dot--off {
+  background: var(--color-border-strong);
+  animation: none;
+}
+
+@keyframes live-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.live-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.live-stats .stat {
+  padding: 12px 4px;
+}
+
+.live-stats .stat-value {
+  font-size: 1.15rem;
+}
+
+.live-stats .stat-value--small {
+  font-size: 0.9rem;
+}
+
+.live-alerts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.live-legend {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  list-style: none;
+}
+
+.live-legend-line {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.live-legend-line--route {
+  border-top: 5px solid rgba(29, 91, 198, 0.35);
+}
+
+.live-legend-line--trail {
+  border-top: 3px dashed #f08a24;
+}
+
+/* Sürücünün "konumun paylaşılıyor" kutusu */
+.share-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.share-box > div {
+  flex: 1;
+}
+
+.share-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.share-box .field-hint {
+  margin: 2px 0 0;
+}
+
+/* Yönetici listesindeki yolculuklar */
+.live-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--color-bg);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+}
+
+.live-item--alert {
+  border-color: var(--color-error-bg);
+}
+
+.live-item--selected {
+  border-color: var(--color-primary);
+}
+
+.live-item-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.live-item-title {
+  font-weight: 700;
+}
+
+.live-item-meta {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.live-item .live-alerts {
+  margin: 4px 0 0;
+}
+
+.live-item-link {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* Profil kartında alt alta iki buton */
+.card .btn + .btn {
+  margin-top: 10px;
+}

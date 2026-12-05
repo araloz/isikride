@@ -45,6 +45,10 @@ export default function ProfilePage() {
           </div>
         </div>
 
+        {user.role === "admin" && (
+          <Button onClick={() => navigate("/admin/live")}>Canlı yolculuk takibi (yönetici)</Button>
+        )}
+
         <Button variant="outline" onClick={handleLogout}>
           Çıkış Yap
         </Button>

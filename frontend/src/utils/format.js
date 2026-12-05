@@ -62,3 +62,20 @@ export function formatRating(rating) {
   if (rating === null || rating === undefined || Number.isNaN(rating)) return null;
   return rating.toFixed(1);
 }
+
+// Mesafe: 850 → "850 m", 3093 → "3,1 km"
+export function formatDistance(meters) {
+  if (meters === null || meters === undefined || Number.isNaN(meters)) return "-";
+  if (meters < 1000) return `${Math.round(meters)} m`;
+  return `${(meters / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} km`;
+}
+
+// Geçen süre: 12 → "12 sn önce", 190 → "3 dk önce"
+export function formatAgo(value, now = Date.now()) {
+  if (!value) return "henüz yok";
+  const seconds = Math.max(0, Math.round((now - new Date(value).getTime()) / 1000));
+  if (seconds < 5) return "şimdi";
+  if (seconds < 60) return `${seconds} sn önce`;
+  if (seconds < 3600) return `${Math.floor(seconds / 60)} dk önce`;
+  return `${Math.floor(seconds / 3600)} sa önce`;
+}

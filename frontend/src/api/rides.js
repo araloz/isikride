@@ -22,6 +22,8 @@ export function normalizeRide(raw) {
     status: raw.status,
     notes: raw.notes ?? "",
     createdAt: raw.created_at ?? null,
+    // Sadece detayda gelir: canlı takip ekranını açabilir miyim (sürücü, onaylı yolcu, admin).
+    canTrack: Boolean(raw.can_track),
     // Liste cevabında durak yok; sadece detayda gelir.
     stops: (raw.stops || []).map((stop) => ({
       order: stop.stop_order,
@@ -46,4 +48,15 @@ export async function getRide(id) {
 export async function createRide(ride) {
   const data = await apiFetch("/rides", { method: "POST", body: ride });
   return normalizeRide(data.ride);
+}
+
+// Sürücü: yolculuğu başlat / bitir. Dönen: yeni durum ("in_progress" / "done").
+export async function startRide(id) {
+  const data = await apiFetch(`/rides/${encodeURIComponent(id)}/start`, { method: "POST" });
+  return data.ride.status;
+}
+
+export async function finishRide(id) {
+  const data = await apiFetch(`/rides/${encodeURIComponent(id)}/finish`, { method: "POST" });
+  return data.ride.status;
 }

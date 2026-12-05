@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { getRide } from "../api/rides.js";
 import BackButton from "../components/BackButton.jsx";
@@ -23,10 +23,23 @@ function getRoutePoints(ride) {
   ];
 }
 
+// Canlı takip ekranına giden buton (yoksa null).
+// Sürücü: başlamadan önce de girer (oradan başlatır). Yolcu/admin: yoldayken ya da bitince.
+function getLiveAction(ride, isMine) {
+  if (!ride.canTrack) return null;
+  if (isMine && (ride.status === "active" || ride.status === "full")) {
+    return { label: "Yolculuğu başlat / canlı takip", variant: "primary" };
+  }
+  if (ride.status === "in_progress") return { label: "● Canlı takibi aç", variant: "primary" };
+  if (ride.status === "done") return { label: "Gidilen yolu gör", variant: "outline" };
+  return null;
+}
+
 // S05 - Yolculuk detayı
 export default function RideDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const [ride, setRide] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -74,6 +87,7 @@ export default function RideDetailPage() {
   const points = getRoutePoints(ride);
   const rating = formatRating(ride.driverRating);
   const isMine = user && ride.driverId === user.id;
+  const liveAction = getLiveAction(ride, isMine);
 
   return (
     <div className="page page--with-nav">
@@ -139,8 +153,14 @@ export default function RideDetailPage() {
           <strong>Ücret:</strong> ücretsiz / nakit paylaşımlı (uygulama içi ödeme yok)
         </p>
 
+        {liveAction && (
+          <Button variant={liveAction.variant} onClick={() => navigate(`/rides/${ride.id}/live`)}>
+            {liveAction.label}
+          </Button>
+        )}
+
         {isMine ? (
-          <Button disabled>Bu senin ilanın</Button>
+          !liveAction && <Button disabled>Bu senin ilanın</Button>
         ) : (
           <>
             {/* Rezervasyon bir sonraki adımda bağlanacak (S06). */}

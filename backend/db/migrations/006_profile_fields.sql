@@ -5,4 +5,4 @@ ALTER TABLE users
   ADD COLUMN preferences TEXT[] NOT NULL DEFAULT '{}',
   ADD COLUMN car_model   VARCHAR(50),
   ADD COLUMN car_color   VARCHAR(30),
-  ADD COLUMN car_plate   VARCHAR(15);
+  ADD COLUMN car_plate   VARCHAR(15);git add -A

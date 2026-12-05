@@ -9,6 +9,8 @@ import ProfilePage from "./pages/ProfilePage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import PostRidePage from "./pages/PostRidePage.jsx";
 import RideDetailPage from "./pages/RideDetailPage.jsx";
+import LiveTripPage from "./pages/LiveTripPage.jsx";
+import AdminLivePage from "./pages/AdminLivePage.jsx";
 
 export default function App() {
   const { serverUnreachable, retry } = useAuth();
@@ -65,6 +67,22 @@ export default function App() {
         element={
           <ProtectedRoute>
             <RideDetailPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/rides/:id/live"
+        element={
+          <ProtectedRoute>
+            <LiveTripPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/live"
+        element={
+          <ProtectedRoute>
+            <AdminLivePage />
           </ProtectedRoute>
         }
       />

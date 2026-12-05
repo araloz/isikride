@@ -6,6 +6,7 @@ import {
   removeToken,
   setUnauthorizedHandler
 } from "../api/client.js";
+import { disconnectSocket } from "../realtime/socket.js";
 
 const AuthContext = createContext(null);
 
@@ -18,6 +19,7 @@ export function AuthProvider({ children }) {
   const [serverUnreachable, setServerUnreachable] = useState(false);
 
   function logout() {
+    disconnectSocket();
     removeToken();
     setToken(null);
     setUser(null);

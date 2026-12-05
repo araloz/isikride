@@ -7,6 +7,9 @@
 //   "chat:message"  { bookingId, message }              yeni mesaj (iki tarafa da; gönderen kendi diğer sekmelerinde de görsün)
 //   "chat:typing"   { bookingId, userId, isTyping }     karşı taraf yazıyor / bıraktı
 //   "chat:read"     { bookingId, readerId, markedRead } karşı taraf mesajlarını okudu
+//   "ride:location" { rideId, lat, lng, speedKmh, recordedAt, remainingDistanceM, etaAt, offRoute, stoppedSince, alerts }
+//                   sürücünün yeni konumu (sürücü, onaylı yolcular ve adminler alır)
+//   "ride:status"   { rideId, status }                  yolculuk başladı / bitti / iptal edildi
 //
 // İstemcinin gönderebileceği olaylar (hepsi cevap/ack fonksiyonu alır: { ok, ... } ya da { ok:false, error, code }):
 //   "chat:send"     { bookingId, body }
@@ -14,6 +17,7 @@
 //   "chat:read"     { bookingId }
 import { Server } from "socket.io";
 import { config } from "../config.js";
+import { pool } from "../db.js";
 import { authenticateToken } from "../utils/authenticate.js";
 import { markRead, openConversation, otherParticipantId, postMessage } from "../services/chat.js";
 
@@ -26,6 +30,24 @@ const userRoom = (userId) => `user:${userId}`;
 // Socket sunucusu kurulmadıysa (ör. testlerde) sessizce hiçbir şey yapmaz.
 export function emitToUser(userId, event, payload) {
   if (io) io.to(userRoom(userId)).emit(event, payload);
+}
+
+// Bir yolculukla ilgili olayı (canlı konum, başladı/bitti) görmeye yetkili herkese iletir:
+// sürücü, onaylı yolcular ve askıda olmayan adminler. Konum hassas bilgi (KVKK) olduğu
+// için alıcılar her seferinde veritabanından okunur: yetkisi alınan kişi hemen almaz olur.
+export async function broadcastRideEvent(rideId, event, payload) {
+  if (!io) return;
+  const result = await pool.query(
+    `SELECT driver_id AS id FROM rides WHERE id = $1
+     UNION
+     SELECT passenger_id FROM bookings WHERE ride_id = $1 AND status IN ('confirmed', 'ride_cancelled')
+     UNION
+     SELECT id FROM users WHERE role = 'admin' AND suspended_at IS NULL`,
+    [rideId],
+  );
+  for (const row of result.rows) {
+    emitToUser(row.id, event, payload);
+  }
 }
 
 // Yeni mesajı iki tarafa da ilet ("mine" alanı her tarafa göre ayarlanır).
