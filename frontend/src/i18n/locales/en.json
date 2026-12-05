@@ -215,8 +215,8 @@
     "time": "Departure time",
     "pastTime": "⚠ That time is in the past. Please pick a later time.",
     "seats": "Free seats",
-    "notes": "Note (car details etc.)",
-    "notesPlaceholder": "e.g. Grey Renault Clio · 34 ABC 123",
+    "notes": "Note",
+    "notesPlaceholder": "e.g. Room in the boot, I'll wait at the campus gate",
     "preview": "Route preview",
     "bookingWarning": "⚠ You must answer seat requests within {{minutes}} minutes.",
     "submit": "Publish ride",
@@ -230,8 +230,14 @@
       "destination": "Choose where you are going.",
       "date": "Pick a date.",
       "time": "Pick a departure time.",
-      "past": "The time you chose is in the past; pick a later time."
-    }
+      "past": "The time you chose is in the past; pick a later time.",
+      "carModel": "Enter your car (make / model).",
+      "carPlate": "Enter your plate.",
+      "plateInvalid": "The plate is not valid (e.g. 34 ABC 123)."
+    },
+    "carTitle": "Your car",
+    "carModel": "Car (make / model)",
+    "carHint": "Your plate is shown only to passengers you approve. Changes here are also saved to your profile."
   },
   "place": {
     "remove": "Remove",

@@ -213,8 +213,8 @@
     "time": "Çıxış saatı",
     "pastTime": "⚠ Keçmiş saat seçmisən. Zəhmət olmasa sonrakı vaxt seç.",
     "seats": "Boş yer",
-    "notes": "Qeyd (avtomobil məlumatı və s.)",
-    "notesPlaceholder": "məs. Boz Renault Clio · 34 ABC 123",
+    "notes": "Qeyd",
+    "notesPlaceholder": "Məs. Baqajda yer var, kampus qapısında gözləyirəm",
     "preview": "Marşrut önizləməsi",
     "bookingWarning": "⚠ Yer sorğularına {{minutes}} dəqiqə ərzində cavab verməlisən.",
     "submit": "Elanı yayımla",
@@ -228,8 +228,14 @@
       "destination": "Hara gedəcəyini seç.",
       "date": "Tarix seç.",
       "time": "Çıxış saatını seç.",
-      "past": "Seçdiyin saat keçib; daha gec saat seç."
-    }
+      "past": "Seçdiyin saat keçib; daha gec saat seç.",
+      "carModel": "Avtomobili yaz (marka / model).",
+      "carPlate": "Nömrəni yaz.",
+      "plateInvalid": "Nömrə düzgün deyil (məs. 34 ABC 123)."
+    },
+    "carTitle": "Avtomobilin",
+    "carModel": "Avtomobil (marka / model)",
+    "carHint": "Nömrən yalnız təsdiqlədiyin sərnişinlərə görünür. Buradakı dəyişiklik profilinə də yazılır."
   },
   "place": {
     "remove": "Sil",

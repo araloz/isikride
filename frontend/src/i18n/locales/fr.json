@@ -215,8 +215,8 @@
     "time": "Heure de départ",
     "pastTime": "⚠ Cette heure est passée. Choisis une heure plus tard.",
     "seats": "Places libres",
-    "notes": "Note (infos voiture, etc.)",
-    "notesPlaceholder": "ex. Renault Clio grise · 34 ABC 123",
+    "notes": "Note",
+    "notesPlaceholder": "ex. Place dans le coffre, j'attends à l'entrée du campus",
     "preview": "Aperçu de l'itinéraire",
     "bookingWarning": "⚠ Tu dois répondre aux demandes de place sous {{minutes}} minutes.",
     "submit": "Publier le trajet",
@@ -230,8 +230,14 @@
       "destination": "Choisis la destination.",
       "date": "Choisis une date.",
       "time": "Choisis une heure de départ.",
-      "past": "L'heure choisie est passée ; choisis une heure plus tard."
-    }
+      "past": "L'heure choisie est passée ; choisis une heure plus tard.",
+      "carModel": "Indique ta voiture (marque / modèle).",
+      "carPlate": "Indique ta plaque.",
+      "plateInvalid": "La plaque n'est pas valide (ex. 34 ABC 123)."
+    },
+    "carTitle": "Ta voiture",
+    "carModel": "Voiture (marque / modèle)",
+    "carHint": "Ta plaque n'est visible que par les passagers acceptés. Les changements sont aussi enregistrés dans ton profil."
   },
   "place": {
     "remove": "Supprimer",

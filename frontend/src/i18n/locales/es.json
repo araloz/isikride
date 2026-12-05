@@ -215,8 +215,8 @@
     "time": "Hora de salida",
     "pastTime": "⚠ Esa hora ya pasó. Elige una hora posterior.",
     "seats": "Plazas libres",
-    "notes": "Nota (datos del coche, etc.)",
-    "notesPlaceholder": "p. ej. Renault Clio gris · 34 ABC 123",
+    "notes": "Nota",
+    "notesPlaceholder": "p. ej. Hay sitio en el maletero, espero en la puerta del campus",
     "preview": "Vista previa de la ruta",
     "bookingWarning": "⚠ Debes responder a las solicitudes de plaza en {{minutes}} minutos.",
     "submit": "Publicar viaje",
@@ -230,8 +230,14 @@
       "destination": "Elige el destino.",
       "date": "Elige una fecha.",
       "time": "Elige una hora de salida.",
-      "past": "La hora elegida ya pasó; elige una más tarde."
-    }
+      "past": "La hora elegida ya pasó; elige una más tarde.",
+      "carModel": "Escribe tu coche (marca / modelo).",
+      "carPlate": "Escribe tu matrícula.",
+      "plateInvalid": "La matrícula no es válida (p. ej. 34 ABC 123)."
+    },
+    "carTitle": "Tu coche",
+    "carModel": "Coche (marca / modelo)",
+    "carHint": "Tu matrícula solo la ven los pasajeros que apruebes. Los cambios también se guardan en tu perfil."
   },
   "place": {
     "remove": "Quitar",

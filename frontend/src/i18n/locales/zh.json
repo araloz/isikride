@@ -213,8 +213,8 @@
     "time": "出发时间",
     "pastTime": "⚠ 这个时间已经过去了，请选择之后的时间。",
     "seats": "空座位",
-    "notes": "备注（车辆信息等）",
-    "notesPlaceholder": "例如 灰色雷诺 Clio · 34 ABC 123",
+    "notes": "备注",
+    "notesPlaceholder": "例如：后备箱有空间，我在校门口等",
     "preview": "路线预览",
     "bookingWarning": "⚠ 你需要在 {{minutes}} 分钟内回复座位申请。",
     "submit": "发布行程",
@@ -228,8 +228,14 @@
       "destination": "选择目的地。",
       "date": "选择日期。",
       "time": "选择出发时间。",
-      "past": "所选时间已过，请选择更晚的时间。"
-    }
+      "past": "所选时间已过，请选择更晚的时间。",
+      "carModel": "填写车辆（品牌 / 型号）。",
+      "carPlate": "填写车牌。",
+      "plateInvalid": "车牌无效（例如 34 ABC 123）。"
+    },
+    "carTitle": "你的车辆",
+    "carModel": "车辆（品牌 / 型号）",
+    "carHint": "车牌只对你批准的乘客可见。此处的修改也会保存到你的资料。"
   },
   "place": {
     "remove": "删除",

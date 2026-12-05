@@ -215,8 +215,8 @@
     "time": "Abfahrtszeit",
     "pastTime": "⚠ Diese Zeit liegt in der Vergangenheit. Bitte wähle eine spätere.",
     "seats": "Freie Plätze",
-    "notes": "Hinweis (Fahrzeug usw.)",
-    "notesPlaceholder": "z. B. Grauer Renault Clio · 34 ABC 123",
+    "notes": "Notiz",
+    "notesPlaceholder": "z. B. Platz im Kofferraum, ich warte am Campustor",
     "preview": "Routenvorschau",
     "bookingWarning": "⚠ Du musst Platzanfragen innerhalb von {{minutes}} Minuten beantworten.",
     "submit": "Fahrt veröffentlichen",
@@ -230,8 +230,14 @@
       "destination": "Wähle das Ziel.",
       "date": "Wähle ein Datum.",
       "time": "Wähle eine Abfahrtszeit.",
-      "past": "Die gewählte Zeit liegt in der Vergangenheit; wähle eine spätere."
-    }
+      "past": "Die gewählte Zeit liegt in der Vergangenheit; wähle eine spätere.",
+      "carModel": "Gib dein Auto ein (Marke / Modell).",
+      "carPlate": "Gib dein Kennzeichen ein.",
+      "plateInvalid": "Das Kennzeichen ist ungültig (z. B. 34 ABC 123)."
+    },
+    "carTitle": "Dein Auto",
+    "carModel": "Auto (Marke / Modell)",
+    "carHint": "Dein Kennzeichen sehen nur bestätigte Mitfahrer. Änderungen werden auch im Profil gespeichert."
   },
   "place": {
     "remove": "Entfernen",

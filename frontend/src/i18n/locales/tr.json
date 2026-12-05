@@ -213,8 +213,8 @@
     "time": "Kalkış saati",
     "pastTime": "⚠ Geçmiş bir saat seçtin. Lütfen ileri bir zaman seç.",
     "seats": "Boş koltuk",
-    "notes": "Not (araç bilgisi vb.)",
-    "notesPlaceholder": "ör. Gri Renault Clio · 34 ABC 123",
+    "notes": "Not",
+    "notesPlaceholder": "ör. Bagajda yer var, kampüs kapısında beklerim",
     "preview": "Rota önizleme",
     "bookingWarning": "⚠ Koltuk isteklerine {{minutes}} dakika içinde yanıt vermelisin.",
     "submit": "İlanı Yayınla",
@@ -228,8 +228,14 @@
       "destination": "Nereye gideceğini seç.",
       "date": "Tarih seç.",
       "time": "Kalkış saatini seç.",
-      "past": "Seçtiğin saat geçmişte kaldı, ileri bir saat seç."
-    }
+      "past": "Seçtiğin saat geçmişte kaldı, ileri bir saat seç.",
+      "carModel": "Araç bilgisini (marka / model) yaz.",
+      "carPlate": "Plakanı yaz.",
+      "plateInvalid": "Plaka geçerli değil (ör. 34 ABC 123)."
+    },
+    "carTitle": "Aracın",
+    "carModel": "Araç bilgisi (marka / model)",
+    "carHint": "Plakan sadece onayladığın yolculara görünür. Buradaki değişiklik profiline de kaydedilir."
   },
   "place": {
     "remove": "Sil",
