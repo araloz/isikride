@@ -1044,3 +1044,337 @@ a.btn {
   font-weight: 700;
   color: var(--color-navy);
 }
+
+/* ===================================================================
+   Sohbet (sürücü ↔ yolcu mesajlaşma)
+   =================================================================== */
+
+/* Alt menü 6 sekmeye çıktı */
+.bottom-nav {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.bottom-nav-item {
+  min-width: 0;
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+.bottom-nav-icon {
+  position: relative;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -12px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 17px;
+  color: #ffffff;
+  text-align: center;
+  background: var(--color-error);
+  border: 2px solid var(--color-surface);
+  border-radius: 999px;
+}
+
+/* Sohbet listesi */
+.chat-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.chat-item:hover {
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+}
+
+.chat-item-body {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chat-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-item-time {
+  margin-inline-start: auto;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.chat-item-route,
+.chat-item-last {
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-item-last--unread {
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.unread-badge {
+  flex: none;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 22px;
+  color: #ffffff;
+  text-align: center;
+  background: var(--color-primary);
+  border-radius: 999px;
+}
+
+/* Sohbet ekranı: başlık + yolculuk şeridi + kayan mesajlar + yazma kutusu */
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.chat-header {
+  flex: none;
+}
+
+.chat-header-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.chat-header-person:hover {
+  text-decoration: none;
+}
+
+.chat-header-name {
+  display: block;
+  font-weight: 800;
+}
+
+.chat-header-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--color-on-navy-muted);
+}
+
+.chat-ride {
+  flex: none;
+  margin: 10px 12px 0;
+  padding: 8px 12px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-navy);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--color-primary-light);
+  border-radius: 999px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 12px 12px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chat-older {
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.chat-day {
+  margin: 12px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.chat-empty {
+  margin: 40px 16px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.bubble {
+  width: fit-content;
+  max-width: 78%;
+  margin: 4px 0;
+  padding: 8px 12px 6px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.bubble--mine {
+  margin-inline-start: auto;
+  color: #ffffff;
+  background: var(--color-primary);
+  border-end-end-radius: 6px;
+}
+
+.bubble--theirs {
+  background: var(--color-surface);
+  border-end-start-radius: 6px;
+}
+
+.bubble-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bubble-meta {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.bubble-ticks--read {
+  font-weight: 800;
+  color: var(--color-mint);
+  opacity: 1;
+}
+
+.bubble--typing {
+  padding: 12px 14px;
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  background: var(--color-text-muted);
+  border-radius: 50%;
+  animation: typing-bounce 1.2s infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.chat-composer {
+  flex: none;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.chat-composer .error-box {
+  margin-bottom: 8px;
+}
+
+.chat-composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.chat-input {
+  flex: 1;
+  max-height: 120px;
+  padding: 10px 14px;
+  font: inherit;
+  resize: none;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: 20px;
+  field-sizing: content;
+}
+
+.chat-input:focus {
+  background: #ffffff;
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.chat-send {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  color: #ffffff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.chat-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chat-closed {
+  flex: none;
+  margin: 0;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  font-size: 14px;
+  color: var(--color-text-muted);
+  text-align: center;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Yolculuk detayındaki "Mesaj yaz" bağlantıları */
+.chat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.booking-box .chat-link {
+  margin-top: 4px;
+}

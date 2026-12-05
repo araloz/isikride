@@ -64,6 +64,9 @@ export default function SeatRequestBox({ ride, myBooking, canRequest, onChange }
         {myBooking.status === "confirmed" && (
           <p className="field-hint">{t("booking.confirmedHint")}</p>
         )}
+        <Link to={`/chats/${myBooking.id}`} className="btn btn--secondary chat-link-btn">
+          ✉ {t("chat.messageDriver")}
+        </Link>
         <ErrorBox message={error} />
         {!departed && (
           <Button

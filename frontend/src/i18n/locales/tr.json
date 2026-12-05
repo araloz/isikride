@@ -58,7 +58,11 @@
       "INVALID_JSON": "Gönderilen veri okunamadı.",
       "TOO_MANY_REQUESTS": "Çok fazla deneme yaptın, biraz bekleyip tekrar dene.",
       "SERVICE_UNAVAILABLE": "Servis şu an kullanılamıyor, biraz sonra tekrar dene.",
-      "ROUTE_NOT_FOUND": "İstenen adres bulunamadı."
+      "ROUTE_NOT_FOUND": "İstenen adres bulunamadı.",
+      "CHAT_NOT_FOUND": "Sohbet bulunamadı.",
+      "NOT_CHAT_PARTICIPANT": "Bu sohbete sadece sürücü ve yolcu erişebilir.",
+      "CHAT_CLOSED": "Bu sohbet kapandı.",
+      "MESSAGE_TOO_FREQUENT": "Çok hızlı mesaj gönderiyorsun, bir saniye bekle."
     }
   },
   "nav": {
@@ -67,7 +71,8 @@
     "post": "İlan ver",
     "myRides": "Yolculuklarım",
     "profile": "Profil",
-    "menu": "Ana menü"
+    "menu": "Ana menü",
+    "chats": "Mesajlar"
   },
   "server": {
     "title": "Sunucuya ulaşılamıyor",
@@ -470,5 +475,25 @@
       "empty": "Şu an yolda olan yolculuk yok.",
       "passengers": "{{count}} yolcu"
     }
+  },
+  "chat": {
+    "title": "Mesajlar",
+    "empty": "Henüz bir sohbetin yok. Bir koltuk isteği gönderdiğinde ya da ilanına istek geldiğinde sohbet burada açılır.",
+    "you": "Sen",
+    "noMessagesYet": "Henüz mesaj yok",
+    "unread": "{{count}} okunmamış mesaj",
+    "backToList": "Mesajlara dön",
+    "adminReadOnly": "Yönetici olarak sadece okuyabilirsin.",
+    "closed": "Bu sohbet kapandı.",
+    "typing": "yazıyor...",
+    "loadOlder": "Daha eski mesajlar",
+    "startHintDriver": "{{name}} ile buluşma noktasını ve saati buradan konuşabilirsin.",
+    "startHintPassenger": "Sürücün {{name}} ile buluşma noktasını ve saati buradan konuşabilirsin.",
+    "read": "Okundu",
+    "sent": "Gönderildi",
+    "placeholder": "Mesaj yaz...",
+    "send": "Gönder",
+    "messageDriver": "Sürücüye mesaj yaz",
+    "message": "Mesaj"
   }
 }

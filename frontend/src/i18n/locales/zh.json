@@ -58,7 +58,11 @@
       "INVALID_JSON": "无法读取发送的数据。",
       "TOO_MANY_REQUESTS": "尝试次数过多，请稍后再试。",
       "SERVICE_UNAVAILABLE": "服务暂不可用，请稍后再试。",
-      "ROUTE_NOT_FOUND": "未找到请求的地址。"
+      "ROUTE_NOT_FOUND": "未找到请求的地址。",
+      "CHAT_NOT_FOUND": "未找到聊天。",
+      "NOT_CHAT_PARTICIPANT": "只有司机和乘客可以打开此聊天。",
+      "CHAT_CLOSED": "此聊天已关闭。",
+      "MESSAGE_TOO_FREQUENT": "发送太快了，请稍等一秒。"
     }
   },
   "nav": {
@@ -67,7 +71,8 @@
     "post": "发布",
     "myRides": "我的行程",
     "profile": "我的",
-    "menu": "主菜单"
+    "menu": "主菜单",
+    "chats": "消息"
   },
   "server": {
     "title": "无法连接服务器",
@@ -470,5 +475,25 @@
       "empty": "目前没有行驶中的行程。",
       "passengers": "{{count}} 名乘客"
     }
+  },
+  "chat": {
+    "title": "消息",
+    "empty": "还没有聊天。申请座位或有人申请你的行程时，聊天会出现在这里。",
+    "you": "你",
+    "noMessagesYet": "还没有消息",
+    "unread": "{{count}} 条未读",
+    "backToList": "返回消息",
+    "adminReadOnly": "管理员只能查看。",
+    "closed": "此聊天已关闭。",
+    "typing": "正在输入...",
+    "loadOlder": "更早的消息",
+    "startHintDriver": "在这里和 {{name}} 约定上车地点和时间。",
+    "startHintPassenger": "在这里和你的司机 {{name}} 约定上车地点和时间。",
+    "read": "已读",
+    "sent": "已发送",
+    "placeholder": "输入消息...",
+    "send": "发送",
+    "messageDriver": "联系司机",
+    "message": "消息"
   }
 }

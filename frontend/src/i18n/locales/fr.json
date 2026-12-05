@@ -58,7 +58,11 @@
       "INVALID_JSON": "Les données envoyées n'ont pas pu être lues.",
       "TOO_MANY_REQUESTS": "Trop de tentatives. Attends un peu et réessaie.",
       "SERVICE_UNAVAILABLE": "Service indisponible pour le moment. Réessaie bientôt.",
-      "ROUTE_NOT_FOUND": "Adresse demandée introuvable."
+      "ROUTE_NOT_FOUND": "Adresse demandée introuvable.",
+      "CHAT_NOT_FOUND": "Discussion introuvable.",
+      "NOT_CHAT_PARTICIPANT": "Seuls le conducteur et le passager peuvent ouvrir cette discussion.",
+      "CHAT_CLOSED": "Cette discussion est fermée.",
+      "MESSAGE_TOO_FREQUENT": "Tu envoies des messages trop vite, attends une seconde."
     }
   },
   "nav": {
@@ -67,7 +71,8 @@
     "post": "Proposer",
     "myRides": "Mes trajets",
     "profile": "Profil",
-    "menu": "Menu principal"
+    "menu": "Menu principal",
+    "chats": "Messages"
   },
   "server": {
     "title": "Serveur injoignable",
@@ -472,5 +477,25 @@
       "empty": "Aucun trajet en route pour le moment.",
       "passengers": "{{count}} passager(s)"
     }
+  },
+  "chat": {
+    "title": "Messages",
+    "empty": "Aucune discussion pour l'instant. Elle s'ouvre ici quand tu demandes une place ou qu'on en demande une sur ton trajet.",
+    "you": "Toi",
+    "noMessagesYet": "Pas encore de message",
+    "unread": "{{count}} non lu(s)",
+    "backToList": "Retour aux messages",
+    "adminReadOnly": "En tant qu'administrateur, tu peux seulement lire.",
+    "closed": "Cette discussion est fermée.",
+    "typing": "écrit...",
+    "loadOlder": "Messages plus anciens",
+    "startHintDriver": "Convenez ici du point et de l'heure de rendez-vous avec {{name}}.",
+    "startHintPassenger": "Convenez ici du point et de l'heure de rendez-vous avec ton conducteur {{name}}.",
+    "read": "Lu",
+    "sent": "Envoyé",
+    "placeholder": "Écrire un message...",
+    "send": "Envoyer",
+    "messageDriver": "Écrire au conducteur",
+    "message": "Message"
   }
 }

@@ -14,6 +14,8 @@ import MyRidesPage from "./pages/MyRidesPage.jsx";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage.jsx";
 import UserProfilePage from "./pages/UserProfilePage.jsx";
 import AdminPage from "./pages/AdminPage.jsx";
+import ChatsPage from "./pages/ChatsPage.jsx";
+import ChatPage from "./pages/ChatPage.jsx";
 
 export default function App() {
   const { serverUnreachable, retry } = useAuth();
@@ -110,6 +112,22 @@ export default function App() {
         element={
           <ProtectedRoute adminOnly>
             <AdminPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/chats"
+        element={
+          <ProtectedRoute>
+            <ChatsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/chats/:bookingId"
+        element={
+          <ProtectedRoute>
+            <ChatPage />
           </ProtectedRoute>
         }
       />
