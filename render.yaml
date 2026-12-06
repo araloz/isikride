@@ -42,13 +42,24 @@ services:
         value: https://isikride-api.onrender.com
       - key: APP_URL
         value: https://isikride.onrender.com
-      # Doğrulama / şifre sıfırlama mailleri Gmail API ile (HTTPS) gider. Değerler Render panelinden girilir:
+      # Doğrulama / şifre sıfırlama mailleri. En kolayı EmailJS (Gmail hesabı EmailJS paneline bağlanır):
+      #   EMAILJS_SERVICE_ID / EMAILJS_TEMPLATE_ID → EmailJS → Email Services / Email Templates
+      #   EMAILJS_PUBLIC_KEY / EMAILJS_PRIVATE_KEY → EmailJS → Account → API keys
+      # EmailJS boşsa Gmail API kullanılır. Değerler Render panelinden girilir:
       #   MAIL_FROM           → IşıkRide <gonderen-gmail-adresi@gmail.com>
       #   GMAIL_CLIENT_ID     → Google Cloud → Credentials → OAuth client ID
       #   GMAIL_CLIENT_SECRET → aynı OAuth istemcisinin gizli anahtarı
       #   GMAIL_REFRESH_TOKEN → OAuth Playground'dan alınan yenileme anahtarı (gmail.send izni)
       # Gmail ayarları boşsa BREVO_API_KEY ile Brevo kullanılır (gönderici kendi alan adından olmalı).
       - key: MAIL_FROM
+        sync: false
+      - key: EMAILJS_SERVICE_ID
+        sync: false
+      - key: EMAILJS_TEMPLATE_ID
+        sync: false
+      - key: EMAILJS_PUBLIC_KEY
+        sync: false
+      - key: EMAILJS_PRIVATE_KEY
         sync: false
       - key: GMAIL_CLIENT_ID
         sync: false

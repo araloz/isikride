@@ -1,6 +1,9 @@
 // E-posta gönderme servisi (SDD: INotificationService).
 // Geliştirmede Mailpit'e (sahte posta kutusu, http://localhost:8025) gönderir.
-// Canlıda üç seçenek var (öncelik sırasıyla):
+// Canlıda dört seçenek var (öncelik sırasıyla):
+//   0) EMAILJS_SERVICE_ID + EMAILJS_TEMPLATE_ID + EMAILJS_PUBLIC_KEY + EMAILJS_PRIVATE_KEY tanımlıysa
+//      EmailJS REST API (HTTPS). Mail, EmailJS paneline bağlanan Gmail hesabından çıkar.
+//      Şablonda alıcı {{to_email}}, konu {{subject}}, içerik {{{html}}} olmalı.
 //   1) GMAIL_CLIENT_ID + GMAIL_CLIENT_SECRET + GMAIL_REFRESH_TOKEN tanımlıysa Gmail API (HTTPS, 443).
 //      Mail gerçekten Gmail hesabından çıkar; okul sunucuları güvenir. Render ücretsiz planda çalışır.
 //   2) BREVO_API_KEY tanımlıysa Brevo'nun HTTP API'si (HTTPS, 443). Gönderici, Brevo'da
@@ -90,14 +93,40 @@ async function sendWithGmail({ to, subject, text, html }) {
   }
 }
 
+// EmailJS: şablon değişkenleriyle gönderilir. Sunucudan çağrı için EmailJS panelinde
+// Account → Security → "Allow EmailJS API for non-browser applications" açık olmalı.
+async function sendWithEmailJs({ to, subject, text, html }) {
+  const res = await fetch(config.emailjsUrl, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      service_id: config.emailjsServiceId,
+      template_id: config.emailjsTemplateId,
+      user_id: config.emailjsPublicKey,
+      accessToken: config.emailjsPrivateKey,
+      template_params: { to_email: to, subject, html, text },
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    throw new Error(`EmailJS ${res.status}: ${detail.slice(0, 200)}`);
+  }
+}
+
+const useEmailJs = Boolean(
+  config.emailjsServiceId && config.emailjsTemplateId && config.emailjsPublicKey && config.emailjsPrivateKey,
+);
 const useGmail = Boolean(config.gmailClientId && config.gmailClientSecret && config.gmailRefreshToken);
-console.log(`Mail gönderim yolu: ${useGmail ? "Gmail API" : config.brevoApiKey ? "Brevo API" : `SMTP (${config.smtpHost}:${config.smtpPort})`}, gönderen: ${config.mailFrom}`);
+console.log(`Mail gönderim yolu: ${useEmailJs ? "EmailJS" : useGmail ? "Gmail API" : config.brevoApiKey ? "Brevo API" : `SMTP (${config.smtpHost}:${config.smtpPort})`}, gönderen: ${config.mailFrom}`);
 
 // Mail gönderir. Başarılıysa true, gönderilemezse false (hata fırlatmaz:
 // mail sunucusu çöktü diye kayıt gibi asıl işlemler başarısız olmasın).
 export async function sendMail({ to, subject, text, html }) {
   try {
-    if (useGmail) {
+    if (useEmailJs) {
+      await sendWithEmailJs({ to, subject, text, html });
+    } else if (useGmail) {
       await sendWithGmail({ to, subject, text, html });
     } else if (config.brevoApiKey) {
       await sendWithBrevo({ to, subject, text, html });

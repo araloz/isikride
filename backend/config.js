@@ -25,6 +25,13 @@ export const config = {
   // (Render'ın ücretsiz planı dışarıya SMTP portlarını kapattığı için canlıda bu kullanılır).
   brevoApiKey: process.env.BREVO_API_KEY || "",
   brevoApiUrl: process.env.BREVO_API_URL || "https://api.brevo.com/v3/smtp/email",
+  // EmailJS (HTTPS). Dördü de tanımlıysa mailler EmailJS'e bağlanan Gmail hesabından gider.
+  // Google Cloud kurulumu gerektirmez; ücretsiz planda ayda 200 mail.
+  emailjsServiceId: process.env.EMAILJS_SERVICE_ID || "",
+  emailjsTemplateId: process.env.EMAILJS_TEMPLATE_ID || "",
+  emailjsPublicKey: process.env.EMAILJS_PUBLIC_KEY || "",
+  emailjsPrivateKey: process.env.EMAILJS_PRIVATE_KEY || "",
+  emailjsUrl: process.env.EMAILJS_URL || "https://api.emailjs.com/api/v1.0/email/send",
   // Gmail API (HTTPS). Üçü de tanımlıysa mailler Gmail hesabından gider; okul sunucuları
   // Gmail'in imzalı maillerine güvendiği için gelen kutusuna düşer. Render ücretsiz planda çalışır.
   gmailClientId: process.env.GMAIL_CLIENT_ID || "",
