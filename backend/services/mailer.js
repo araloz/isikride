@@ -1,9 +1,12 @@
 // E-posta gönderme servisi (SDD: INotificationService).
 // Geliştirmede Mailpit'e (sahte posta kutusu, http://localhost:8025) gönderir.
-// Canlıda iki seçenek var:
-//   1) BREVO_API_KEY tanımlıysa Brevo'nun HTTP API'si (HTTPS, 443) kullanılır.
-//      Render'ın ücretsiz planı SMTP portlarını kapattığı için canlıda bu yol kullanılır.
-//   2) Değilse SMTP: SMTP_HOST/SMTP_PORT, gerekirse SMTP_USER/SMTP_PASS ve SMTP_SECURE.
+// Canlıda üç seçenek var (öncelik sırasıyla):
+//   1) GMAIL_CLIENT_ID + GMAIL_CLIENT_SECRET + GMAIL_REFRESH_TOKEN tanımlıysa Gmail API (HTTPS, 443).
+//      Mail gerçekten Gmail hesabından çıkar; okul sunucuları güvenir. Render ücretsiz planda çalışır.
+//   2) BREVO_API_KEY tanımlıysa Brevo'nun HTTP API'si (HTTPS, 443). Gönderici, Brevo'da
+//      doğrulanmış kendi alan adından olmalı; @icloud.com / @gmail.com gibi adresler okulda takılır.
+//   3) Değilse SMTP: SMTP_HOST/SMTP_PORT, gerekirse SMTP_USER/SMTP_PASS ve SMTP_SECURE.
+//      (Render'ın ücretsiz planı SMTP portlarını kapattığı için canlıda bu yol çalışmaz.)
 import nodemailer from "nodemailer";
 import { config } from "../config.js";
 
@@ -44,11 +47,59 @@ async function sendWithBrevo({ to, subject, text, html }) {
   }
 }
 
+// Gmail API: OAuth yenileme anahtarıyla kısa ömürlü erişim anahtarı alınır (1 saat, önbellekte tutulur),
+// mail RFC 822 formatında hazırlanıp base64url olarak gönderilir.
+const mimeBuilder = nodemailer.createTransport({ streamTransport: true, buffer: true, newline: "unix" });
+let gmailAccess = { token: "", expiresAt: 0 };
+
+async function gmailAccessToken() {
+  if (gmailAccess.token && Date.now() < gmailAccess.expiresAt - 60_000) return gmailAccess.token;
+  const res = await fetch(config.gmailTokenUrl, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: config.gmailClientId,
+      client_secret: config.gmailClientSecret,
+      refresh_token: config.gmailRefreshToken,
+      grant_type: "refresh_token",
+    }),
+    signal: AbortSignal.timeout(10000),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) {
+    throw new Error(`Gmail yetki hatası ${res.status}: ${data.error || ""} ${data.error_description || ""}`.trim());
+  }
+  gmailAccess = { token: data.access_token, expiresAt: Date.now() + (Number(data.expires_in) || 3600) * 1000 };
+  return gmailAccess.token;
+}
+
+async function sendWithGmail({ to, subject, text, html }) {
+  const { message } = await mimeBuilder.sendMail({ from: config.mailFrom, to, subject, text, html });
+  const raw = Buffer.from(message).toString("base64url");
+  const token = await gmailAccessToken();
+  const res = await fetch(config.gmailSendUrl, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify({ raw }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!res.ok) {
+    if (res.status === 401) gmailAccess = { token: "", expiresAt: 0 };
+    const detail = await res.text().catch(() => "");
+    throw new Error(`Gmail ${res.status}: ${detail.slice(0, 200)}`);
+  }
+}
+
+const useGmail = Boolean(config.gmailClientId && config.gmailClientSecret && config.gmailRefreshToken);
+console.log(`Mail gönderim yolu: ${useGmail ? "Gmail API" : config.brevoApiKey ? "Brevo API" : `SMTP (${config.smtpHost}:${config.smtpPort})`}, gönderen: ${config.mailFrom}`);
+
 // Mail gönderir. Başarılıysa true, gönderilemezse false (hata fırlatmaz:
 // mail sunucusu çöktü diye kayıt gibi asıl işlemler başarısız olmasın).
 export async function sendMail({ to, subject, text, html }) {
   try {
-    if (config.brevoApiKey) {
+    if (useGmail) {
+      await sendWithGmail({ to, subject, text, html });
+    } else if (config.brevoApiKey) {
       await sendWithBrevo({ to, subject, text, html });
     } else {
       await transporter.sendMail({ from: config.mailFrom, to, subject, text, html });
