@@ -107,6 +107,31 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* ---- Logo + yazı (giriş/kayıt başlığı) ---- */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.brand-logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.brand-lockup .auth-header-title {
+  font-size: 2rem;
+}
+
+/* Koyu başlıkta "Ride" açık lavanta: logodaki mor-mavinin okunur hali */
+.brand-accent {
+  color: #c9cfff;
+}
+
 /* ---- Kartlar ---- */
 .card,
 .form-card {
