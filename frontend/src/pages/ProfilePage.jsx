@@ -119,7 +119,7 @@ export default function ProfilePage() {
   function handleLogout() {
     logout();
     showToast(t("profile.loggedOut"), "info");
-    navigate("/login", { replace: true });
+    navigate("/welcome", { replace: true });
   }
 
   const hasRating = user.avgRating !== null && !Number.isNaN(user.avgRating);

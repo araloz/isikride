@@ -538,5 +538,57 @@
     "body": "Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi uyarınca, IşıkRide uygulamasını kullanırken kişisel verilerinin nasıl işlendiğini açıklamak için hazırlanmıştır. IşıkRide, Işık Üniversitesi öğrencileri tarafından geliştirilen bir bitirme projesidir.\n\n1. Veri sorumlusu: IşıkRide proje ekibi. Sorularını uygulama içindeki iletişim kanallarından ya da proje ekibine e-posta ile iletebilirsin.\n\n2. İşlenen veriler: Ad soyad, öğrenci numarası, Işık Üniversitesi e-posta adresi, şifrenin geri çözülemez özeti (şifrenin kendisi saklanmaz), isteğe bağlı olarak telefon numarası, kısa tanıtım yazısı, profil fotoğrafı ve araç bilgileri (marka/model, renk, plaka); verdiğin ve katıldığın yolculuklar (kalkış, varış, ara duraklar, tarih ve saat), koltuk istekleri, yolculuk sırasında canlı konum, sürücü ile yolcu arasındaki mesajlar, puan ve yorumlar, şikâyet bildirimleri ve güvenlik amaçlı işlem kayıtları (tarih, IP adresi).\n\n3. İşleme amaçları: Hesabını oluşturmak ve yalnızca Işık Üniversitesi öğrencilerinin kullanmasını sağlamak; yolculuk ilanı vermek, aramak ve koltuk ayırtmak; sürücü ile yolcunun iletişim kurmasını ve yolculuğun canlı takip edilmesini sağlamak; güvenliği sağlamak, kötüye kullanımı ve şikâyetleri incelemek; yasal yükümlülükleri yerine getirmek.\n\n4. Hukuki sebepler: Hizmetin sunulması için gerekli olması (KVKK m. 5/2-c), veri sorumlusunun meşru menfaati (m. 5/2-f), hukuki yükümlülük (m. 5/2-ç) ve canlı konum paylaşımı gibi isteğe bağlı özellikler için açık rızan (m. 5/1).\n\n5. Kimlerle paylaşılır: Plakan ve telefonun yalnızca onayladığın yolculuktaki kişilere görünür. Adın, puanın ve yorumların diğer kullanıcılara görünür. Veriler uygulamanın barındırıldığı sunucu hizmetinde (Avrupa Birliği'nde bulunan veri merkezi) saklanır; rota çizimi için yalnızca konum koordinatları harita/rota servisine gönderilir. Veriler, yasal zorunluluk olmadıkça başka üçüncü kişilerle paylaşılmaz ve satılmaz.\n\n6. Saklama süresi: Veriler hesabın açık olduğu sürece saklanır. Canlı konum bilgileri yolculuk bittikten sonra kısa süre içinde silinir. Hesabını sildiğinde verilerin, yasal saklama süreleri saklı kalmak üzere silinir ya da anonim hale getirilir.\n\n7. Hakların (KVKK m. 11): Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, işleme amacını öğrenme, aktarıldığı kişileri bilme, eksik veya yanlış verilerin düzeltilmesini, silinmesini ya da yok edilmesini isteme, otomatik sistemlerle analiz sonucu aleyhine bir sonuca itiraz etme ve zarara uğraman hâlinde zararın giderilmesini talep etme haklarına sahipsin. Bu haklar için proje ekibine başvurabilirsin.",
     "close": "Kapat",
     "accept": "Okudum, kabul ediyorum"
+  },
+  "welcome": {
+    "eyebrow": "Sadece Işık Üniversitesi öğrencilerine özel",
+    "title": "Kampüse birlikte git.",
+    "lead": "IşıkRide, aynı yöne giden Işık öğrencilerini bir araya getirir. Arabası olan boş koltuğunu paylaşır, olmayan kampüse güvenle ve ücretsiz ulaşır.",
+    "login": "Giriş yap",
+    "register": "Hesap oluştur",
+    "howTitle": "Nasıl çalışır?",
+    "steps": {
+      "join": {
+        "title": "Okul e-postanla katıl",
+        "text": "Okul e-posta adresinle kaydol, e-postana gelen kodla hesabını doğrula."
+      },
+      "find": {
+        "title": "Yolculuk bul ya da ilan ver",
+        "text": "Nereden nereye ve ne zaman gideceğini seç; sana uyan yolculukları gör ya da kendi yolculuğunu paylaş."
+      },
+      "ride": {
+        "title": "Koltuğunu ayır, yola çık",
+        "text": "Sürücü isteğini onaylasın, buluşma noktasını mesajlaşarak konuşun ve birlikte yola çıkın."
+      }
+    },
+    "featuresTitle": "Neler var?",
+    "features": {
+      "verified": {
+        "title": "Sadece doğrulanmış öğrenciler",
+        "text": "Hesap açmak için okul e-postası gerekir; yol arkadaşın her zaman kampüsten biri."
+      },
+      "live": {
+        "title": "Canlı konum takibi",
+        "text": "Yolculuk başlayınca araç haritada anlık görünür, tahmini varış saati de hesaplanır."
+      },
+      "chat": {
+        "title": "Uygulama içi mesajlaşma",
+        "text": "Buluşma yerini ve saati sürücüyle uygulamanın içinden konuşun."
+      },
+      "free": {
+        "title": "Ücretsiz",
+        "text": "Uygulamada ödeme yok; masrafı isterseniz kendi aranızda paylaşırsınız."
+      },
+      "rating": {
+        "title": "Puan ve yorumlar",
+        "text": "Her yolculuktan sonra birbirinizi değerlendirin; güven zamanla birikir."
+      },
+      "safety": {
+        "title": "Güvenlik önce gelir",
+        "text": "Bir sorun olursa hemen bildir; yönetici ekibi inceler ve gerekeni yapar."
+      }
+    },
+    "ctaTitle": "Yolun açık olsun!",
+    "ctaText": "Hesabın varsa giriş yap, yoksa bir dakikada aramıza katıl.",
+    "footer": "Işık Üniversitesi öğrencileri tarafından, öğrenciler için."
   }
 }

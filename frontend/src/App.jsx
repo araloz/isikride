@@ -16,6 +16,7 @@ import UserProfilePage from "./pages/UserProfilePage.jsx";
 import AdminPage from "./pages/AdminPage.jsx";
 import ChatsPage from "./pages/ChatsPage.jsx";
 import ChatPage from "./pages/ChatPage.jsx";
+import WelcomePage from "./pages/WelcomePage.jsx";
 
 export default function App() {
   const { serverUnreachable, retry } = useAuth();
@@ -33,6 +34,14 @@ export default function App() {
           <ProtectedRoute>
             <HomePage />
           </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/welcome"
+        element={
+          <GuestRoute>
+            <WelcomePage />
+          </GuestRoute>
         }
       />
       <Route

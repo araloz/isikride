@@ -538,5 +538,57 @@
     "body": "This notice explains, under Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK), how your personal data is processed when you use IşıkRide. IşıkRide is a graduation project developed by Işık University students.\n\n1. Data controller: the IşıkRide project team. You can reach us through the app or by e-mail to the project team.\n\n2. Data processed: full name, student number, Işık University e-mail address, a one-way hash of your password (the password itself is never stored), and optionally your phone number, short bio, profile photo and car details (make/model, colour, plate); rides you post or join (origin, destination, stops, date and time), seat requests, live location during a ride, messages between driver and passenger, ratings and reviews, reports, and security logs (date, IP address).\n\n3. Purposes: creating your account and making sure only Işık University students use the app; posting, searching and booking rides; letting drivers and passengers talk and follow the ride live; keeping the service safe and reviewing reports; meeting legal obligations.\n\n4. Legal grounds: necessity for providing the service (KVKK Art. 5/2-c), legitimate interest (Art. 5/2-f), legal obligation (Art. 5/2-ç), and your explicit consent for optional features such as live location sharing (Art. 5/1).\n\n5. Who sees it: your plate and phone number are shown only to people in rides you approved. Your name, rating and reviews are visible to other users. Data is stored with the hosting provider (a data centre in the European Union); only location coordinates are sent to the map/routing service to draw routes. Data is not shared with other third parties or sold unless the law requires it.\n\n6. Retention: data is kept while your account is open. Live location data is deleted shortly after the ride ends. When you delete your account, your data is deleted or anonymised, subject to legal retention periods.\n\n7. Your rights (KVKK Art. 11): you can ask whether your data is processed, request information, learn the purpose and recipients, ask for incomplete or wrong data to be corrected, deleted or destroyed, object to a result against you produced only by automated analysis, and claim compensation for damage. Contact the project team to use these rights.",
     "close": "Закрыть",
     "accept": "Прочитал(а) и принимаю"
+  },
+  "welcome": {
+    "eyebrow": "Только для студентов Университета Işık",
+    "title": "В кампус — вместе.",
+    "lead": "IşıkRide объединяет студентов Işık, которым по пути. Водители делятся свободными местами, а остальные добираются до кампуса безопасно и бесплатно.",
+    "login": "Войти",
+    "register": "Создать аккаунт",
+    "howTitle": "Как это работает",
+    "steps": {
+      "join": {
+        "title": "Регистрация по университетской почте",
+        "text": "Зарегистрируйся с университетским адресом и подтверди аккаунт кодом из письма."
+      },
+      "find": {
+        "title": "Найди или предложи поездку",
+        "text": "Укажи откуда, куда и когда; смотри подходящие поездки или предложи свою."
+      },
+      "ride": {
+        "title": "Забронируй место и в путь",
+        "text": "Когда водитель примет заявку, договоритесь о месте встречи в чате и поезжайте вместе."
+      }
+    },
+    "featuresTitle": "Что внутри",
+    "features": {
+      "verified": {
+        "title": "Только проверенные студенты",
+        "text": "Для регистрации нужна университетская почта — попутчик всегда из кампуса."
+      },
+      "live": {
+        "title": "Отслеживание в реальном времени",
+        "text": "Когда поездка начинается, машина видна на карте вместе с ожидаемым временем прибытия."
+      },
+      "chat": {
+        "title": "Сообщения в приложении",
+        "text": "Договоритесь с водителем о месте и времени встречи прямо в приложении."
+      },
+      "free": {
+        "title": "Бесплатно",
+        "text": "В приложении нет оплаты; при желании делите расходы между собой."
+      },
+      "rating": {
+        "title": "Оценки и отзывы",
+        "text": "Оценивайте друг друга после каждой поездки — так растёт доверие."
+      },
+      "safety": {
+        "title": "Безопасность прежде всего",
+        "text": "Если что-то не так, сразу сообщи — команда администраторов рассмотрит каждую жалобу."
+      }
+    },
+    "ctaTitle": "Счастливого пути!",
+    "ctaText": "Войди, если у тебя есть аккаунт, или присоединяйся за минуту.",
+    "footer": "Сделано студентами Университета Işık для студентов."
   }
 }

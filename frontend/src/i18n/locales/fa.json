@@ -538,5 +538,57 @@
     "body": "This notice explains, under Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK), how your personal data is processed when you use IşıkRide. IşıkRide is a graduation project developed by Işık University students.\n\n1. Data controller: the IşıkRide project team. You can reach us through the app or by e-mail to the project team.\n\n2. Data processed: full name, student number, Işık University e-mail address, a one-way hash of your password (the password itself is never stored), and optionally your phone number, short bio, profile photo and car details (make/model, colour, plate); rides you post or join (origin, destination, stops, date and time), seat requests, live location during a ride, messages between driver and passenger, ratings and reviews, reports, and security logs (date, IP address).\n\n3. Purposes: creating your account and making sure only Işık University students use the app; posting, searching and booking rides; letting drivers and passengers talk and follow the ride live; keeping the service safe and reviewing reports; meeting legal obligations.\n\n4. Legal grounds: necessity for providing the service (KVKK Art. 5/2-c), legitimate interest (Art. 5/2-f), legal obligation (Art. 5/2-ç), and your explicit consent for optional features such as live location sharing (Art. 5/1).\n\n5. Who sees it: your plate and phone number are shown only to people in rides you approved. Your name, rating and reviews are visible to other users. Data is stored with the hosting provider (a data centre in the European Union); only location coordinates are sent to the map/routing service to draw routes. Data is not shared with other third parties or sold unless the law requires it.\n\n6. Retention: data is kept while your account is open. Live location data is deleted shortly after the ride ends. When you delete your account, your data is deleted or anonymised, subject to legal retention periods.\n\n7. Your rights (KVKK Art. 11): you can ask whether your data is processed, request information, learn the purpose and recipients, ask for incomplete or wrong data to be corrected, deleted or destroyed, object to a result against you produced only by automated analysis, and claim compensation for damage. Contact the project team to use these rights.",
     "close": "بستن",
     "accept": "خواندم و می‌پذیرم"
+  },
+  "welcome": {
+    "eyebrow": "فقط برای دانشجویان دانشگاه ایشیک",
+    "title": "با هم به دانشگاه برویم.",
+    "lead": "IşıkRide دانشجویان ایشیک را که مسیرشان یکی است کنار هم می‌آورد. صاحبان خودرو صندلی خالی خود را به اشتراک می‌گذارند و بقیه امن و رایگان به دانشگاه می‌رسند.",
+    "login": "ورود",
+    "register": "ساخت حساب",
+    "howTitle": "چطور کار می‌کند؟",
+    "steps": {
+      "join": {
+        "title": "با ایمیل دانشگاهی بپیوند",
+        "text": "با ایمیل دانشگاهی ثبت‌نام کن و حسابت را با کدی که دریافت می‌کنی تأیید کن."
+      },
+      "find": {
+        "title": "سفر پیدا کن یا آگهی بده",
+        "text": "مبدأ، مقصد و زمان را انتخاب کن؛ سفرهای مناسب را ببین یا سفر خودت را به اشتراک بگذار."
+      },
+      "ride": {
+        "title": "صندلی‌ات را رزرو کن و راه بیفت",
+        "text": "وقتی راننده پذیرفت، محل قرار را در پیام‌ها هماهنگ کنید و با هم راه بیفتید."
+      }
+    },
+    "featuresTitle": "چه امکاناتی دارد؟",
+    "features": {
+      "verified": {
+        "title": "فقط دانشجویان تأییدشده",
+        "text": "برای ثبت‌نام ایمیل دانشگاهی لازم است؛ همسفرت همیشه از دانشگاه است."
+      },
+      "live": {
+        "title": "ردیابی زنده موقعیت",
+        "text": "با شروع سفر، خودرو به‌صورت زنده روی نقشه دیده می‌شود و زمان تقریبی رسیدن هم محاسبه می‌شود."
+      },
+      "chat": {
+        "title": "پیام‌رسانی درون برنامه",
+        "text": "محل و زمان قرار را با راننده داخل برنامه هماهنگ کنید."
+      },
+      "free": {
+        "title": "رایگان",
+        "text": "در برنامه پرداختی وجود ندارد؛ اگر بخواهید هزینه را بین خودتان تقسیم می‌کنید."
+      },
+      "rating": {
+        "title": "امتیاز و نظر",
+        "text": "بعد از هر سفر به هم امتیاز بدهید؛ اعتماد به‌مرور ساخته می‌شود."
+      },
+      "safety": {
+        "title": "اول امنیت",
+        "text": "اگر مشکلی پیش آمد فوراً گزارش بده؛ تیم مدیریت هر گزارش را بررسی می‌کند."
+      }
+    },
+    "ctaTitle": "سفر خوش!",
+    "ctaText": "اگر حساب داری وارد شو، وگرنه در یک دقیقه به ما بپیوند.",
+    "footer": "ساخته‌شده توسط دانشجویان دانشگاه ایشیک، برای دانشجویان."
   }
 }
