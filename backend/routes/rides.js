@@ -174,7 +174,7 @@ router.get("/mine", async (req, res) => {
   const bookingsResult = await pool.query(
     `SELECT b.id, b.ride_id, b.status, b.seats_requested, b.pickup_point, b.passenger_notes,
             b.requested_at, b.expires_at, b.responded_at,
-            u.full_name AS passenger_name, u.avg_rating AS passenger_rating
+            b.passenger_id, u.full_name AS passenger_name, u.avg_rating AS passenger_rating
      FROM bookings b
      JOIN rides r ON r.id = b.ride_id
      JOIN users u ON u.id = b.passenger_id

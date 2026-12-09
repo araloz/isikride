@@ -8,6 +8,17 @@ import ErrorBox from "./ErrorBox.jsx";
 import { showToast } from "../utils/toast.js";
 import { formatRating, getInitials } from "../utils/format.js";
 
+// Yolcunun adı/fotoğrafı profiline gider (id yoksa düz metin kalır).
+// hidden: aynı profile giden ikinci bağlantı (fotoğraf) ekran okuyucuda tekrar okunmasın.
+function PassengerLink({ id, className, hidden = false, children }) {
+  if (!id) return children;
+  return (
+    <Link to={`/users/${id}`} className={className} aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined}>
+      {children}
+    </Link>
+  );
+}
+
 // Sürücü tarafı: bu ilana gelen koltuk istekleri. Bekleyenler Onayla / Reddet ile yanıtlanır.
 // (Koltuklar istek anında ayrıldığı için onaylarken ayrıca yer kontrolü gerekmez.)
 export default function RideRequestsList({ bookings, canRespond = true, onChange }) {
@@ -54,12 +65,16 @@ export default function RideRequestsList({ bookings, canRespond = true, onChange
           const rating = formatRating(booking.passengerRating);
           return (
             <li key={booking.id} className="request-item">
-              <span className="avatar avatar--small" aria-hidden="true">
-                {getInitials(booking.passengerName)}
-              </span>
+              <PassengerLink id={booking.passengerId} className="request-avatar-link" hidden>
+                <span className="avatar avatar--small" aria-hidden="true">
+                  {getInitials(booking.passengerName)}
+                </span>
+              </PassengerLink>
               <div className="request-info">
                 <p className="request-name">
-                  {booking.passengerName}
+                  <PassengerLink id={booking.passengerId} className="request-name-link">
+                    {booking.passengerName}
+                  </PassengerLink>
                   {rating && (
                     <span className="trip-card-rating">
                       {" "}<span className="star">★</span> {rating}

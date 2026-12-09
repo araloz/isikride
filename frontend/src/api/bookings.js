@@ -41,6 +41,7 @@ export function normalizeBooking(raw) {
     expiresAt: raw.expires_at ?? null,
     respondedAt: raw.responded_at ?? null,
     // Sürücü görünümünde (GET /rides/mine)
+    passengerId: raw.passenger_id ?? null,
     passengerName: raw.passenger_name ?? "",
     passengerRating: num(raw.passenger_rating),
     // Yolcu görünümünde (GET /bookings/mine): yolculuk özeti

@@ -4,16 +4,37 @@ import i18n from "../i18n/index.js";
 
 const TOKEN_KEY = "isikride_token";
 
+// Oturum her sekmede ayrı tutulur (sessionStorage). localStorage'daki kopya sadece
+// yeni açılan sekmenin / tarayıcı yeniden açılınca girişin hatırlanması için.
+// Böylece bir sekmede başka hesapla giriş yapmak, açık olan diğer sekmeyi
+// sessizce o hesaba çevirmez (ör. sürücü ve yolcu iki sekmede mesajlaşırken).
+function readStorage(storage) {
+  try {
+    return storage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
 export function getToken() {
-  return localStorage.getItem(TOKEN_KEY);
+  const own = readStorage(sessionStorage);
+  if (own) return own;
+  const shared = readStorage(localStorage);
+  // Sekme açılırken son girişi devral ve bu sekmeye sabitle.
+  if (shared) sessionStorage.setItem(TOKEN_KEY, shared);
+  return shared;
 }
 
 export function saveToken(token) {
+  sessionStorage.setItem(TOKEN_KEY, token);
   localStorage.setItem(TOKEN_KEY, token);
 }
 
 export function removeToken() {
-  localStorage.removeItem(TOKEN_KEY);
+  const own = readStorage(sessionStorage);
+  sessionStorage.removeItem(TOKEN_KEY);
+  // Diğer sekmeler kendi oturumlarında kalır; "hatırlanan" giriş sadece bu sekmenin girişiyse silinir.
+  if (!own || readStorage(localStorage) === own) localStorage.removeItem(TOKEN_KEY);
 }
 
 // Backend her hatada { error, code } döndürüyor (ör. code: "SEATS_UNAVAILABLE").
