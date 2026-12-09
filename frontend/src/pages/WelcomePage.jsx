@@ -12,7 +12,7 @@ const FEATURES = ["verified", "live", "chat", "free", "rating", "safety"];
 function Brand() {
   return (
     <Link to="/welcome" className="welcome-brand">
-      <img src="/favicon.svg" alt="" width="40" height="40" />
+      <img src="/favicon.svg" alt="" width="46" height="46" />
       <span>
         Işık<span className="welcome-brand-accent">Ride</span>
       </span>
