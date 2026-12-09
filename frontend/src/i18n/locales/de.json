@@ -474,7 +474,9 @@
       "flags": "Meldungen",
       "users": "Nutzer",
       "live": "Live",
-      "logs": "Protokoll"
+      "logs": "Protokoll",
+      "rides": "Fahrten",
+      "requests": "Anfragen"
     },
     "stats": {
       "students": "Studierende",
@@ -482,7 +484,10 @@
       "rides_in_progress": "Unterwegs",
       "pending_bookings": "Offene Anfragen",
       "open_flags": "Offene Meldungen",
-      "suspended_users": "Gesperrte Konten"
+      "suspended_users": "Gesperrte Konten",
+      "admins": "Admins",
+      "rides_done": "Abgeschlossen",
+      "new_students_week": "Neu diese Woche"
     },
     "workerOk": "Timeout-Job läuft",
     "workerError": "Fehler im Timeout-Job",
@@ -508,11 +513,42 @@
       "suspended": "Gesperrt",
       "reason": "Grund der Sperre",
       "suspendedToast": "Nutzer gesperrt.",
-      "unsuspendedToast": "Nutzer entsperrt."
+      "unsuspendedToast": "Nutzer entsperrt.",
+      "filters": {
+        "all": "Alle",
+        "students": "Studierende",
+        "admins": "Admins",
+        "suspended": "Gesperrt",
+        "flagged": "Gemeldet",
+        "new": "Neu (7 Tage)"
+      },
+      "empty": "Keine Nutzer für diesen Filter."
     },
     "live": {
       "empty": "Gerade ist keine Fahrt unterwegs.",
       "passengers": "{{count}} Mitfahrer"
+    },
+    "overview": {
+      "hint": "Tippe auf ein Feld für Details",
+      "recent": "Letzte Aktivitäten",
+      "seeAll": "Alle anzeigen",
+      "refresh": "Aktualisieren",
+      "noLogs": "Noch keine Einträge."
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "Anstehend",
+        "in_progress": "Unterwegs",
+        "done": "Abgeschlossen",
+        "cancelled": "Storniert"
+      },
+      "empty": "Keine Fahrten in dieser Liste.",
+      "seats": "{{booked}}/{{total}} Plätze belegt",
+      "pending": "{{count}} offene Anfragen",
+      "driver": "Fahrer"
+    },
+    "requests": {
+      "empty": "Keine Platzanfragen warten auf Antwort."
     }
   },
   "chat": {

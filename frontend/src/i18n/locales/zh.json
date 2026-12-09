@@ -472,7 +472,9 @@
       "flags": "举报",
       "users": "用户",
       "live": "实时",
-      "logs": "日志"
+      "logs": "日志",
+      "rides": "行程",
+      "requests": "请求"
     },
     "stats": {
       "students": "学生",
@@ -480,7 +482,10 @@
       "rides_in_progress": "行驶中",
       "pending_bookings": "待处理申请",
       "open_flags": "未处理举报",
-      "suspended_users": "已停用账号"
+      "suspended_users": "已停用账号",
+      "admins": "管理员",
+      "rides_done": "已完成",
+      "new_students_week": "本周新加入"
     },
     "workerOk": "超时任务运行正常",
     "workerError": "超时任务出错",
@@ -506,11 +511,42 @@
       "suspended": "已停用",
       "reason": "停用原因",
       "suspendedToast": "用户已停用。",
-      "unsuspendedToast": "用户已恢复。"
+      "unsuspendedToast": "用户已恢复。",
+      "filters": {
+        "all": "全部",
+        "students": "学生",
+        "admins": "管理员",
+        "suspended": "已停用",
+        "flagged": "被举报",
+        "new": "新用户（7天）"
+      },
+      "empty": "此筛选下没有用户。"
     },
     "live": {
       "empty": "目前没有行驶中的行程。",
       "passengers": "{{count}} 名乘客"
+    },
+    "overview": {
+      "hint": "点击方块查看详情",
+      "recent": "最近动态",
+      "seeAll": "查看全部",
+      "refresh": "刷新",
+      "noLogs": "暂无记录。"
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "即将出发",
+        "in_progress": "行驶中",
+        "done": "已完成",
+        "cancelled": "已取消"
+      },
+      "empty": "此列表中没有行程。",
+      "seats": "已占 {{booked}}/{{total}} 个座位",
+      "pending": "{{count}} 个待处理请求",
+      "driver": "司机"
+    },
+    "requests": {
+      "empty": "没有等待回复的座位请求。"
     }
   },
   "chat": {

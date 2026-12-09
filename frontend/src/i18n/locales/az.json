@@ -472,7 +472,9 @@
       "flags": "Şikayətlər",
       "users": "İstifadəçilər",
       "live": "Canlı",
-      "logs": "Qeydlər"
+      "logs": "Qeydlər",
+      "rides": "Səfərlər",
+      "requests": "Sorğular"
     },
     "stats": {
       "students": "Tələbə",
@@ -480,7 +482,10 @@
       "rides_in_progress": "Yolda",
       "pending_bookings": "Gözləyən istək",
       "open_flags": "Açıq şikayət",
-      "suspended_users": "Dayandırılmış hesab"
+      "suspended_users": "Dayandırılmış hesab",
+      "admins": "Admin",
+      "rides_done": "Tamamlanan",
+      "new_students_week": "Bu həftə qoşulan"
     },
     "workerOk": "Vaxt aşımı tapşırığı işləyir",
     "workerError": "Vaxt aşımı tapşırığında xəta var",
@@ -506,11 +511,42 @@
       "suspended": "Dayandırılıb",
       "reason": "Dayandırma səbəbi",
       "suspendedToast": "İstifadəçi dayandırıldı.",
-      "unsuspendedToast": "İstifadəçi bərpa edildi."
+      "unsuspendedToast": "İstifadəçi bərpa edildi.",
+      "filters": {
+        "all": "Hamısı",
+        "students": "Tələbələr",
+        "admins": "Adminlər",
+        "suspended": "Dayandırılmış",
+        "flagged": "Şikayət olunan",
+        "new": "Yeni (7 gün)"
+      },
+      "empty": "Bu filtrdə istifadəçi yoxdur."
     },
     "live": {
       "empty": "Hazırda yolda səfər yoxdur.",
       "passengers": "{{count}} sərnişin"
+    },
+    "overview": {
+      "hint": "Təfərrüat üçün qutuya toxun",
+      "recent": "Son hadisələr",
+      "seeAll": "Hamısına bax",
+      "refresh": "Yenilə",
+      "noLogs": "Hələ qeyd yoxdur."
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "Qarşıdakı",
+        "in_progress": "Yolda",
+        "done": "Tamamlanan",
+        "cancelled": "Ləğv edilən"
+      },
+      "empty": "Bu siyahıda səfər yoxdur.",
+      "seats": "{{booked}}/{{total}} yer dolu",
+      "pending": "{{count}} gözləyən sorğu",
+      "driver": "Sürücü"
+    },
+    "requests": {
+      "empty": "Cavab gözləyən yer sorğusu yoxdur."
     }
   },
   "chat": {

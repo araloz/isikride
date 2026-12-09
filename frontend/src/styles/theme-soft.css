@@ -1042,6 +1042,76 @@ a.btn {
   color: var(--color-error);
 }
 
+/* Özet kutuları tıklanabilir: ilgili listeyi açar */
+.admin-stat--link {
+  position: relative;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.admin-stat--link:hover {
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-card);
+}
+
+.admin-stat--link:active {
+  transform: scale(0.97);
+}
+
+.admin-stat--link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.admin-stat--alert {
+  border-color: var(--color-error-bg);
+  background: #fff7f7;
+}
+
+.admin-stat-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.admin-stat-go {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-weight: 800;
+  color: var(--color-text-muted);
+}
+
+.admin-overview-head,
+.admin-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.admin-overview-head .field-hint {
+  margin: 0;
+}
+
+.admin-section-head {
+  margin-top: 20px;
+}
+
+.admin-section-head .profile-section-title {
+  margin: 0;
+}
+
+@media (min-width: 400px) {
+  .admin-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .admin-search {
   margin-bottom: 12px;
 }

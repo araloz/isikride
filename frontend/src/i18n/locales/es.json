@@ -474,7 +474,9 @@
       "flags": "Reportes",
       "users": "Usuarios",
       "live": "En vivo",
-      "logs": "Registros"
+      "logs": "Registros",
+      "rides": "Viajes",
+      "requests": "Solicitudes"
     },
     "stats": {
       "students": "Estudiantes",
@@ -482,7 +484,10 @@
       "rides_in_progress": "En ruta",
       "pending_bookings": "Solicitudes pendientes",
       "open_flags": "Reportes abiertos",
-      "suspended_users": "Cuentas suspendidas"
+      "suspended_users": "Cuentas suspendidas",
+      "admins": "Admins",
+      "rides_done": "Completados",
+      "new_students_week": "Nuevos esta semana"
     },
     "workerOk": "La tarea de caducidad funciona",
     "workerError": "Error en la tarea de caducidad",
@@ -508,11 +513,42 @@
       "suspended": "Suspendido",
       "reason": "Motivo de la suspensión",
       "suspendedToast": "Usuario suspendido.",
-      "unsuspendedToast": "Usuario reactivado."
+      "unsuspendedToast": "Usuario reactivado.",
+      "filters": {
+        "all": "Todos",
+        "students": "Estudiantes",
+        "admins": "Admins",
+        "suspended": "Suspendidos",
+        "flagged": "Reportados",
+        "new": "Nuevos (7 días)"
+      },
+      "empty": "No hay usuarios con este filtro."
     },
     "live": {
       "empty": "Ahora no hay viajes en ruta.",
       "passengers": "{{count}} pasajero(s)"
+    },
+    "overview": {
+      "hint": "Toca una casilla para ver el detalle",
+      "recent": "Actividad reciente",
+      "seeAll": "Ver todo",
+      "refresh": "Actualizar",
+      "noLogs": "Aún no hay registros."
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "Próximos",
+        "in_progress": "En camino",
+        "done": "Completados",
+        "cancelled": "Cancelados"
+      },
+      "empty": "No hay viajes en esta lista.",
+      "seats": "{{booked}}/{{total}} asientos ocupados",
+      "pending": "{{count}} solicitudes pendientes",
+      "driver": "Conductor"
+    },
+    "requests": {
+      "empty": "No hay solicitudes de asiento esperando respuesta."
     }
   },
   "chat": {

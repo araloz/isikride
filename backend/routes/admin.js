@@ -21,7 +21,11 @@ router.get("/stats", async (req, res) => {
          WHERE status IN ('active', 'full') AND departure_time > now())        AS upcoming_rides,
       (SELECT count(*)::int FROM rides WHERE status = 'in_progress')           AS rides_in_progress,
       (SELECT count(*)::int FROM bookings WHERE status = 'pending')            AS pending_bookings,
-      (SELECT count(*)::int FROM flags WHERE status = 'open')                  AS open_flags
+      (SELECT count(*)::int FROM flags WHERE status = 'open')                  AS open_flags,
+      (SELECT count(*)::int FROM users WHERE role = 'admin')                   AS admins,
+      (SELECT count(*)::int FROM rides WHERE status = 'done')                  AS rides_done,
+      (SELECT count(*)::int FROM users
+         WHERE role = 'student' AND created_at > now() - interval '7 days')    AS new_students_week
   `);
 
   res.json({ stats: result.rows[0], timeoutWorker: getTimeoutWorkerStatus() });
@@ -104,19 +108,32 @@ router.post("/flags/:id/resolve", (req, res) => closeFlag(req, res, "resolved"))
 // POST /api/admin/flags/:id/dismiss → asılsız bulundu
 router.post("/flags/:id/dismiss", (req, res) => closeFlag(req, res, "dismissed"));
 
-// GET /api/admin/users?search=aral → kullanıcı ara (ad ya da e-posta)
+// GET /api/admin/users?search=aral&filter=suspended → kullanıcı ara (ad ya da e-posta)
+// filter: all | students | admins | suspended | flagged (açık bildirimi olan) | new (son 7 günde katılan öğrenci)
+const USER_FILTERS = ["all", "students", "admins", "suspended", "flagged", "new"];
+
 router.get("/users", async (req, res) => {
   const search = (req.query.search || "").trim();
+  const filter = USER_FILTERS.includes(req.query.filter) ? req.query.filter : "all";
 
   const result = await pool.query(
     `SELECT id, full_name, student_id, email, role, avg_rating, created_at,
             suspended_at, suspension_reason,
             (SELECT count(*)::int FROM flags f WHERE f.reported_user_id = u.id AND f.status = 'open') AS open_flags
      FROM users u
-     WHERE $1 = '' OR full_name ILIKE '%' || $1 || '%' OR email ILIKE '%' || $1 || '%'
+     WHERE ($1 = '' OR full_name ILIKE '%' || $1 || '%' OR email ILIKE '%' || $1 || '%')
+       AND (
+         $2 = 'all'
+         OR ($2 = 'students' AND role = 'student')
+         OR ($2 = 'admins' AND role = 'admin')
+         OR ($2 = 'suspended' AND suspended_at IS NOT NULL)
+         OR ($2 = 'flagged' AND EXISTS (
+               SELECT 1 FROM flags f WHERE f.reported_user_id = u.id AND f.status = 'open'))
+         OR ($2 = 'new' AND role = 'student' AND created_at > now() - interval '7 days')
+       )
      ORDER BY created_at DESC
      LIMIT 50`,
-    [search],
+    [search, filter],
   );
 
   res.json({ users: result.rows });
@@ -203,6 +220,52 @@ router.post("/users/:id/unsuspend", async (req, res) => {
   });
 
   res.json({ message: "Kullanıcının askısı kaldırıldı.", user: result.rows[0] });
+});
+
+// GET /api/admin/rides?status=upcoming|in_progress|done|cancelled → yolculuk listesi
+// (Özet'teki "Yaklaşan ilan", "Yolda", "Tamamlanan" kutularının ayrıntısı)
+const RIDE_FILTERS = {
+  upcoming: { where: "r.status IN ('active', 'full') AND r.departure_time > now()", order: "r.departure_time ASC" },
+  in_progress: { where: "r.status = 'in_progress'", order: "r.departure_time ASC" },
+  done: { where: "r.status = 'done'", order: "r.finished_at DESC NULLS LAST" },
+  cancelled: { where: "r.status = 'cancelled'", order: "r.departure_time DESC" },
+};
+
+router.get("/rides", async (req, res) => {
+  const filter = RIDE_FILTERS[req.query.status] || RIDE_FILTERS.upcoming;
+  // where/order sabit listeden geliyor (kullanıcı girdisi SQL'e girmez).
+  const result = await pool.query(
+    `SELECT r.id, r.origin_name, r.destination_name, r.departure_time, r.finished_at, r.status,
+            r.total_seats, r.available_seats,
+            d.id AS driver_id, d.full_name AS driver_name,
+            (SELECT count(*)::int FROM bookings b WHERE b.ride_id = r.id AND b.status = 'pending') AS pending_count,
+            (SELECT coalesce(sum(b.seats_requested), 0)::int FROM bookings b
+              WHERE b.ride_id = r.id AND b.status = 'confirmed') AS confirmed_seats
+     FROM rides r
+     JOIN users d ON d.id = r.driver_id
+     WHERE ${filter.where}
+     ORDER BY ${filter.order}
+     LIMIT 100`,
+  );
+  res.json({ rides: result.rows });
+});
+
+// GET /api/admin/bookings → sürücünün yanıtını bekleyen koltuk istekleri (en yakın süre dolumu önce)
+router.get("/bookings", async (req, res) => {
+  const result = await pool.query(
+    `SELECT b.id, b.status, b.seats_requested, b.pickup_point, b.requested_at, b.expires_at,
+            p.id AS passenger_id, p.full_name AS passenger_name,
+            r.id AS ride_id, r.origin_name, r.destination_name, r.departure_time,
+            d.id AS driver_id, d.full_name AS driver_name
+     FROM bookings b
+     JOIN rides r ON r.id = b.ride_id
+     JOIN users p ON p.id = b.passenger_id
+     JOIN users d ON d.id = r.driver_id
+     WHERE b.status = 'pending'
+     ORDER BY b.expires_at ASC
+     LIMIT 100`,
+  );
+  res.json({ bookings: result.rows });
 });
 
 // GET /api/admin/audit-logs?action=booking&limit=50 → son olaylar (Mockup S12 "Audit log")

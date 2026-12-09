@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import * as adminApi from "../api/admin.js";
 import BackButton from "../components/BackButton.jsx";
 import BottomNav from "../components/BottomNav.jsx";
+import Countdown from "../components/Countdown.jsx";
 import Button from "../components/Button.jsx";
 import ErrorBox from "../components/ErrorBox.jsx";
 import LiveMap from "../components/LiveMap.jsx";
@@ -12,12 +13,25 @@ import { showToast } from "../utils/toast.js";
 import { useSocketEvent, useSocketReconnect } from "../realtime/socket.js";
 import { formatDate, formatDistance, formatTime } from "../utils/format.js";
 
-const TABS = ["overview", "flags", "users", "live", "logs"];
+const TABS = ["overview", "flags", "users", "rides", "requests", "live", "logs"];
 
 // Yönetici paneli (sadece role = "admin"). Backend: /api/admin/*, /api/tracking/live
 export default function AdminPage() {
   const { t } = useTranslation();
   const [tab, setTab] = useState("overview");
+  // Sekmelerin filtreleri burada tutulur ki Özet'teki bir kutuya dokununca
+  // ilgili sekme doğru filtreyle açılsın (ör. "Askıdaki hesap" → Kullanıcılar / Askıda).
+  const [flagStatus, setFlagStatus] = useState("open");
+  const [userFilter, setUserFilter] = useState("all");
+  const [rideStatus, setRideStatus] = useState("upcoming");
+
+  function open(target, option) {
+    if (target === "flags" && option) setFlagStatus(option);
+    if (target === "users" && option) setUserFilter(option);
+    if (target === "rides" && option) setRideStatus(option);
+    setTab(target);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   return (
     <div className="page page--with-nav">
@@ -36,9 +50,11 @@ export default function AdminPage() {
       </div>
 
       <section className="sheet sheet--flat admin">
-        {tab === "overview" && <Overview />}
-        {tab === "flags" && <Flags />}
-        {tab === "users" && <Users />}
+        {tab === "overview" && <Overview onOpen={open} />}
+        {tab === "flags" && <Flags status={flagStatus} setStatus={setFlagStatus} />}
+        {tab === "users" && <Users filter={userFilter} setFilter={setUserFilter} />}
+        {tab === "rides" && <Rides status={rideStatus} setStatus={setRideStatus} />}
+        {tab === "requests" && <Requests />}
         {tab === "live" && <Live />}
         {tab === "logs" && <Logs />}
       </section>
@@ -78,21 +94,58 @@ function Status({ loading, error, reload }) {
   return null;
 }
 
-function Overview() {
+// Özet kutuları: her biri ilgili listeyi açar. alert: sıfırdan büyükse kırmızı vurgulanır.
+const OVERVIEW_CARDS = [
+  { key: "open_flags", icon: "🚩", target: "flags", option: "open", alert: true },
+  { key: "pending_bookings", icon: "⏳", target: "requests" },
+  { key: "rides_in_progress", icon: "🚗", target: "live" },
+  { key: "upcoming_rides", icon: "📅", target: "rides", option: "upcoming" },
+  { key: "rides_done", icon: "🏁", target: "rides", option: "done" },
+  { key: "students", icon: "🎓", target: "users", option: "students" },
+  { key: "new_students_week", icon: "✨", target: "users", option: "new" },
+  { key: "suspended_users", icon: "⛔", target: "users", option: "suspended", alert: true },
+  { key: "admins", icon: "🛡️", target: "users", option: "admins" }
+];
+
+function Overview({ onOpen }) {
   const { t } = useTranslation();
   const { data, error, loading, reload } = useLoad(adminApi.getStats);
-  if (loading || error) return <Status loading={loading} error={error} reload={reload} />;
-  const keys = ["students", "upcoming_rides", "rides_in_progress", "pending_bookings", "open_flags", "suspended_users"];
+  const logs = useLoad(() => adminApi.listAuditLogs("", 6));
+  if (!data && (loading || error)) return <Status loading={loading} error={error} reload={reload} />;
   const worker = data.timeoutWorker;
+  // Backend'in eski sürümünde olmayan sayılar gösterilmez.
+  const cards = OVERVIEW_CARDS.filter((card) => data.stats[card.key] !== undefined);
+
+  function refresh() {
+    reload();
+    logs.reload();
+  }
+
   return (
     <>
+      <div className="admin-overview-head">
+        <p className="field-hint">👆 {t("admin.overview.hint")}</p>
+        <button type="button" className="chip-button" onClick={refresh} disabled={loading}>
+          ↻ {t("admin.overview.refresh")}
+        </button>
+      </div>
       <div className="admin-stats">
-        {keys.map((key) => (
-          <div key={key} className={`stat admin-stat ${key === "open_flags" && data.stats[key] > 0 ? "admin-stat--alert" : ""}`}>
-            <span className="stat-value">{data.stats[key]}</span>
-            <span className="stat-label">{t(`admin.stats.${key}`)}</span>
-          </div>
-        ))}
+        {cards.map((card) => {
+          const value = data.stats[card.key];
+          return (
+            <button
+              key={card.key}
+              type="button"
+              className={`stat admin-stat admin-stat--link ${card.alert && value > 0 ? "admin-stat--alert" : ""}`}
+              onClick={() => onOpen(card.target, card.option)}
+            >
+              <span className="admin-stat-icon" aria-hidden="true">{card.icon}</span>
+              <span className="stat-value">{value}</span>
+              <span className="stat-label">{t(`admin.stats.${card.key}`)}</span>
+              <span className="admin-stat-go" aria-hidden="true">›</span>
+            </button>
+          );
+        })}
       </div>
       {worker && (
         <p className="field-hint">
@@ -100,13 +153,113 @@ function Overview() {
           {worker.lastRunAt && ` · ${formatTime(worker.lastRunAt)}`}
         </p>
       )}
+
+      <div className="admin-section-head">
+        <h2 className="profile-section-title">{t("admin.overview.recent")}</h2>
+        <button type="button" className="link-button" onClick={() => onOpen("logs")}>
+          {t("admin.overview.seeAll")} ›
+        </button>
+      </div>
+      {logs.data && logs.data.length > 0 ? (
+        <ul className="admin-list admin-logs">
+          {logs.data.map((log) => (
+            <li key={log.id} className="admin-item">
+              <div className="admin-item-head">
+                <code>{log.action_type}</code>
+                <span className="muted-text">{formatDate(log.created_at)} {formatTime(log.created_at)}</span>
+              </div>
+              {log.user_name && <p className="muted-text">{log.user_name}</p>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        !logs.loading && <p className="muted-text">{t("admin.overview.noLogs")}</p>
+      )}
     </>
   );
 }
 
-function Flags() {
+// Yolculuklar: yaklaşan / yolda / tamamlanan / iptal
+function Rides({ status, setStatus }) {
   const { t } = useTranslation();
-  const [status, setStatus] = useState("open");
+  const { data, error, loading, reload } = useLoad(() => adminApi.listRides(status), [status]);
+  return (
+    <>
+      <div className="chip-row">
+        {["upcoming", "in_progress", "done", "cancelled"].map((key) => (
+          <button key={key} type="button" className="chip-button" aria-pressed={status === key}
+            onClick={() => setStatus(key)}>
+            {t(`admin.rides.filters.${key}`)}
+          </button>
+        ))}
+      </div>
+      {(loading || error) && <Status loading={loading} error={error} reload={reload} />}
+      {data && !loading && data.length === 0 && <p className="muted-text">{t("admin.rides.empty")}</p>}
+      {data && !loading && (
+        <ul className="admin-list">
+          {data.map((ride) => (
+            <li key={ride.id} className="admin-item">
+              <div className="admin-item-head">
+                <Link to={`/rides/${ride.id}`}>
+                  <bdi>{ride.origin_name}</bdi> {t("trip.arrow")} <bdi>{ride.destination_name}</bdi>
+                </Link>
+              </div>
+              <p className="muted-text">
+                📅 {formatDate(ride.departure_time)} {formatTime(ride.departure_time)}
+                {" · "}
+                {t("admin.rides.driver")}: <Link to={`/users/${ride.driver_id}`}>{ride.driver_name}</Link>
+              </p>
+              <div className="pref-chips">
+                <span className="tag">
+                  💺 {t("admin.rides.seats", { booked: ride.confirmed_seats, total: ride.total_seats })}
+                </span>
+                {ride.pending_count > 0 && (
+                  <span className="tag tag--star">⏳ {t("admin.rides.pending", { count: ride.pending_count })}</span>
+                )}
+                {ride.status === "full" && <span className="tag">{t("status.full")}</span>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+// Sürücünün yanıtını bekleyen koltuk istekleri
+function Requests() {
+  const { t } = useTranslation();
+  const { data, error, loading, reload } = useLoad(adminApi.listPendingBookings);
+  if (!data && (loading || error)) return <Status loading={loading} error={error} reload={reload} />;
+  if (data.length === 0) return <p className="muted-text">{t("admin.requests.empty")}</p>;
+  return (
+    <ul className="admin-list">
+      {data.map((booking) => (
+        <li key={booking.id} className="admin-item">
+          <div className="admin-item-head">
+            <Link to={`/users/${booking.passenger_id}`}><strong>{booking.passenger_name}</strong></Link>
+            <span className="tag">💺 {t("booking.seatsCount", { count: booking.seats_requested })}</span>
+          </div>
+          <p>
+            🚗 <Link to={`/rides/${booking.ride_id}`}>
+              <bdi>{booking.origin_name}</bdi> {t("trip.arrow")} <bdi>{booking.destination_name}</bdi>
+            </Link>
+          </p>
+          <p className="muted-text">
+            📅 {formatDate(booking.departure_time)} {formatTime(booking.departure_time)}
+            {" · "}
+            {t("admin.rides.driver")}: <Link to={`/users/${booking.driver_id}`}>{booking.driver_name}</Link>
+          </p>
+          {booking.pickup_point && <p className="field-hint">📍 {booking.pickup_point}</p>}
+          <Countdown until={booking.expires_at} onExpire={reload} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Flags({ status, setStatus }) {
+  const { t } = useTranslation();
   const { data, error, loading, reload } = useLoad(() => adminApi.listFlags(status), [status]);
   const [busy, setBusy] = useState(null);
 
@@ -184,11 +337,13 @@ function Flags() {
   );
 }
 
-function Users() {
+const USER_FILTERS = ["all", "students", "admins", "suspended", "flagged", "new"];
+
+function Users({ filter, setFilter }) {
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
-  const { data, error, loading, reload } = useLoad(() => adminApi.listUsers(query), [query]);
+  const { data, error, loading, reload } = useLoad(() => adminApi.listUsers(query, filter), [query, filter]);
   const [suspending, setSuspending] = useState(null); // kullanıcı id
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
@@ -230,7 +385,16 @@ function Users() {
             value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
       </form>
+      <div className="chip-row">
+        {USER_FILTERS.map((key) => (
+          <button key={key} type="button" className="chip-button" aria-pressed={filter === key}
+            onClick={() => setFilter(key)}>
+            {t(`admin.users.filters.${key}`)}
+          </button>
+        ))}
+      </div>
       {(loading || error) && <Status loading={loading} error={error} reload={reload} />}
+      {data && !loading && data.length === 0 && <p className="muted-text">{t("admin.users.empty")}</p>}
       {data && !loading && (
         <ul className="admin-list">
           {data.map((user) => (

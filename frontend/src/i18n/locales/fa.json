@@ -472,7 +472,9 @@
       "flags": "گزارش‌ها",
       "users": "کاربران",
       "live": "زنده",
-      "logs": "سوابق"
+      "logs": "سوابق",
+      "rides": "سفرها",
+      "requests": "درخواست‌ها"
     },
     "stats": {
       "students": "دانشجو",
@@ -480,7 +482,10 @@
       "rides_in_progress": "در راه",
       "pending_bookings": "درخواست‌های در انتظار",
       "open_flags": "گزارش‌های باز",
-      "suspended_users": "حساب‌های تعلیق"
+      "suspended_users": "حساب‌های تعلیق",
+      "admins": "مدیران",
+      "rides_done": "تکمیل‌شده",
+      "new_students_week": "عضو این هفته"
     },
     "workerOk": "کار انقضا در حال اجراست",
     "workerError": "خطا در کار انقضا",
@@ -506,11 +511,42 @@
       "suspended": "تعلیق",
       "reason": "دلیل تعلیق",
       "suspendedToast": "کاربر تعلیق شد.",
-      "unsuspendedToast": "تعلیق کاربر برداشته شد."
+      "unsuspendedToast": "تعلیق کاربر برداشته شد.",
+      "filters": {
+        "all": "همه",
+        "students": "دانشجویان",
+        "admins": "مدیران",
+        "suspended": "معلق",
+        "flagged": "گزارش‌شده",
+        "new": "جدید (۷ روز)"
+      },
+      "empty": "کاربری با این فیلتر نیست."
     },
     "live": {
       "empty": "اکنون سفری در راه نیست.",
       "passengers": "{{count}} مسافر"
+    },
+    "overview": {
+      "hint": "برای جزئیات روی یک کادر بزن",
+      "recent": "رویدادهای اخیر",
+      "seeAll": "مشاهده همه",
+      "refresh": "تازه‌سازی",
+      "noLogs": "هنوز رکوردی نیست."
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "پیش‌رو",
+        "in_progress": "در راه",
+        "done": "تکمیل‌شده",
+        "cancelled": "لغوشده"
+      },
+      "empty": "سفری در این فهرست نیست.",
+      "seats": "{{booked}}/{{total}} صندلی پر",
+      "pending": "{{count}} درخواست در انتظار",
+      "driver": "راننده"
+    },
+    "requests": {
+      "empty": "درخواست صندلی در انتظار پاسخ وجود ندارد."
     }
   },
   "chat": {

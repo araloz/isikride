@@ -472,7 +472,9 @@
       "flags": "報告",
       "users": "ユーザー",
       "live": "ライブ",
-      "logs": "ログ"
+      "logs": "ログ",
+      "rides": "ライド",
+      "requests": "リクエスト"
     },
     "stats": {
       "students": "学生",
@@ -480,7 +482,10 @@
       "rides_in_progress": "走行中",
       "pending_bookings": "保留中のリクエスト",
       "open_flags": "未処理の報告",
-      "suspended_users": "停止中のアカウント"
+      "suspended_users": "停止中のアカウント",
+      "admins": "管理者",
+      "rides_done": "完了",
+      "new_students_week": "今週の新規"
     },
     "workerOk": "期限切れ処理は稼働中",
     "workerError": "期限切れ処理でエラー",
@@ -506,11 +511,42 @@
       "suspended": "停止中",
       "reason": "停止理由",
       "suspendedToast": "ユーザーを停止しました。",
-      "unsuspendedToast": "停止を解除しました。"
+      "unsuspendedToast": "停止を解除しました。",
+      "filters": {
+        "all": "すべて",
+        "students": "学生",
+        "admins": "管理者",
+        "suspended": "停止中",
+        "flagged": "通報あり",
+        "new": "新規（7日）"
+      },
+      "empty": "この条件のユーザーはいません。"
     },
     "live": {
       "empty": "現在走行中の乗車はありません。",
       "passengers": "乗客 {{count}} 人"
+    },
+    "overview": {
+      "hint": "ボックスをタップすると詳細が見られます",
+      "recent": "最近のアクティビティ",
+      "seeAll": "すべて表示",
+      "refresh": "更新",
+      "noLogs": "まだ記録はありません。"
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "予定",
+        "in_progress": "移動中",
+        "done": "完了",
+        "cancelled": "キャンセル"
+      },
+      "empty": "このリストにライドはありません。",
+      "seats": "{{booked}}/{{total}}席が埋まっています",
+      "pending": "保留中のリクエスト{{count}}件",
+      "driver": "ドライバー"
+    },
+    "requests": {
+      "empty": "返答待ちの座席リクエストはありません。"
     }
   },
   "chat": {

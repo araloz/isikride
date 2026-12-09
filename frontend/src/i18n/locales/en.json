@@ -481,7 +481,9 @@
       "flags": "Reports",
       "users": "Users",
       "live": "Live",
-      "logs": "Logs"
+      "logs": "Logs",
+      "rides": "Rides",
+      "requests": "Requests"
     },
     "stats": {
       "students": "Students",
@@ -489,7 +491,10 @@
       "rides_in_progress": "On the road",
       "pending_bookings": "Pending requests",
       "open_flags": "Open reports",
-      "suspended_users": "Suspended accounts"
+      "suspended_users": "Suspended accounts",
+      "admins": "Admins",
+      "rides_done": "Completed",
+      "new_students_week": "Joined this week"
     },
     "workerOk": "Timeout job is running",
     "workerError": "The timeout job has an error",
@@ -516,12 +521,43 @@
       "suspended": "Suspended",
       "reason": "Reason for suspension",
       "suspendedToast": "User suspended.",
-      "unsuspendedToast": "User unsuspended."
+      "unsuspendedToast": "User unsuspended.",
+      "filters": {
+        "all": "All",
+        "students": "Students",
+        "admins": "Admins",
+        "suspended": "Suspended",
+        "flagged": "Reported",
+        "new": "New (7 days)"
+      },
+      "empty": "No users match this filter."
     },
     "live": {
       "empty": "No rides on the road right now.",
       "passengers_one": "{{count}} passenger",
       "passengers_other": "{{count}} passengers"
+    },
+    "overview": {
+      "hint": "Tap a box for details",
+      "recent": "Recent activity",
+      "seeAll": "See all",
+      "refresh": "Refresh",
+      "noLogs": "No records yet."
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "Upcoming",
+        "in_progress": "On the road",
+        "done": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "empty": "No rides in this list.",
+      "seats": "{{booked}}/{{total}} seats taken",
+      "pending": "{{count}} pending requests",
+      "driver": "Driver"
+    },
+    "requests": {
+      "empty": "No seat requests are waiting for an answer."
     }
   },
   "chat": {

@@ -474,7 +474,9 @@
       "flags": "Signalements",
       "users": "Utilisateurs",
       "live": "En direct",
-      "logs": "Journal"
+      "logs": "Journal",
+      "rides": "Trajets",
+      "requests": "Demandes"
     },
     "stats": {
       "students": "Étudiants",
@@ -482,7 +484,10 @@
       "rides_in_progress": "En route",
       "pending_bookings": "Demandes en attente",
       "open_flags": "Signalements ouverts",
-      "suspended_users": "Comptes suspendus"
+      "suspended_users": "Comptes suspendus",
+      "admins": "Admins",
+      "rides_done": "Terminés",
+      "new_students_week": "Inscrits cette semaine"
     },
     "workerOk": "La tâche d'expiration fonctionne",
     "workerError": "Erreur dans la tâche d'expiration",
@@ -508,11 +513,42 @@
       "suspended": "Suspendu",
       "reason": "Motif de la suspension",
       "suspendedToast": "Utilisateur suspendu.",
-      "unsuspendedToast": "Utilisateur réactivé."
+      "unsuspendedToast": "Utilisateur réactivé.",
+      "filters": {
+        "all": "Tous",
+        "students": "Étudiants",
+        "admins": "Admins",
+        "suspended": "Suspendus",
+        "flagged": "Signalés",
+        "new": "Nouveaux (7 j)"
+      },
+      "empty": "Aucun utilisateur pour ce filtre."
     },
     "live": {
       "empty": "Aucun trajet en route pour le moment.",
       "passengers": "{{count}} passager(s)"
+    },
+    "overview": {
+      "hint": "Touche une case pour voir le détail",
+      "recent": "Activité récente",
+      "seeAll": "Tout voir",
+      "refresh": "Actualiser",
+      "noLogs": "Aucun enregistrement pour l'instant."
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "À venir",
+        "in_progress": "En route",
+        "done": "Terminés",
+        "cancelled": "Annulés"
+      },
+      "empty": "Aucun trajet dans cette liste.",
+      "seats": "{{booked}}/{{total}} places prises",
+      "pending": "{{count}} demandes en attente",
+      "driver": "Conducteur"
+    },
+    "requests": {
+      "empty": "Aucune demande de place en attente de réponse."
     }
   },
   "chat": {

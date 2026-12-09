@@ -472,7 +472,9 @@
       "flags": "البلاغات",
       "users": "المستخدمون",
       "live": "مباشر",
-      "logs": "السجلات"
+      "logs": "السجلات",
+      "rides": "الرحلات",
+      "requests": "الطلبات"
     },
     "stats": {
       "students": "طلاب",
@@ -480,7 +482,10 @@
       "rides_in_progress": "على الطريق",
       "pending_bookings": "طلبات معلّقة",
       "open_flags": "بلاغات مفتوحة",
-      "suspended_users": "حسابات معلّقة"
+      "suspended_users": "حسابات معلّقة",
+      "admins": "المشرفون",
+      "rides_done": "المكتملة",
+      "new_students_week": "انضموا هذا الأسبوع"
     },
     "workerOk": "مهمة انتهاء المهلة تعمل",
     "workerError": "خطأ في مهمة انتهاء المهلة",
@@ -506,11 +511,42 @@
       "suspended": "معلّق",
       "reason": "سبب التعليق",
       "suspendedToast": "تم تعليق المستخدم.",
-      "unsuspendedToast": "تم إلغاء تعليق المستخدم."
+      "unsuspendedToast": "تم إلغاء تعليق المستخدم.",
+      "filters": {
+        "all": "الكل",
+        "students": "الطلاب",
+        "admins": "المشرفون",
+        "suspended": "موقوفون",
+        "flagged": "مُبلَّغ عنهم",
+        "new": "جدد (7 أيام)"
+      },
+      "empty": "لا يوجد مستخدمون بهذا الفلتر."
     },
     "live": {
       "empty": "لا توجد رحلات على الطريق الآن.",
       "passengers": "{{count}} راكب"
+    },
+    "overview": {
+      "hint": "اضغط على أي مربع لعرض التفاصيل",
+      "recent": "آخر الأحداث",
+      "seeAll": "عرض الكل",
+      "refresh": "تحديث",
+      "noLogs": "لا توجد سجلات بعد."
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "القادمة",
+        "in_progress": "في الطريق",
+        "done": "المكتملة",
+        "cancelled": "الملغاة"
+      },
+      "empty": "لا توجد رحلات في هذه القائمة.",
+      "seats": "{{booked}}/{{total}} مقاعد محجوزة",
+      "pending": "{{count}} طلبات بانتظار الرد",
+      "driver": "السائق"
+    },
+    "requests": {
+      "empty": "لا توجد طلبات مقاعد بانتظار الرد."
     }
   },
   "chat": {

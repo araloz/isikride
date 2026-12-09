@@ -472,7 +472,9 @@
       "flags": "Bildirimler",
       "users": "Kullanıcılar",
       "live": "Canlı",
-      "logs": "Kayıtlar"
+      "logs": "Kayıtlar",
+      "rides": "Yolculuklar",
+      "requests": "İstekler"
     },
     "stats": {
       "students": "Öğrenci",
@@ -480,7 +482,10 @@
       "rides_in_progress": "Yolda",
       "pending_bookings": "Bekleyen istek",
       "open_flags": "Açık bildirim",
-      "suspended_users": "Askıdaki hesap"
+      "suspended_users": "Askıdaki hesap",
+      "admins": "Yönetici",
+      "rides_done": "Tamamlanan",
+      "new_students_week": "Bu hafta katılan"
     },
     "workerOk": "Zaman aşımı görevi çalışıyor",
     "workerError": "Zaman aşımı görevinde hata var",
@@ -506,11 +511,42 @@
       "suspended": "Askıda",
       "reason": "Askıya alma sebebi",
       "suspendedToast": "Kullanıcı askıya alındı.",
-      "unsuspendedToast": "Kullanıcının askısı kaldırıldı."
+      "unsuspendedToast": "Kullanıcının askısı kaldırıldı.",
+      "filters": {
+        "all": "Tümü",
+        "students": "Öğrenciler",
+        "admins": "Yöneticiler",
+        "suspended": "Askıda",
+        "flagged": "Bildirilen",
+        "new": "Yeni (7 gün)"
+      },
+      "empty": "Bu filtrede kullanıcı yok."
     },
     "live": {
       "empty": "Şu an yolda olan yolculuk yok.",
       "passengers": "{{count}} yolcu"
+    },
+    "overview": {
+      "hint": "Ayrıntı için bir kutuya dokun",
+      "recent": "Son olaylar",
+      "seeAll": "Tümünü gör",
+      "refresh": "Yenile",
+      "noLogs": "Henüz kayıt yok."
+    },
+    "rides": {
+      "filters": {
+        "upcoming": "Yaklaşan",
+        "in_progress": "Yolda",
+        "done": "Tamamlanan",
+        "cancelled": "İptal"
+      },
+      "empty": "Bu listede yolculuk yok.",
+      "seats": "{{booked}}/{{total}} koltuk dolu",
+      "pending": "{{count}} bekleyen istek",
+      "driver": "Sürücü"
+    },
+    "requests": {
+      "empty": "Yanıt bekleyen koltuk isteği yok."
     }
   },
   "chat": {

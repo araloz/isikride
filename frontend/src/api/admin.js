@@ -19,9 +19,22 @@ export async function closeFlag(id, action, note = "") {
   return apiFetch(`/admin/flags/${encodeURIComponent(id)}/${action}`, { method: "POST", body });
 }
 
-export async function listUsers(search = "") {
-  const data = await apiFetch(`/admin/users${toQuery({ search })}`);
+// filter: "all" | "students" | "admins" | "suspended" | "flagged" | "new"
+export async function listUsers(search = "", filter = "all") {
+  const data = await apiFetch(`/admin/users${toQuery({ search, filter })}`);
   return data.users;
+}
+
+// status: "upcoming" | "in_progress" | "done" | "cancelled"
+export async function listRides(status = "upcoming") {
+  const data = await apiFetch(`/admin/rides${toQuery({ status })}`);
+  return data.rides;
+}
+
+// Sürücünün yanıtını bekleyen koltuk istekleri
+export async function listPendingBookings() {
+  const data = await apiFetch("/admin/bookings");
+  return data.bookings;
 }
 
 export async function suspendUser(id, reason) {
