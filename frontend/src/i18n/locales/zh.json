@@ -531,7 +531,8 @@
       "recent": "最近动态",
       "seeAll": "查看全部",
       "refresh": "刷新",
-      "noLogs": "暂无记录。"
+      "noLogs": "暂无记录。",
+      "back": "返回概览"
     },
     "rides": {
       "filters": {

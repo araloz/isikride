@@ -531,7 +531,8 @@
       "recent": "Son olaylar",
       "seeAll": "Tümünü gör",
       "refresh": "Yenile",
-      "noLogs": "Henüz kayıt yok."
+      "noLogs": "Henüz kayıt yok.",
+      "back": "Özete dön"
     },
     "rides": {
       "filters": {

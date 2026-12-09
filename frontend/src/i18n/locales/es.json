@@ -533,7 +533,8 @@
       "recent": "Actividad reciente",
       "seeAll": "Ver todo",
       "refresh": "Actualizar",
-      "noLogs": "Aún no hay registros."
+      "noLogs": "Aún no hay registros.",
+      "back": "Volver al resumen"
     },
     "rides": {
       "filters": {

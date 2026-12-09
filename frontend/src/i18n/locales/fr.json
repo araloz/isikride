@@ -533,7 +533,8 @@
       "recent": "Activité récente",
       "seeAll": "Tout voir",
       "refresh": "Actualiser",
-      "noLogs": "Aucun enregistrement pour l'instant."
+      "noLogs": "Aucun enregistrement pour l'instant.",
+      "back": "Retour au résumé"
     },
     "rides": {
       "filters": {

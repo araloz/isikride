@@ -531,7 +531,8 @@
       "recent": "最近のアクティビティ",
       "seeAll": "すべて表示",
       "refresh": "更新",
-      "noLogs": "まだ記録はありません。"
+      "noLogs": "まだ記録はありません。",
+      "back": "概要に戻る"
     },
     "rides": {
       "filters": {

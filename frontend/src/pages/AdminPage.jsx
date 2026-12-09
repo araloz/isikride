@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import * as adminApi from "../api/admin.js";
 import BackButton from "../components/BackButton.jsx";
@@ -18,7 +18,14 @@ const TABS = ["overview", "flags", "users", "rides", "requests", "live", "logs"]
 // Yönetici paneli (sadece role = "admin"). Backend: /api/admin/*, /api/tracking/live
 export default function AdminPage() {
   const { t } = useTranslation();
-  const [tab, setTab] = useState("overview");
+  // Açık sekme adreste tutulur (/admin?tab=users): telefonun ya da tarayıcının
+  // geri tuşu ve üstteki ‹ düğmesi bir önceki sekmeye (ör. Özet'e) döner.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tab = TABS.includes(searchParams.get("tab")) ? searchParams.get("tab") : "overview";
+  function setTab(next) {
+    if (next === tab) return;
+    setSearchParams(next === "overview" ? {} : { tab: next });
+  }
   // Sekmelerin filtreleri burada tutulur ki Özet'teki bir kutuya dokununca
   // ilgili sekme doğru filtreyle açılsın (ör. "Askıdaki hesap" → Kullanıcılar / Askıda).
   const [flagStatus, setFlagStatus] = useState("open");
@@ -50,6 +57,11 @@ export default function AdminPage() {
       </div>
 
       <section className="sheet sheet--flat admin">
+        {tab !== "overview" && (
+          <button type="button" className="link-button admin-back" onClick={() => setTab("overview")}>
+            ‹ {t("admin.overview.back")}
+          </button>
+        )}
         {tab === "overview" && <Overview onOpen={open} />}
         {tab === "flags" && <Flags status={flagStatus} setStatus={setFlagStatus} />}
         {tab === "users" && <Users filter={userFilter} setFilter={setUserFilter} />}

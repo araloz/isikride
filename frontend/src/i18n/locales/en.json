@@ -542,7 +542,8 @@
       "recent": "Recent activity",
       "seeAll": "See all",
       "refresh": "Refresh",
-      "noLogs": "No records yet."
+      "noLogs": "No records yet.",
+      "back": "Back to overview"
     },
     "rides": {
       "filters": {

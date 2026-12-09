@@ -1042,6 +1042,20 @@ a.btn {
   color: var(--color-error);
 }
 
+/* Özet dışındaki sekmelerde: Özet'e dönüş */
+.admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  font-weight: 800;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
 /* Özet kutuları tıklanabilir: ilgili listeyi açar */
 .admin-stat--link {
   position: relative;
