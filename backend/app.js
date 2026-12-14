@@ -16,6 +16,12 @@ export const app = express();
 // En başta: bozuk JSON gibi express.json()'un kendi hataları da kod alsın.
 app.use(addErrorCodes);
 app.use(express.json());
+// Gövdesiz POST isteklerinde (ör. notsuz "bildirimi kapat") req.body boş nesne olsun;
+// Express 5 onu undefined bırakıyor ve "const { note } = req.body" sunucuyu çökertiyordu.
+app.use((req, res, next) => {
+  req.body ??= {};
+  next();
+});
 
 app.get("/", (req, res) => {
     res.send("Merhaba, IşıkRide!");

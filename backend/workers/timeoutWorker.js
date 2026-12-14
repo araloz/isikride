@@ -8,7 +8,8 @@ const status = { lastRunAt: null, lastCancelledCount: 0, lastError: null };
 let running = false;
 
 // Süresi dolmuş BEKLEYEN istekleri bulur, "timeout_cancelled" yapar ve koltukları geri verir.
-async function sweepExpiredBookings() {
+// (Testler de doğrudan çağırabilsin diye dışa açık.)
+export async function sweepExpiredBookings() {
   // Bir önceki tur hâlâ sürüyorsa yenisini başlatma.
   if (running) return;
   running = true;

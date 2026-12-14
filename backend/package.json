@@ -8,7 +8,9 @@
   "scripts": {
     "start": "node --env-file=.env index.js",
     "dev": "node --env-file=.env --watch index.js",
-    "migrate": "node --env-file=.env db/migrate.js"
+    "migrate": "node --env-file=.env db/migrate.js",
+    "seed": "node --env-file=.env db/seed.js",
+    "test": "node --env-file-if-exists=.env --import ./test/setup.js --test --test-isolation=none --test-force-exit --test-reporter=spec \"test/*.test.js\""
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -17,5 +19,8 @@
     "nodemailer": "^10.6.3",
     "pg": "^8.23.1",
     "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
   }
 }
