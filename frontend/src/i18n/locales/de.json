@@ -66,7 +66,9 @@
       "CODE_INVALID": "Der Code ist falsch.",
       "CODE_EXPIRED": "Der Code ist abgelaufen. Fordere einen neuen an.",
       "TOO_MANY_ATTEMPTS": "Zu viele Fehlversuche. Fordere einen neuen Code an.",
-      "SIGNUP_NOT_FOUND": "Keine offene Registrierung gefunden. Gib deine Daten erneut ein."
+      "SIGNUP_NOT_FOUND": "Keine offene Registrierung gefunden. Gib deine Daten erneut ein.",
+      "REASON_NEEDS_RIDE": "Über ein Profil kannst du nur ein unangemessenes oder gefälschtes Profil melden. Fahrtprobleme meldest du auf der Seite der Fahrt.",
+      "NOT_IN_RIDE": "Die gemeldete Person ist nicht Teil dieser Fahrt."
     }
   },
   "nav": {
@@ -453,12 +455,16 @@
       "no_show": "Nicht erschienen",
       "harassment": "Belästigung",
       "fake_profile": "Gefälschtes Profil",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "inappropriate_profile": "Unangemessenes Profil (Name, Foto, Bio)"
     },
     "descriptionPlaceholder": "Was ist passiert? (optional)",
     "submit": "Senden",
     "sent": "Deine Meldung wurde an die Admins gesendet.",
-    "sentNote": "Meldung erhalten. Danke!"
+    "sentNote": "Meldung erhalten. Danke!",
+    "openProfile": "Profil melden",
+    "profileTitle": "Profil melden",
+    "profileHint": "Über ein Profil kannst du nur ein unangemessenes oder gefälschtes Profil melden. Probleme auf einer Fahrt (gefährliches Fahren, Nichterscheinen usw.) meldest du auf der Seite dieser Fahrt."
   },
   "publicProfile": {
     "memberSince": "Mitglied seit {{date}}",

@@ -1,7 +1,10 @@
 import { apiFetch } from "./client.js";
 
-// Backend'deki FLAG_REASONS ile AYNI olmalı.
+// Backend'deki (utils/constants.js) listelerle AYNI olmalı.
+// Yolculuk sayfasından (birlikte yolculuk yapılan kişi için) seçilebilen sebepler:
 export const FLAG_REASONS = ["unsafe_driving", "no_show", "harassment", "fake_profile", "other"];
+// Profil sayfasından (yolculuk olmadan) sadece bunlar:
+export const PROFILE_FLAG_REASONS = ["inappropriate_profile", "fake_profile"];
 export const MAX_FLAG_DESCRIPTION_LENGTH = 500;
 
 // POST /api/flags — bir yolculuğu ve/veya kullanıcıyı şikayet et.

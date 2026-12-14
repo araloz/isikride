@@ -254,9 +254,9 @@ try {
     [ece.id, d3.id, mert.id],
   );
   await client.query(
-    `INSERT INTO flags (reporter_id, reported_user_id, reason, description, status, admin_note, resolved_by, resolved_at)
-     VALUES ($1, $2, 'no_show', 'Buluşma noktasına gelmedi.', 'resolved', 'Kullanıcıyla konuşuldu, uyarıldı.', $3, now() - interval '1 day')`,
-    [zeynep.id, can.id, admin.id],
+    `INSERT INTO flags (reporter_id, ride_id, reported_user_id, reason, description, status, admin_note, resolved_by, resolved_at)
+     VALUES ($1, $2, $3, 'no_show', 'Buluşma noktasına 10 dk geç geldi.', 'resolved', 'Kullanıcıyla konuşuldu, uyarıldı.', $4, now() - interval '1 day')`,
+    [zeynep.id, d2.id, can.id, admin.id],
   );
 
   await client.query("COMMIT");

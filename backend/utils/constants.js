@@ -26,7 +26,10 @@ export const BIO_MAX_LENGTH = 300;
 
 
 // Güvenlik bildirimi sebepleri.
-export const FLAG_REASONS = ["unsafe_driving", "no_show", "harassment", "fake_profile", "other"];
+export const FLAG_REASONS = ["unsafe_driving", "no_show", "harassment", "fake_profile", "inappropriate_profile", "other"];
+// Yolculuk olmadan, sadece birinin profilinden yapılan şikâyette seçilebilenler:
+// sürüşle ilgili sebepler (tehlikeli sürüş, gelmedi...) ancak birlikte yolculuk yapılınca bildirilebilir.
+export const PROFILE_FLAG_REASONS = ["inappropriate_profile", "fake_profile"];
 
 
 // Canlı takip ayarları.

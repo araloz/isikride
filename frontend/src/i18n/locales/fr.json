@@ -66,7 +66,9 @@
       "CODE_INVALID": "Le code est incorrect.",
       "CODE_EXPIRED": "Le code a expiré. Demande-en un nouveau.",
       "TOO_MANY_ATTEMPTS": "Trop d'essais. Demande un nouveau code.",
-      "SIGNUP_NOT_FOUND": "Aucune inscription en attente. Saisis à nouveau tes informations."
+      "SIGNUP_NOT_FOUND": "Aucune inscription en attente. Saisis à nouveau tes informations.",
+      "REASON_NEEDS_RIDE": "Depuis un profil, tu peux seulement signaler un profil inapproprié ou faux. Signale les problèmes de trajet sur la page du trajet.",
+      "NOT_IN_RIDE": "La personne signalée ne fait pas partie de ce trajet."
     }
   },
   "nav": {
@@ -453,12 +455,16 @@
       "no_show": "Absent·e",
       "harassment": "Harcèlement",
       "fake_profile": "Faux profil",
-      "other": "Autre"
+      "other": "Autre",
+      "inappropriate_profile": "Profil inapproprié (nom, photo, bio)"
     },
     "descriptionPlaceholder": "Que s'est-il passé ? (facultatif)",
     "submit": "Envoyer",
     "sent": "Ton signalement a été transmis.",
-    "sentNote": "Signalement reçu. Merci !"
+    "sentNote": "Signalement reçu. Merci !",
+    "openProfile": "Signaler le profil",
+    "profileTitle": "Signaler le profil",
+    "profileHint": "Depuis un profil, tu peux seulement signaler un profil inapproprié ou faux. Signale un problème survenu pendant un trajet (conduite dangereuse, absence, etc.) sur la page de ce trajet."
   },
   "publicProfile": {
     "memberSince": "Membre depuis le {{date}}",

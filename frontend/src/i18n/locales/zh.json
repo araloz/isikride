@@ -66,7 +66,9 @@
       "CODE_INVALID": "验证码错误。",
       "CODE_EXPIRED": "验证码已过期，请重新获取。",
       "TOO_MANY_ATTEMPTS": "错误次数过多，请重新获取验证码。",
-      "SIGNUP_NOT_FOUND": "未找到待完成的注册，请重新填写信息。"
+      "SIGNUP_NOT_FOUND": "未找到待完成的注册，请重新填写信息。",
+      "REASON_NEEDS_RIDE": "在个人资料页只能举报不当或虚假资料。行程问题请在行程页面举报。",
+      "NOT_IN_RIDE": "你举报的人不在此行程中。"
     }
   },
   "nav": {
@@ -451,12 +453,16 @@
       "no_show": "未到场",
       "harassment": "骚扰",
       "fake_profile": "虚假资料",
-      "other": "其他"
+      "other": "其他",
+      "inappropriate_profile": "不当个人资料（姓名、照片、简介）"
     },
     "descriptionPlaceholder": "发生了什么？（可选）",
     "submit": "发送",
     "sent": "举报已发送给管理员。",
-    "sentNote": "举报已收到，谢谢！"
+    "sentNote": "举报已收到，谢谢！",
+    "openProfile": "举报个人资料",
+    "profileTitle": "举报个人资料",
+    "profileHint": "在个人资料页只能举报不当或虚假资料。行程中的问题（危险驾驶、未到场等）请在该行程页面举报。"
   },
   "publicProfile": {
     "memberSince": "{{date}} 加入",

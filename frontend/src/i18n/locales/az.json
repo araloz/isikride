@@ -66,7 +66,9 @@
       "CODE_INVALID": "Kod yanlışdır.",
       "CODE_EXPIRED": "Kodun vaxtı bitib. Yeni kod istə.",
       "TOO_MANY_ATTEMPTS": "Çox səhv cəhd. Yeni kod istə.",
-      "SIGNUP_NOT_FOUND": "Gözləyən qeydiyyat tapılmadı. Məlumatlarını yenidən daxil et."
+      "SIGNUP_NOT_FOUND": "Gözləyən qeydiyyat tapılmadı. Məlumatlarını yenidən daxil et.",
+      "REASON_NEEDS_RIDE": "Profildən yalnız uyğunsuz və ya saxta profil bildirilə bilər. Səfər problemlərini səfərin səhifəsindən bildir.",
+      "NOT_IN_RIDE": "Bildirdiyin şəxs bu səfərdə deyil."
     }
   },
   "nav": {
@@ -451,12 +453,16 @@
       "no_show": "Gəlmədi",
       "harassment": "Təqib / narahatedici davranış",
       "fake_profile": "Saxta profil",
-      "other": "Digər"
+      "other": "Digər",
+      "inappropriate_profile": "Uyğunsuz profil (ad, şəkil, bioqrafiya)"
     },
     "descriptionPlaceholder": "Nə baş verdi? (istəyə bağlı)",
     "submit": "Göndər",
     "sent": "Şikayətin adminlərə göndərildi.",
-    "sentNote": "Şikayət alındı. Təşəkkürlər!"
+    "sentNote": "Şikayət alındı. Təşəkkürlər!",
+    "openProfile": "Profili bildir",
+    "profileTitle": "Profili bildir",
+    "profileHint": "Profildən yalnız uyğunsuz və ya saxta profil bildirilə bilər. Səfərdə yaşadığın problemi (təhlükəli sürüş, gəlməmə və s.) həmin səfərin səhifəsindən bildir."
   },
   "publicProfile": {
     "memberSince": "{{date}} tarixindən üzv",

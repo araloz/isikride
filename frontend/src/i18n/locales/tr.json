@@ -66,7 +66,9 @@
       "CODE_INVALID": "Kod hatalı.",
       "CODE_EXPIRED": "Kodun süresi doldu. Yeni kod iste.",
       "TOO_MANY_ATTEMPTS": "Çok fazla yanlış deneme. Yeni kod iste.",
-      "SIGNUP_NOT_FOUND": "Bekleyen bir kayıt bulunamadı. Bilgilerini yeniden gir."
+      "SIGNUP_NOT_FOUND": "Bekleyen bir kayıt bulunamadı. Bilgilerini yeniden gir.",
+      "REASON_NEEDS_RIDE": "Profilden sadece uygunsuz ya da sahte profil bildirilebilir. Yolculukla ilgili sorunları yolculuğun sayfasından bildir.",
+      "NOT_IN_RIDE": "Bildirdiğin kişi bu yolculukta değil."
     }
   },
   "nav": {
@@ -451,12 +453,16 @@
       "no_show": "Gelmedi",
       "harassment": "Taciz / rahatsız edici davranış",
       "fake_profile": "Sahte profil",
-      "other": "Diğer"
+      "other": "Diğer",
+      "inappropriate_profile": "Uygunsuz profil (isim, fotoğraf, biyografi)"
     },
     "descriptionPlaceholder": "Ne oldu? (isteğe bağlı)",
     "submit": "Gönder",
     "sent": "Bildirimin yöneticilere iletildi.",
-    "sentNote": "Bildirimin alındı. Teşekkürler!"
+    "sentNote": "Bildirimin alındı. Teşekkürler!",
+    "openProfile": "Profili bildir",
+    "profileTitle": "Profili bildir",
+    "profileHint": "Profilden sadece uygunsuz ya da sahte profil bildirilebilir. Yolculukta yaşadığın bir sorunu (tehlikeli sürüş, gelmeme vb.) o yolculuğun sayfasından bildir."
   },
   "publicProfile": {
     "memberSince": "{{date}} tarihinden beri üye",

@@ -60,7 +60,7 @@ describe("Bildirim kapatma", () => {
     const admin = await createUser({ role: "admin" });
     const reporter = await createUser();
     const target = await createUser();
-    const flag = (await api(reporter).post("/api/flags").send({ reportedUserId: target.id, reason: "other" })).body.flag;
+    const flag = (await api(reporter).post("/api/flags").send({ reportedUserId: target.id, reason: "inappropriate_profile" })).body.flag;
 
     const res = await api(admin).post(`/api/admin/flags/${flag.id}/resolve`).send({ note: "Uyarıldı" });
     assert.equal(res.status, 200);
@@ -97,7 +97,7 @@ describe("Özet sayıları ve listeler", () => {
     await requestSeat(p2, done);                            // başlarken otomatik reddedilir
     await api(driver).post(`/api/rides/${done.id}/start`);
     await api(driver).post(`/api/rides/${done.id}/finish`);
-    await api(p1).post("/api/flags").send({ reportedUserId: driver.id, reason: "other" });
+    await api(p1).post("/api/flags").send({ reportedUserId: driver.id, reason: "inappropriate_profile" });
 
     stats = (await api(admin).get("/api/admin/stats")).body.stats;
   });

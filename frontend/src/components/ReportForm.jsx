@@ -1,14 +1,18 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { createFlag, FLAG_REASONS, MAX_FLAG_DESCRIPTION_LENGTH } from "../api/flags.js";
+import { createFlag, FLAG_REASONS, MAX_FLAG_DESCRIPTION_LENGTH, PROFILE_FLAG_REASONS } from "../api/flags.js";
 import Button from "./Button.jsx";
 import ErrorBox from "./ErrorBox.jsx";
 import { showToast } from "../utils/toast.js";
 
 // "Sorun bildir": bir yolculuğu ve/veya kişiyi yöneticilere bildirir (POST /api/flags).
 // En az biri verilmeli: rideId, reportedUserId
+// rideId yoksa (profil sayfası) sadece profille ilgili sebepler gösterilir: sürüşle ilgili
+// sorunlar (tehlikeli sürüş, gelmedi...) ancak birlikte yolculuk yapınca, yolculuk sayfasından bildirilir.
 export default function ReportForm({ rideId, reportedUserId }) {
   const { t } = useTranslation();
+  const profileOnly = !rideId;
+  const reasons = profileOnly ? PROFILE_FLAG_REASONS : FLAG_REASONS;
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [description, setDescription] = useState("");
@@ -38,17 +42,18 @@ export default function ReportForm({ rideId, reportedUserId }) {
   if (!open) {
     return (
       <button type="button" className="link-button link-button--danger report-link" onClick={() => setOpen(true)}>
-        🚩 {t("report.open")}
+        🚩 {t(profileOnly ? "report.openProfile" : "report.open")}
       </button>
     );
   }
 
   return (
     <form className="report-form" onSubmit={submit}>
-      <h2 className="requests-title">🚩 {t("report.title")}</h2>
+      <h2 className="requests-title">🚩 {t(profileOnly ? "report.profileTitle" : "report.title")}</h2>
       <p className="field-hint">{t("report.hint")}</p>
+      {profileOnly && <p className="field-hint">{t("report.profileHint")}</p>}
       <div className="pref-chips" role="radiogroup" aria-label={t("report.reason")}>
-        {FLAG_REASONS.map((key) => (
+        {reasons.map((key) => (
           <button
             key={key}
             type="button"

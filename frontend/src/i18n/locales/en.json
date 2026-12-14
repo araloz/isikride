@@ -66,7 +66,9 @@
       "CODE_INVALID": "The code is incorrect.",
       "CODE_EXPIRED": "The code has expired. Request a new one.",
       "TOO_MANY_ATTEMPTS": "Too many wrong attempts. Request a new code.",
-      "SIGNUP_NOT_FOUND": "No pending sign-up found. Enter your details again."
+      "SIGNUP_NOT_FOUND": "No pending sign-up found. Enter your details again.",
+      "REASON_NEEDS_RIDE": "From a profile you can only report an inappropriate or fake profile. Report trip problems on the trip's page.",
+      "NOT_IN_RIDE": "The person you reported is not on this trip."
     }
   },
   "nav": {
@@ -460,12 +462,16 @@
       "no_show": "No-show",
       "harassment": "Harassment / disturbing behaviour",
       "fake_profile": "Fake profile",
-      "other": "Other"
+      "other": "Other",
+      "inappropriate_profile": "Inappropriate profile (name, photo, bio)"
     },
     "descriptionPlaceholder": "What happened? (optional)",
     "submit": "Send",
     "sent": "Your report was sent to the admins.",
-    "sentNote": "Report received. Thank you!"
+    "sentNote": "Report received. Thank you!",
+    "openProfile": "Report profile",
+    "profileTitle": "Report profile",
+    "profileHint": "From a profile you can only report an inappropriate or fake profile. Report problems from a trip (unsafe driving, no-show, etc.) on that trip's page."
   },
   "publicProfile": {
     "memberSince": "Member since {{date}}",

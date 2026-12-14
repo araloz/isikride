@@ -66,7 +66,9 @@
       "CODE_INVALID": "El código es incorrecto.",
       "CODE_EXPIRED": "El código ha caducado. Pide uno nuevo.",
       "TOO_MANY_ATTEMPTS": "Demasiados intentos. Pide un código nuevo.",
-      "SIGNUP_NOT_FOUND": "No hay un registro pendiente. Vuelve a introducir tus datos."
+      "SIGNUP_NOT_FOUND": "No hay un registro pendiente. Vuelve a introducir tus datos.",
+      "REASON_NEEDS_RIDE": "Desde un perfil solo puedes denunciar un perfil inapropiado o falso. Denuncia los problemas del viaje desde su página.",
+      "NOT_IN_RIDE": "La persona denunciada no está en este viaje."
     }
   },
   "nav": {
@@ -453,12 +455,16 @@
       "no_show": "No se presentó",
       "harassment": "Acoso",
       "fake_profile": "Perfil falso",
-      "other": "Otro"
+      "other": "Otro",
+      "inappropriate_profile": "Perfil inapropiado (nombre, foto, biografía)"
     },
     "descriptionPlaceholder": "¿Qué pasó? (opcional)",
     "submit": "Enviar",
     "sent": "Tu reporte se envió a los administradores.",
-    "sentNote": "Reporte recibido. ¡Gracias!"
+    "sentNote": "Reporte recibido. ¡Gracias!",
+    "openProfile": "Denunciar perfil",
+    "profileTitle": "Denunciar perfil",
+    "profileHint": "Desde un perfil solo puedes denunciar un perfil inapropiado o falso. Denuncia los problemas de un viaje (conducción peligrosa, no se presentó, etc.) desde la página de ese viaje."
   },
   "publicProfile": {
     "memberSince": "Miembro desde {{date}}",

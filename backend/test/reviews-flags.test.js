@@ -132,7 +132,31 @@ describe("Güvenlik bildirimi", () => {
   it("kendini bildirmek ve geçersiz sebep reddedilir", async () => {
     const user = await createUser();
     const other = await createUser();
-    assert.equal((await api(user).post("/api/flags").send({ reportedUserId: user.id, reason: "other" })).status, 400);
+    assert.equal((await api(user).post("/api/flags").send({ reportedUserId: user.id, reason: "inappropriate_profile" })).status, 400);
     assert.equal((await api(user).post("/api/flags").send({ reportedUserId: other.id, reason: "canim-istedi" })).status, 400);
+  });
+
+  it("profilden (yolculuk olmadan) sadece uygunsuz ya da sahte profil bildirilebilir", async () => {
+    const reporter = await createUser();
+    const target = await createUser();
+    for (const reason of ["unsafe_driving", "no_show", "harassment", "other"]) {
+      const res = await api(reporter).post("/api/flags").send({ reportedUserId: target.id, reason });
+      assert.equal(res.status, 400, reason);
+      assert.equal(res.body.code, "REASON_NEEDS_RIDE");
+    }
+    const inappropriate = await api(reporter).post("/api/flags").send({ reportedUserId: target.id, reason: "inappropriate_profile" });
+    assert.equal(inappropriate.status, 201);
+
+    const other = await createUser();
+    const fake = await api(other).post("/api/flags").send({ reportedUserId: target.id, reason: "fake_profile" });
+    assert.equal(fake.status, 201);
+  });
+
+  it("yolculuk üzerinden sadece o yolculuktaki biri bildirilebilir", async () => {
+    const { passenger, ride } = await confirmedTrip();
+    const stranger = await createUser();
+    const res = await api(passenger).post("/api/flags").send({ rideId: ride.id, reportedUserId: stranger.id, reason: "harassment" });
+    assert.equal(res.status, 400);
+    assert.equal(res.body.code, "NOT_IN_RIDE");
   });
 });

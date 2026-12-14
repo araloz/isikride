@@ -2,7 +2,7 @@ import { Router } from "express";
 import { pool } from "../db.js";
 import { logAction } from "../utils/audit.js";
 import { requireAuth } from "../middleware/requireAuth.js";
-import { FLAG_REASONS, UUID_REGEX } from "../utils/constants.js";
+import { FLAG_REASONS, PROFILE_FLAG_REASONS, UUID_REGEX } from "../utils/constants.js";
 
 const router = Router();
 
@@ -10,6 +10,8 @@ router.use(requireAuth);
 
 // POST /api/flags → güvenlik sorunu bildir (Mockup S11 "Report a safety issue")
 // body: { rideId?, reportedUserId?, reason, description? }  — rideId ve reportedUserId'den en az biri
+//  - rideId ile (yolculuk sayfasından): o yolculuğa katılan biri, yolculuktaki birini her sebeple bildirebilir.
+//  - rideId olmadan (profil sayfasından): sadece profille ilgili sebepler (uygunsuz / sahte profil).
 router.post("/", async (req, res) => {
   const { rideId, reportedUserId, reason, description } = req.body;
   const reporterId = req.user.id;
@@ -22,6 +24,12 @@ router.post("/", async (req, res) => {
   }
   if (!FLAG_REASONS.includes(reason)) {
     return res.status(400).json({ error: `Geçerli sebepler: ${FLAG_REASONS.join(", ")}` });
+  }
+  if (!rideId && !PROFILE_FLAG_REASONS.includes(reason)) {
+    return res.status(400).json({
+      error: "Profilden sadece uygunsuz ya da sahte profil bildirilebilir. Yolculukla ilgili sorunları yolculuğun sayfasından bildir.",
+      code: "REASON_NEEDS_RIDE",
+    });
   }
   if (description !== undefined && (typeof description !== "string" || description.length > 500)) {
     return res.status(400).json({ error: "Açıklama en fazla 500 karakter olabilir." });
@@ -41,10 +49,11 @@ router.post("/", async (req, res) => {
     // Sadece o yolculuğun sürücüsü ya da o yolculuğa istek göndermiş biri bildirebilir.
     const rideResult = await pool.query(
       `SELECT r.driver_id,
-              EXISTS (SELECT 1 FROM bookings b WHERE b.ride_id = r.id AND b.passenger_id = $2) AS has_booking
+              EXISTS (SELECT 1 FROM bookings b WHERE b.ride_id = r.id AND b.passenger_id = $2) AS has_booking,
+              EXISTS (SELECT 1 FROM bookings b WHERE b.ride_id = r.id AND b.passenger_id = $3) AS target_has_booking
        FROM rides r
        WHERE r.id = $1`,
-      [rideId, reporterId],
+      [rideId, reporterId, reportedUserId || null],
     );
     const ride = rideResult.rows[0];
     if (!ride) {
@@ -52,6 +61,10 @@ router.post("/", async (req, res) => {
     }
     if (ride.driver_id !== reporterId && !ride.has_booking) {
       return res.status(403).json({ error: "Sadece katıldığın yolculukları bildirebilirsin.", code: "NOT_PARTICIPANT" });
+    }
+    // Yolculuk üzerinden sadece o yolculuktaki biri (sürücü ya da istek göndermiş yolcu) bildirilebilir.
+    if (reportedUserId && reportedUserId !== ride.driver_id && !ride.target_has_booking) {
+      return res.status(400).json({ error: "Bildirdiğin kişi bu yolculukta değil.", code: "NOT_IN_RIDE" });
     }
   }
 
