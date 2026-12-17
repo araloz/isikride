@@ -75,11 +75,11 @@ export async function requestSeat(passenger, ride, seats = 1) {
   return res.body.booking;
 }
 
-// Sürücü + onaylı yolcu + yola çıkabilecek (10 dk sonra kalkan) bir ilan hazırlar.
+// Sürücü + onaylı yolcu + yola çıkabilecek (5 dk sonra kalkan) bir ilan hazırlar.
 export async function confirmedTrip() {
   const driver = await createUser({ name: "Sürücü" });
   const passenger = await createUser({ name: "Yolcu" });
-  const ride = await createRide(driver, {}, 10);
+  const ride = await createRide(driver, {}, 5);
   const booking = await requestSeat(passenger, ride);
   await api(driver).post(`/api/bookings/${booking.id}/approve`);
   return { driver, passenger, ride, booking };

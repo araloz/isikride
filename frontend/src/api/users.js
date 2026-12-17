@@ -27,7 +27,9 @@ export async function getUser(id) {
       tags: normalizeReviewTags(r.tags),
       comment: r.comment ?? "",
       createdAt: r.created_at,
-      authorName: r.author_name ?? ""
+      authorName: r.author_name ?? "",
+      // Sistem cezası: yolculuğu başlatmadığı için otomatik 0 yıldız (yazarı yok)
+      isPenalty: Boolean(r.is_penalty)
     }))
   };
 }

@@ -35,7 +35,8 @@
       "NOT_BOOKING_OWNER": "只有申请人可以取消此申请。",
       "NOT_RIDE_OWNER": "只有该行程的司机可以操作。",
       "INVALID_RIDE_STATUS": "行程当前状态下无法执行此操作。",
-      "RIDE_START_TOO_EARLY": "最早可在出发前 30 分钟开始行程。",
+      "RIDE_START_TOO_EARLY": "最早可在出发前 10 分钟开始行程。",
+      "RIDE_START_TOO_LATE": "最晚可在出发后 10 分钟开始行程，现已超时。你可以取消该行程。",
       "RIDE_NOT_COMPLETED": "只能评价已完成的行程。",
       "RIDE_NOT_FOUND": "未找到行程。",
       "RIDE_NOT_IN_PROGRESS": "只有进行中的行程才能发送位置。",
@@ -417,7 +418,8 @@
     "cancel": "取消行程",
     "cancelYes": "是的，取消",
     "back": "返回",
-    "startHint": "可在出发前 {{minutes}} 分钟开始。",
+    "startHint": "可在出发前 {{minutes}} 分钟到出发后 {{minutes}} 分钟之间开始行程。",
+    "startTooLate": "已超过开始时间（最晚为出发后 {{minutes}} 分钟）。你可以取消该行程。",
     "confirmCancel": "取消后所有待处理和已确认的申请都会被取消。确定吗？",
     "confirmStart": "还有 {{count}} 个申请待处理；开始行程会将其拒绝。继续吗？",
     "done": {
@@ -471,7 +473,9 @@
     "noAbout": "还没有写自我介绍。",
     "reviews": "评价",
     "noReviews": "暂无评价。",
-    "notFound": "未找到用户"
+    "notFound": "未找到用户",
+    "penalty": "未开始行程：该行程在出发 10 分钟后被自动取消。",
+    "penaltyAuthor": "IşıkRide（自动）"
   },
   "admin": {
     "title": "管理后台",

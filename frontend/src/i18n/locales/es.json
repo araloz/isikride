@@ -35,7 +35,8 @@
       "NOT_BOOKING_OWNER": "Solo quien envió la solicitud puede cancelarla.",
       "NOT_RIDE_OWNER": "Solo el conductor del viaje puede hacer esto.",
       "INVALID_RIDE_STATUS": "No se puede hacer en el estado actual del viaje.",
-      "RIDE_START_TOO_EARLY": "Un viaje puede iniciarse como mucho 30 minutos antes de la salida.",
+      "RIDE_START_TOO_EARLY": "Un viaje puede iniciarse como mucho 10 minutos antes de la salida.",
+      "RIDE_START_TOO_LATE": "Un viaje puede iniciarse como máximo 10 minutos después de la salida; ese plazo ya pasó. Puedes cancelar el anuncio.",
       "RIDE_NOT_COMPLETED": "Solo se pueden valorar viajes completados.",
       "RIDE_NOT_FOUND": "Viaje no encontrado.",
       "RIDE_NOT_IN_PROGRESS": "La ubicación solo se puede compartir en viajes en curso.",
@@ -419,7 +420,8 @@
     "cancel": "Cancelar viaje",
     "cancelYes": "Sí, cancelar",
     "back": "Volver",
-    "startHint": "Puedes iniciarlo {{minutes}} minutos antes de la salida.",
+    "startHint": "Puedes iniciar el viaje desde {{minutes}} minutos antes hasta {{minutes}} minutos después de la salida.",
+    "startTooLate": "Ya pasó el plazo para iniciar (como máximo {{minutes}} minutos después de la salida). Puedes cancelar el anuncio.",
     "confirmCancel": "Al cancelar se anularán todas las solicitudes pendientes y confirmadas. ¿Seguro?",
     "confirmStart": "Aún hay {{count}} solicitud(es) esperando; al iniciar serán rechazadas. ¿Continuar?",
     "done": {
@@ -473,7 +475,9 @@
     "noAbout": "Aún no ha escrito sobre sí.",
     "reviews": "Opiniones",
     "noReviews": "Aún no hay opiniones.",
-    "notFound": "Usuario no encontrado"
+    "notFound": "Usuario no encontrado",
+    "penalty": "No inició el viaje: el anuncio se canceló automáticamente 10 minutos después de la salida.",
+    "penaltyAuthor": "IşıkRide (automático)"
   },
   "admin": {
     "title": "Panel de administración",

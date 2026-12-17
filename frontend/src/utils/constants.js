@@ -15,7 +15,8 @@ export const MAX_NOTES_LENGTH = 500;
 export const DEFAULT_MAP_CENTER = [41.1, 29.3];
 export const DEFAULT_MAP_ZOOM = 10;
 
-// Yolculuk, kalkışa en fazla bu kadar dakika kala başlatılabilir (backend: RIDE_START_WINDOW_MINUTES).
-export const RIDE_START_WINDOW_MINUTES = 30;
+// Yolculuk, kalkıştan en erken bu kadar dakika önce, en geç bu kadar dakika sonra başlatılabilir
+// (± pencere; backend: RIDE_START_WINDOW_MINUTES).
+export const RIDE_START_WINDOW_MINUTES = 10;
 
 export const MAX_REVIEW_COMMENT_LENGTH = 300;

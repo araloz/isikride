@@ -33,9 +33,9 @@ router.get("/:id", async (req, res) => {
   }
 
   const reviewsResult = await pool.query(
-    `SELECT v.id, v.rating_score, v.tags, v.comment, v.created_at, a.full_name AS author_name
+    `SELECT v.id, v.rating_score, v.tags, v.comment, v.created_at, v.is_penalty, a.full_name AS author_name
      FROM reviews v
-     JOIN users a ON a.id = v.author_id
+     LEFT JOIN users a ON a.id = v.author_id  -- sistem cezasının yazarı yok (author_id NULL)
      WHERE v.target_id = $1
      ORDER BY v.created_at DESC
      LIMIT 10`,

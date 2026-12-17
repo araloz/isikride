@@ -235,7 +235,7 @@ isikride/
 |---|---|
 | Kayıt kodu geçerlilik süresi | 10 dakika, en fazla 5 yanlış deneme |
 | Sürücünün isteğe cevap süresi | 30 dakika (kalkışa daha az varsa kalkış saatine kadar) |
-| Yolculuğu başlatma | En erken kalkıştan 30 dakika önce |
+| Yolculuğu başlatma | Kalkış saatinin ±10 dakikası içinde (en erken 10 dk önce, en geç 10 dk sonra) |
 | Koltuk sayısı | 1–7 |
 | Ara durak | En fazla 5 |
 | Sohbet | Yolculuk bittikten sonra 24 saat daha açık; saniyede en fazla 1 mesaj |

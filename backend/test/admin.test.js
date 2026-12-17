@@ -93,7 +93,7 @@ describe("Özet sayıları ve listeler", () => {
     await api(driver).post(`/api/rides/${cancelled.id}/cancel`);
     const trip = await confirmedTrip();                     // +2 öğrenci, sonra yola çıkıyor
     await api(trip.driver).post(`/api/rides/${trip.ride.id}/start`);
-    const done = await createRide(driver, {}, 10);
+    const done = await createRide(driver, {}, 5);
     await requestSeat(p2, done);                            // başlarken otomatik reddedilir
     await api(driver).post(`/api/rides/${done.id}/start`);
     await api(driver).post(`/api/rides/${done.id}/finish`);

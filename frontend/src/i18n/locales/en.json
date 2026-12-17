@@ -35,7 +35,8 @@
       "NOT_BOOKING_OWNER": "Only the person who sent this request can cancel it.",
       "NOT_RIDE_OWNER": "Only the ride's driver can do this.",
       "INVALID_RIDE_STATUS": "This can't be done in the ride's current state.",
-      "RIDE_START_TOO_EARLY": "A ride can be started at most 30 minutes before departure.",
+      "RIDE_START_TOO_EARLY": "A ride can be started at most 10 minutes before departure.",
+      "RIDE_START_TOO_LATE": "A ride can be started at most 10 minutes after departure; that time has passed. You can cancel the listing.",
       "RIDE_NOT_COMPLETED": "Only completed rides can be rated.",
       "RIDE_NOT_FOUND": "Ride not found.",
       "RIDE_NOT_IN_PROGRESS": "Location can only be shared for rides on the road.",
@@ -425,7 +426,8 @@
     "cancel": "Cancel ride",
     "cancelYes": "Yes, cancel",
     "back": "Go back",
-    "startHint": "You can start it {{minutes}} minutes before departure.",
+    "startHint": "You can start the trip from {{minutes}} minutes before to {{minutes}} minutes after departure.",
+    "startTooLate": "The start window has passed (at most {{minutes}} minutes after departure). You can cancel the listing.",
     "confirmCancel": "Cancelling will cancel every pending and confirmed request. Are you sure?",
     "confirmStart_one": "{{count}} request is still waiting; starting the ride will reject it. Continue?",
     "confirmStart_other": "{{count}} requests are still waiting; starting the ride will reject them. Continue?",
@@ -480,7 +482,9 @@
     "noAbout": "Hasn't written about themselves yet.",
     "reviews": "What people say",
     "noReviews": "No reviews yet.",
-    "notFound": "User not found"
+    "notFound": "User not found",
+    "penalty": "Didn't start the trip: the listing was cancelled automatically 10 minutes after departure.",
+    "penaltyAuthor": "IşıkRide (automatic)"
   },
   "admin": {
     "title": "Admin panel",

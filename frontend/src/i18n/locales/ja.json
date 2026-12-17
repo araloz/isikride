@@ -35,7 +35,8 @@
       "NOT_BOOKING_OWNER": "送信者のみがリクエストを取り消せます。",
       "NOT_RIDE_OWNER": "この乗車のドライバーのみが操作できます。",
       "INVALID_RIDE_STATUS": "現在の乗車状態ではこの操作はできません。",
-      "RIDE_START_TOO_EARLY": "乗車は出発の30分前から開始できます。",
+      "RIDE_START_TOO_EARLY": "乗車は出発の10分前から開始できます。",
+      "RIDE_START_TOO_LATE": "乗車は出発の10分後までに開始する必要があります。この時間を過ぎました。募集を取り消すことができます。",
       "RIDE_NOT_COMPLETED": "完了した乗車のみ評価できます。",
       "RIDE_NOT_FOUND": "乗車が見つかりません。",
       "RIDE_NOT_IN_PROGRESS": "位置情報は走行中の乗車でのみ送信できます。",
@@ -417,7 +418,8 @@
     "cancel": "乗車を中止",
     "cancelYes": "はい、中止する",
     "back": "戻る",
-    "startHint": "出発の {{minutes}} 分前から開始できます。",
+    "startHint": "出発の{{minutes}}分前から{{minutes}}分後までの間に開始できます。",
+    "startTooLate": "開始可能な時間を過ぎました（出発の{{minutes}}分後まで）。募集を取り消すことができます。",
     "confirmCancel": "中止すると、保留中・確定済みのリクエストはすべて取り消されます。よろしいですか？",
     "confirmStart": "まだ {{count}} 件のリクエストが回答待ちです。開始すると拒否されます。続けますか？",
     "done": {
@@ -471,7 +473,9 @@
     "noAbout": "まだ自己紹介がありません。",
     "reviews": "レビュー",
     "noReviews": "まだレビューはありません。",
-    "notFound": "ユーザーが見つかりません"
+    "notFound": "ユーザーが見つかりません",
+    "penalty": "ライドを開始しませんでした：出発の10分後に募集は自動的に取り消されました。",
+    "penaltyAuthor": "IşıkRide（自動）"
   },
   "admin": {
     "title": "管理パネル",

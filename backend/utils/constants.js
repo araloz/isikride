@@ -9,8 +9,9 @@ export const UUID_REGEX =
 // Timeout worker'ın süresi dolmuş istekleri tarama aralığı (15 saniye).
 export const TIMEOUT_SWEEP_INTERVAL_MS = 15 * 1000;
 
-// Sürücü yolculuğu kalkıştan en erken kaç dakika önce başlatabilir.
-export const RIDE_START_WINDOW_MINUTES = 30;
+// Sürücü yolculuğu kalkıştan en erken bu kadar dakika ÖNCE,
+// en geç bu kadar dakika SONRA başlatabilir (± pencere).
+export const RIDE_START_WINDOW_MINUTES = 10;
 
 
 // Değerlendirmede seçilebilecek hızlı etiketler (Mockup S11).

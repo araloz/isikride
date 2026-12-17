@@ -993,6 +993,17 @@ a.btn {
   border-radius: var(--radius-md);
 }
 
+.review-item--penalty {
+  background: #fff1f1;
+  border-left: 3px solid #e57373;
+}
+
+.review-penalty-text {
+  margin: 4px 0 0;
+  font-weight: 700;
+  color: var(--color-error, #c0392b);
+}
+
 .review-item-head {
   display: flex;
   align-items: center;

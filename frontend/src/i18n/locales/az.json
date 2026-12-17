@@ -35,7 +35,8 @@
       "NOT_BOOKING_OWNER": "İstəyi yalnız göndərən ləğv edə bilər.",
       "NOT_RIDE_OWNER": "Bunu yalnız elanın sahibi edə bilər.",
       "INVALID_RIDE_STATUS": "Səfərin indiki vəziyyətində bu mümkün deyil.",
-      "RIDE_START_TOO_EARLY": "Səfər ən tez yola düşməyə 30 dəqiqə qalmış başladıla bilər.",
+      "RIDE_START_TOO_EARLY": "Səfər ən tez yola düşməyə 10 dəqiqə qalmış başladıla bilər.",
+      "RIDE_START_TOO_LATE": "Səfər ən gec yola düşmədən 10 dəqiqə sonra başladıla bilər; bu vaxt keçdi. Elanı ləğv edə bilərsən.",
       "RIDE_NOT_COMPLETED": "Yalnız tamamlanmış səfərlər qiymətləndirilə bilər.",
       "RIDE_NOT_FOUND": "Səfər tapılmadı.",
       "RIDE_NOT_IN_PROGRESS": "Məkan yalnız yolda olan səfərlər üçün göndərilə bilər.",
@@ -417,7 +418,8 @@
     "cancel": "Elanı ləğv et",
     "cancelYes": "Bəli, ləğv et",
     "back": "Geri",
-    "startHint": "Yola düşməyə {{minutes}} dəqiqə qalmış başlada bilərsən.",
+    "startHint": "Səfəri yola düşməyə {{minutes}} dəqiqə qalmışdan {{minutes}} dəqiqə keçənədək başlada bilərsən.",
+    "startTooLate": "Başlatma vaxtı keçdi (ən gec yola düşmədən {{minutes}} dəqiqə sonra). Elanı ləğv edə bilərsən.",
     "confirmCancel": "Ləğv etsən, bütün gözləyən və təsdiqlənmiş istəklər ləğv olunacaq. Əminsən?",
     "confirmStart": "{{count}} istək hələ gözləyir; başlatsan rədd ediləcək. Davam edək?",
     "done": {
@@ -471,7 +473,9 @@
     "noAbout": "Hələ özü haqqında yazmayıb.",
     "reviews": "Haqqında yazılanlar",
     "noReviews": "Hələ rəy yoxdur.",
-    "notFound": "İstifadəçi tapılmadı"
+    "notFound": "İstifadəçi tapılmadı",
+    "penalty": "Səfəri başlatmadı: elan yola düşmədən 10 dəqiqə sonra avtomatik ləğv edildi.",
+    "penaltyAuthor": "IşıkRide (avtomatik)"
   },
   "admin": {
     "title": "Admin paneli",

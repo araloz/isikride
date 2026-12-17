@@ -21,7 +21,7 @@ describe("Değerlendirme", () => {
     const driver = await createUser();
     const p1 = await createUser();
     const p2 = await createUser();
-    const ride = await createRide(driver, {}, 10);
+    const ride = await createRide(driver, {}, 5);
     for (const p of [p1, p2]) {
       const booking = await requestSeat(p, ride);
       await api(driver).post(`/api/bookings/${booking.id}/approve`);
@@ -72,7 +72,7 @@ describe("Değerlendirme", () => {
     const driver = await createUser();
     const p1 = await createUser();
     const p2 = await createUser();
-    const ride = await createRide(driver, {}, 10);
+    const ride = await createRide(driver, {}, 5);
     for (const p of [p1, p2]) {
       const booking = await requestSeat(p, ride);
       await api(driver).post(`/api/bookings/${booking.id}/approve`);

@@ -290,15 +290,22 @@ async function changeRideStatus(req, res, action) {
       return rollbackWith(409, `Yolculuk şu an ${RIDE_STATUS_LABELS[ride.status]}; bu işlem yapılamaz.`, "INVALID_RIDE_STATUS");
     }
 
-    // Başlatma: kalkışa en fazla 30 dk kala.
+    // Başlatma: kalkış saatinin ± RIDE_START_WINDOW_MINUTES (10) dakikası içinde.
     if (action === "start") {
-      const earliestStart =
-        new Date(ride.departure_time).getTime() - RIDE_START_WINDOW_MINUTES * 60 * 1000;
-      if (Date.now() < earliestStart) {
+      const departure = new Date(ride.departure_time).getTime();
+      const windowMs = RIDE_START_WINDOW_MINUTES * 60 * 1000;
+      if (Date.now() < departure - windowMs) {
         return rollbackWith(
           409,
           `Yolculuk en erken kalkıştan ${RIDE_START_WINDOW_MINUTES} dakika önce başlatılabilir.`,
           "RIDE_START_TOO_EARLY",
+        );
+      }
+      if (Date.now() > departure + windowMs) {
+        return rollbackWith(
+          409,
+          `Yolculuk en geç kalkıştan ${RIDE_START_WINDOW_MINUTES} dakika sonra başlatılabilir; bu süre geçti. İlanı iptal edebilirsin.`,
+          "RIDE_START_TOO_LATE",
         );
       }
     }

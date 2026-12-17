@@ -35,7 +35,8 @@
       "NOT_BOOKING_OWNER": "Nur wer die Anfrage gesendet hat, kann sie stornieren.",
       "NOT_RIDE_OWNER": "Das kann nur der Fahrer der Fahrt.",
       "INVALID_RIDE_STATUS": "Im aktuellen Status der Fahrt ist das nicht möglich.",
-      "RIDE_START_TOO_EARLY": "Eine Fahrt kann frühestens 30 Minuten vor Abfahrt gestartet werden.",
+      "RIDE_START_TOO_EARLY": "Eine Fahrt kann frühestens 10 Minuten vor Abfahrt gestartet werden.",
+      "RIDE_START_TOO_LATE": "Eine Fahrt kann spätestens 10 Minuten nach Abfahrt gestartet werden; diese Zeit ist vorbei. Du kannst das Angebot stornieren.",
       "RIDE_NOT_COMPLETED": "Nur abgeschlossene Fahrten können bewertet werden.",
       "RIDE_NOT_FOUND": "Fahrt nicht gefunden.",
       "RIDE_NOT_IN_PROGRESS": "Standort kann nur bei laufenden Fahrten geteilt werden.",
@@ -419,7 +420,8 @@
     "cancel": "Fahrt absagen",
     "cancelYes": "Ja, absagen",
     "back": "Zurück",
-    "startHint": "Du kannst {{minutes}} Minuten vor Abfahrt starten.",
+    "startHint": "Du kannst die Fahrt zwischen {{minutes}} Minuten vor und {{minutes}} Minuten nach der Abfahrt starten.",
+    "startTooLate": "Das Startfenster ist abgelaufen (spätestens {{minutes}} Minuten nach Abfahrt). Du kannst das Angebot stornieren.",
     "confirmCancel": "Beim Absagen werden alle offenen und bestätigten Anfragen storniert. Sicher?",
     "confirmStart": "{{count}} Anfragen warten noch; beim Start werden sie abgelehnt. Fortfahren?",
     "done": {
@@ -473,7 +475,9 @@
     "noAbout": "Hat noch nichts über sich geschrieben.",
     "reviews": "Bewertungen",
     "noReviews": "Noch keine Bewertungen.",
-    "notFound": "Nutzer nicht gefunden"
+    "notFound": "Nutzer nicht gefunden",
+    "penalty": "Fahrt nicht gestartet: Das Angebot wurde 10 Minuten nach Abfahrt automatisch storniert.",
+    "penaltyAuthor": "IşıkRide (automatisch)"
   },
   "admin": {
     "title": "Admin-Bereich",

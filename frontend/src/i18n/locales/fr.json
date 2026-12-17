@@ -35,7 +35,8 @@
       "NOT_BOOKING_OWNER": "Seule la personne qui a envoyé la demande peut l'annuler.",
       "NOT_RIDE_OWNER": "Seul le conducteur du trajet peut faire cela.",
       "INVALID_RIDE_STATUS": "Impossible dans l'état actuel du trajet.",
-      "RIDE_START_TOO_EARLY": "Un trajet peut démarrer au plus tôt 30 minutes avant le départ.",
+      "RIDE_START_TOO_EARLY": "Un trajet peut démarrer au plus tôt 10 minutes avant le départ.",
+      "RIDE_START_TOO_LATE": "Un trajet peut démarrer au plus tard 10 minutes après le départ ; ce délai est dépassé. Tu peux annuler l'annonce.",
       "RIDE_NOT_COMPLETED": "Seuls les trajets terminés peuvent être notés.",
       "RIDE_NOT_FOUND": "Trajet introuvable.",
       "RIDE_NOT_IN_PROGRESS": "La position ne peut être partagée que pour un trajet en cours.",
@@ -419,7 +420,8 @@
     "cancel": "Annuler le trajet",
     "cancelYes": "Oui, annuler",
     "back": "Retour",
-    "startHint": "Tu peux démarrer {{minutes}} minutes avant le départ.",
+    "startHint": "Tu peux démarrer le trajet entre {{minutes}} minutes avant et {{minutes}} minutes après le départ.",
+    "startTooLate": "Le délai de démarrage est dépassé (au plus tard {{minutes}} minutes après le départ). Tu peux annuler l'annonce.",
     "confirmCancel": "Annuler le trajet annulera toutes les demandes en attente et confirmées. Sûr·e ?",
     "confirmStart": "{{count}} demande(s) attendent encore ; elles seront refusées au démarrage. Continuer ?",
     "done": {
@@ -473,7 +475,9 @@
     "noAbout": "N'a encore rien écrit sur soi.",
     "reviews": "Avis",
     "noReviews": "Pas encore d'avis.",
-    "notFound": "Utilisateur introuvable"
+    "notFound": "Utilisateur introuvable",
+    "penalty": "N'a pas démarré le trajet : l'annonce a été annulée automatiquement 10 minutes après le départ.",
+    "penaltyAuthor": "IşıkRide (automatique)"
   },
   "admin": {
     "title": "Administration",

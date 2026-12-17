@@ -10,7 +10,7 @@ export default function ReviewList({ reviews }) {
   return (
     <ul className="review-list">
       {reviews.map((review) => (
-        <li key={review.id} className="review-item">
+        <li key={review.id} className={`review-item ${review.isPenalty ? "review-item--penalty" : ""}`}>
           <div className="review-item-head">
             <StarRating value={review.rating} readOnly size="sm" />
             <span className="muted-text">{formatDate(review.createdAt)}</span>
@@ -22,8 +22,9 @@ export default function ReviewList({ reviews }) {
               ))}
             </div>
           )}
+          {review.isPenalty && <p className="review-penalty-text">⚠️ {t("publicProfile.penalty")}</p>}
           {review.comment && <p className="rate-card-comment">“{review.comment}”</p>}
-          <p className="field-hint">— {review.authorName}</p>
+          <p className="field-hint">— {review.isPenalty ? t("publicProfile.penaltyAuthor") : review.authorName}</p>
         </li>
       ))}
     </ul>

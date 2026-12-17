@@ -35,7 +35,8 @@
       "NOT_BOOKING_OWNER": "Bu isteği sadece gönderen kişi iptal edebilir.",
       "NOT_RIDE_OWNER": "Bu işlemi sadece ilan sahibi yapabilir.",
       "INVALID_RIDE_STATUS": "Yolculuğun şu anki durumunda bu işlem yapılamaz.",
-      "RIDE_START_TOO_EARLY": "Yolculuk en erken kalkıştan 30 dakika önce başlatılabilir.",
+      "RIDE_START_TOO_EARLY": "Yolculuk en erken kalkıştan 10 dakika önce başlatılabilir.",
+      "RIDE_START_TOO_LATE": "Yolculuk en geç kalkıştan 10 dakika sonra başlatılabilir; bu süre geçti. İlanı iptal edebilirsin.",
       "RIDE_NOT_COMPLETED": "Sadece tamamlanmış yolculuklar puanlanabilir.",
       "RIDE_NOT_FOUND": "Yolculuk bulunamadı.",
       "RIDE_NOT_IN_PROGRESS": "Konum sadece yoldaki yolculuklar için gönderilebilir.",
@@ -417,7 +418,8 @@
     "cancel": "İlanı iptal et",
     "cancelYes": "Evet, iptal et",
     "back": "Vazgeç",
-    "startHint": "Kalkışa {{minutes}} dakika kala başlatabilirsin.",
+    "startHint": "Kalkıştan {{minutes}} dakika önce ile {{minutes}} dakika sonrası arasında başlatabilirsin.",
+    "startTooLate": "Başlatma süresi geçti (en geç kalkıştan {{minutes}} dakika sonra). İlanı iptal edebilirsin.",
     "confirmCancel": "İlanı iptal edersen bekleyen ve onaylanan tüm istekler iptal olur. Emin misin?",
     "confirmStart": "{{count}} istek hâlâ yanıt bekliyor; yolculuğu başlatırsan reddedilecekler. Devam edilsin mi?",
     "done": {
@@ -471,7 +473,9 @@
     "noAbout": "Henüz kendinden bahsetmemiş.",
     "reviews": "Hakkında yazılanlar",
     "noReviews": "Henüz değerlendirme yok.",
-    "notFound": "Kullanıcı bulunamadı"
+    "notFound": "Kullanıcı bulunamadı",
+    "penalty": "Yolculuğu başlatmadı: ilan kalkıştan 10 dakika sonra otomatik iptal edildi.",
+    "penaltyAuthor": "IşıkRide (otomatik)"
   },
   "admin": {
     "title": "Yönetici paneli",

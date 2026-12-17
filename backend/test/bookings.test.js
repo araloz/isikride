@@ -23,7 +23,7 @@ describe("Koltuk isteği gönderme", () => {
   it("kalkışa 30 dakikadan az varsa cevap süresi kalkış saatinde biter", async () => {
     const driver = await createUser();
     const passenger = await createUser();
-    const ride = await createRide(driver, {}, 10);
+    const ride = await createRide(driver, {}, 5);
     const booking = await requestSeat(passenger, ride);
     assert.equal(new Date(booking.expires_at).getTime(), new Date(ride.departure_time).getTime());
   });

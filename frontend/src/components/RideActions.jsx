@@ -30,8 +30,11 @@ export default function RideActions({ ride, pendingCount = 0, onChange }) {
     }
   }
 
-  const startAt = new Date(ride.departureTime).getTime() - RIDE_START_WINDOW_MINUTES * 60000;
-  const canStartNow = Date.now() >= startAt;
+  // Başlatma penceresi: kalkış ± RIDE_START_WINDOW_MINUTES dakika.
+  const departureMs = new Date(ride.departureTime).getTime();
+  const tooEarly = Date.now() < departureMs - RIDE_START_WINDOW_MINUTES * 60000;
+  const tooLate = Date.now() > departureMs + RIDE_START_WINDOW_MINUTES * 60000;
+  const canStartNow = !tooEarly && !tooLate;
 
   if (ride.status === "in_progress") {
     return (
@@ -76,8 +79,11 @@ export default function RideActions({ ride, pendingCount = 0, onChange }) {
       >
         🚗 {t("rideActions.start")}
       </Button>
-      {!canStartNow && (
+      {tooEarly && (
         <p className="field-hint">{t("rideActions.startHint", { minutes: RIDE_START_WINDOW_MINUTES })}</p>
+      )}
+      {tooLate && (
+        <p className="field-hint field-hint--error">{t("rideActions.startTooLate", { minutes: RIDE_START_WINDOW_MINUTES })}</p>
       )}
       <Button variant="outline" onClick={() => setConfirming("cancel")}>
         {t("rideActions.cancel")}

@@ -1,7 +1,8 @@
 // Yolculuk ilanı: oluşturma, arama, detay gizliliği, başlat / bitir / iptal.
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { api, createRide, createUser, getRide, requestSeat, rideBody } from "./helpers.js";
+import { api, confirmedTrip, createRide, createUser, getRide, pool, requestSeat, rideBody } from "./helpers.js";
+import { sweepUnstartedRides } from "../workers/timeoutWorker.js";
 
 describe("İlan oluşturma", () => {
   it("doğrulanmış öğrenci ilan verebilir; boş koltuk = toplam koltuk", async () => {
@@ -48,7 +49,7 @@ describe("Arama ve detay", () => {
     const open = await createRide(driver);
     const cancelled = await createRide(driver);
     await api(driver).post(`/api/rides/${cancelled.id}/cancel`);
-    const started = await createRide(driver, {}, 10);
+    const started = await createRide(driver, {}, 5);
     await api(driver).post(`/api/rides/${started.id}/start`);
 
     const res = await api(searcher).get("/api/rides?limit=50");
@@ -163,7 +164,7 @@ describe("Başlat / bitir / iptal", () => {
   it("ilanı sadece sahibi başlatabilir, bitirebilir ve iptal edebilir", async () => {
     const driver = await createUser();
     const other = await createUser();
-    const ride = await createRide(driver, {}, 10);
+    const ride = await createRide(driver, {}, 5);
     for (const action of ["start", "finish", "cancel"]) {
       const res = await api(other).post(`/api/rides/${ride.id}/${action}`);
       assert.equal(res.status, 403, action);
@@ -171,17 +172,36 @@ describe("Başlat / bitir / iptal", () => {
     }
   });
 
-  it("kalkışa 30 dakikadan fazla varken yolculuk başlatılamaz", async () => {
+  it("kalkışa 10 dakikadan fazla varken yolculuk başlatılamaz", async () => {
     const driver = await createUser();
-    const ride = await createRide(driver, {}, 120);
-    const res = await api(driver).post(`/api/rides/${ride.id}/start`);
+    for (const minutes of [120, 20]) {
+      const ride = await createRide(driver, {}, minutes);
+      const res = await api(driver).post(`/api/rides/${ride.id}/start`);
+      assert.equal(res.status, 409, `${minutes} dk kala`);
+      assert.equal(res.body.code, "RIDE_START_TOO_EARLY");
+    }
+    const soon = await createRide(driver, {}, 8);
+    assert.equal((await api(driver).post(`/api/rides/${soon.id}/start`)).status, 200, "8 dk kala başlatılabilmeli");
+  });
+
+  it("kalkıştan 10 dakikadan fazla geçtiyse yolculuk başlatılamaz; 10 dakika içindeyse başlatılabilir", async () => {
+    const driver = await createUser();
+    // API geçmiş tarihli ilan kabul etmediği için kalkış saatini veritabanında geriye alıyoruz.
+    const late = await createRide(driver, {}, 5);
+    await pool.query("UPDATE rides SET departure_time = now() - interval '15 minutes' WHERE id = $1", [late.id]);
+    const res = await api(driver).post(`/api/rides/${late.id}/start`);
     assert.equal(res.status, 409);
-    assert.equal(res.body.code, "RIDE_START_TOO_EARLY");
+    assert.equal(res.body.code, "RIDE_START_TOO_LATE");
+    assert.equal((await getRide(late.id)).status, "active", "durum değişmemeli");
+
+    const slightlyLate = await createRide(driver, {}, 5);
+    await pool.query("UPDATE rides SET departure_time = now() - interval '5 minutes' WHERE id = $1", [slightlyLate.id]);
+    assert.equal((await api(driver).post(`/api/rides/${slightlyLate.id}/start`)).status, 200, "5 dk gecikmeyle başlatılabilmeli");
   });
 
   it("doğru sıra: aktif → yolda → tamamlandı; başlamadan bitirilemez", async () => {
     const driver = await createUser();
-    const ride = await createRide(driver, {}, 10);
+    const ride = await createRide(driver, {}, 5);
 
     const finishEarly = await api(driver).post(`/api/rides/${ride.id}/finish`);
     assert.equal(finishEarly.status, 409);
@@ -201,7 +221,7 @@ describe("Başlat / bitir / iptal", () => {
   it("yolculuk başlayınca cevap bekleyen istekler otomatik reddedilir", async () => {
     const driver = await createUser();
     const passenger = await createUser();
-    const ride = await createRide(driver, {}, 10);
+    const ride = await createRide(driver, {}, 5);
     const booking = await requestSeat(passenger, ride);
 
     const res = await api(driver).post(`/api/rides/${ride.id}/start`);
@@ -224,5 +244,87 @@ describe("Başlat / bitir / iptal", () => {
     assert.equal(res.body.affectedBookings, 2);
     const statuses = (await api(p1).get("/api/bookings/mine")).body.bookings.map((b) => b.status);
     assert.deepEqual(statuses, ["ride_cancelled"]);
+  });
+});
+
+describe("Başlatılmayan ilan (kalkıştan 10 dk sonra)", () => {
+  // API geçmiş tarihli ilan kabul etmediği için kalkış saatini veritabanında geriye alıyoruz.
+  const moveDeparture = (rideId, minutesAgo) =>
+    pool.query("UPDATE rides SET departure_time = now() - make_interval(mins => $2) WHERE id = $1", [rideId, minutesAgo]);
+
+  it("otomatik iptal edilir, istekler düşer, sürücüye 0 yıldız ceza yazılır", async () => {
+    const { driver, passenger, ride, booking } = await confirmedTrip();
+    const waiting = await createUser();
+    const pending = await requestSeat(waiting, ride);
+    await moveDeparture(ride.id, 11);
+
+    await sweepUnstartedRides();
+
+    const after = await getRide(ride.id);
+    assert.equal(after.status, "cancelled");
+    assert.ok(after.cancelled_at);
+    const statuses = await pool.query("SELECT id, status FROM bookings WHERE ride_id = $1", [ride.id]);
+    for (const row of statuses.rows) assert.equal(row.status, "ride_cancelled", row.id);
+    assert.ok([booking.id, pending.id].every((id) => statuses.rows.some((r) => r.id === id)));
+
+    const penalty = await pool.query("SELECT * FROM reviews WHERE ride_id = $1 AND target_id = $2", [ride.id, driver.id]);
+    assert.equal(penalty.rowCount, 1);
+    assert.equal(penalty.rows[0].rating_score, 0);
+    assert.equal(penalty.rows[0].is_penalty, true);
+    assert.equal(penalty.rows[0].author_id, null);
+
+    const log = await pool.query("SELECT 1 FROM audit_logs WHERE action_type = 'ride.auto_cancelled' AND details->>'rideId' = $1", [ride.id]);
+    assert.equal(log.rowCount, 1);
+
+    // Yolcu profilde cezayı görür; yazar adı yok, sistem cezası olarak işaretli.
+    const profile = await api(passenger).get(`/api/users/${driver.id}`);
+    assert.equal(profile.status, 200);
+    const shown = profile.body.user.recent_reviews.find((r) => r.is_penalty);
+    assert.ok(shown, "ceza profilde görünmeli");
+    assert.equal(shown.rating_score, 0);
+    assert.equal(shown.author_name, null);
+
+    // İkinci tur aynı ilana ikinci ceza yazmaz.
+    await sweepUnstartedRides();
+    const again = await pool.query("SELECT count(*)::int AS n FROM reviews WHERE ride_id = $1 AND is_penalty", [ride.id]);
+    assert.equal(again.rows[0].n, 1);
+  });
+
+  it("ceza sürücünün ortalama puanını düşürür (5 ve 0 → 2.5)", async () => {
+    const { driver, passenger, ride } = await confirmedTrip();
+    await api(driver).post(`/api/rides/${ride.id}/start`);
+    await api(driver).post(`/api/rides/${ride.id}/finish`);
+    assert.equal((await api(passenger).post("/api/reviews").send({ rideId: ride.id, targetId: driver.id, rating: 5 })).status, 201);
+
+    const missed = await createRide(driver, {}, 5);
+    await moveDeparture(missed.id, 11);
+    await sweepUnstartedRides();
+
+    const user = await pool.query("SELECT avg_rating FROM users WHERE id = $1", [driver.id]);
+    assert.equal(Number(user.rows[0].avg_rating), 2.5);
+  });
+
+  it("kalkıştan 10 dakika geçmemişse ya da yolculuk başlamışsa dokunulmaz", async () => {
+    const driver = await createUser();
+    const stillOk = await createRide(driver, {}, 5);
+    await moveDeparture(stillOk.id, 5);
+    const { driver: d2, ride: started } = await confirmedTrip();
+    await api(d2).post(`/api/rides/${started.id}/start`);
+    await moveDeparture(started.id, 30);
+
+    await sweepUnstartedRides();
+
+    assert.equal((await getRide(stillOk.id)).status, "active");
+    assert.equal((await getRide(started.id)).status, "in_progress");
+    const penalties = await pool.query("SELECT 1 FROM reviews WHERE target_id IN ($1, $2) AND is_penalty", [driver.id, d2.id]);
+    assert.equal(penalties.rowCount, 0);
+  });
+
+  it("puanlamada 0 yıldız verilemez (0 sadece sistem cezası)", async () => {
+    const { driver, passenger, ride } = await confirmedTrip();
+    await api(driver).post(`/api/rides/${ride.id}/start`);
+    await api(driver).post(`/api/rides/${ride.id}/finish`);
+    const res = await api(passenger).post("/api/reviews").send({ rideId: ride.id, targetId: driver.id, rating: 0 });
+    assert.equal(res.status, 400);
   });
 });
