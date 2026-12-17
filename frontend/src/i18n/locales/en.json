@@ -325,7 +325,20 @@
     "plateVisibility": "Your plate is only shown to passengers you confirm.",
     "photoLocalNote": "Your profile photo is only stored on this device for now.",
     "carModelPlaceholder": "e.g. Fiat Egea",
-    "carColorPlaceholder": "e.g. White"
+    "carColorPlaceholder": "e.g. White",
+    "prefsAs": {
+      "passenger": "As a passenger",
+      "driver": "As a driver"
+    },
+    "prefsPassenger": {
+      "noSmoking": "No smoking, please",
+      "iqosOk": "No cigarettes, IQOS is fine",
+      "music": "I like music",
+      "pets": "Pets are fine with me",
+      "luggage": "I bring luggage"
+    },
+    "noPreferences": "You haven't picked any preferences yet.",
+    "driverPrefsHint": "Ride options are pre-selected from these when you post a ride."
   },
   "date": {
     "today": "Today",
@@ -375,7 +388,12 @@
     "pickupPlaceholder": "e.g. Ümraniye metro exit",
     "noteToDriver": "Note to the driver",
     "notePlaceholder": "e.g. I have a small suitcase",
-    "holdHint": "Your seat is held as soon as you ask; if the driver doesn't answer within 30 minutes, the request drops automatically."
+    "holdHint": "Your seat is held as soon as you ask; if the driver doesn't answer within 30 minutes, the request drops automatically.",
+    "myPrefs": "Your preferences",
+    "myPrefsHint": "The driver will see these with your request.",
+    "editPrefs": "Change",
+    "noPrefs": "You haven't picked passenger preferences yet.",
+    "addPrefs": "Add preferences"
   },
   "rating": {
     "title": "Rate",
@@ -489,7 +507,8 @@
     "noReviews": "No reviews yet.",
     "notFound": "User not found",
     "penalty": "Didn't start the trip: the listing was cancelled automatically 10 minutes after departure.",
-    "penaltyAuthor": "IşıkRide (automatic)"
+    "penaltyAuthor": "IşıkRide (automatic)",
+    "preferences": "Ride preferences"
   },
   "admin": {
     "title": "Admin panel",
@@ -659,7 +678,7 @@
   },
   "rideOptions": {
     "title": "On this trip",
-    "hint": "Tick what passengers should know. Pre-selected from your profile preferences.",
+    "hint": "Mark what passengers should know. Pre-selected from your driver preferences.",
     "groups": {
       "luggage": "Luggage (pick one)",
       "rules": "Car rules",
@@ -673,6 +692,17 @@
     "food_ok": "Food & drinks OK",
     "music": "Music on",
     "chatty": "Chatty ride",
-    "quiet": "Quiet ride"
+    "quiet": "Quiet ride",
+    "editDriverPrefs": "Change my driver preferences"
+  },
+  "onboarding": {
+    "title": "Your ride preferences",
+    "intro": "You may want different things as a passenger and as a driver, so pick each separately. Your fellow riders see them on your profile.",
+    "passengerHint": "Drivers see these when you request a seat.",
+    "driverHint": "Ride options are pre-selected from these when you post a ride.",
+    "save": "Save and continue",
+    "skip": "Skip for now",
+    "later": "You can change them anytime from Profile → Edit.",
+    "saved": "Your preferences were saved"
   }
 }

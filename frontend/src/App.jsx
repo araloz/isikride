@@ -17,6 +17,7 @@ import AdminPage from "./pages/AdminPage.jsx";
 import ChatsPage from "./pages/ChatsPage.jsx";
 import ChatPage from "./pages/ChatPage.jsx";
 import WelcomePage from "./pages/WelcomePage.jsx";
+import OnboardingPreferencesPage from "./pages/OnboardingPreferencesPage.jsx";
 
 export default function App() {
   const { serverUnreachable, retry } = useAuth();
@@ -58,6 +59,14 @@ export default function App() {
           <GuestRoute>
             <RegisterPage />
           </GuestRoute>
+        }
+      />
+      <Route
+        path="/onboarding"
+        element={
+          <ProtectedRoute>
+            <OnboardingPreferencesPage />
+          </ProtectedRoute>
         }
       />
       <Route

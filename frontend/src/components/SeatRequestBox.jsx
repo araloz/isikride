@@ -13,6 +13,7 @@ import ErrorBox from "./ErrorBox.jsx";
 import SeatStepper from "./SeatStepper.jsx";
 import BookingStatusTag from "./BookingStatusTag.jsx";
 import Countdown from "./Countdown.jsx";
+import PreferenceTags from "./PreferenceTags.jsx";
 import { showToast } from "../utils/toast.js";
 
 // Yolcu tarafı: koltuk iste ya da mevcut isteğin durumunu gör / iptal et.
@@ -147,6 +148,23 @@ export default function SeatRequestBox({ ride, myBooking, canRequest, onChange }
           + {t("booking.addDetails")}
         </button>
       )}
+
+      {/* İstekle birlikte sürücü yolcu tercihlerini de görür. */}
+      <div className="booking-prefs">
+        <span className="field-label">🙋 {t("booking.myPrefs")}</span>
+        {user?.preferences?.length > 0 ? (
+          <>
+            <PreferenceTags preferences={user.preferences} role="passenger" />
+            <p className="field-hint">
+              {t("booking.myPrefsHint")} <Link to="/profile">{t("booking.editPrefs")}</Link>
+            </p>
+          </>
+        ) : (
+          <p className="field-hint">
+            {t("booking.noPrefs")} <Link to="/profile">{t("booking.addPrefs")}</Link>
+          </p>
+        )}
+      </div>
 
       <ErrorBox message={error} />
       <Button

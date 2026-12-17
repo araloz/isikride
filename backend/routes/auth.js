@@ -245,7 +245,7 @@ router.post("/login", async (req, res) => {
 router.get("/me", requireAuth, async (req, res) => {
     const result = await pool.query(
         `SELECT id, full_name, student_id, email, email_verified, role, avg_rating, created_at,
-            phone_number, bio, preferences, car_model, car_color, car_plate
+            phone_number, bio, preferences, driver_preferences, car_model, car_color, car_plate
         FROM users WHERE id = $1`,
         [req.user.id]
     );
@@ -259,7 +259,7 @@ router.get("/me", requireAuth, async (req, res) => {
 });
 
 // PATCH /api/auth/me → kendi profilimi güncelle
-// body (hepsi isteğe bağlı): { fullName, phoneNumber, bio, preferences, carModel, carColor, carPlate }
+// body (hepsi isteğe bağlı): { fullName, phoneNumber, bio, preferences, driverPreferences, carModel, carColor, carPlate }
 router.patch("/me", requireAuth, async (req, res) => {
   const result = buildProfileUpdates(req.body);
   if (result.error) {
@@ -277,7 +277,7 @@ router.patch("/me", requireAuth, async (req, res) => {
     `UPDATE users SET ${setClause}
      WHERE id = $1
      RETURNING id, full_name, student_id, email, email_verified, role, avg_rating, created_at,
-               phone_number, bio, preferences, car_model, car_color, car_plate`,
+               phone_number, bio, preferences, driver_preferences, car_model, car_color, car_plate`,
     [req.user.id, ...values],
   );
 

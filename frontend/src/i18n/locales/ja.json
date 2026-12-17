@@ -321,7 +321,20 @@
     "plateVisibility": "ナンバーは承認した乗客にのみ表示されます。",
     "photoLocalNote": "プロフィール写真は今のところこの端末にのみ保存されます。",
     "carModelPlaceholder": "例：Fiat Egea",
-    "carColorPlaceholder": "例：白"
+    "carColorPlaceholder": "例：白",
+    "prefsAs": {
+      "passenger": "同乗者として",
+      "driver": "ドライバーとして"
+    },
+    "prefsPassenger": {
+      "noSmoking": "禁煙でお願いします",
+      "iqosOk": "たばこは不可、IQOSは可",
+      "music": "音楽が好き",
+      "pets": "ペットは気にしない",
+      "luggage": "荷物があります"
+    },
+    "noPreferences": "まだ設定が選ばれていません。",
+    "driverPrefsHint": "ライドを投稿するとき、これに基づいてオプションが事前に選択されます。"
   },
   "date": {
     "today": "今日",
@@ -367,7 +380,12 @@
     "pickupPlaceholder": "例：Ümraniye 地下鉄出口",
     "noteToDriver": "ドライバーへのメモ",
     "notePlaceholder": "例：小さなスーツケースがあります",
-    "holdHint": "リクエストした時点で席は確保されます。30分以内にドライバーが回答しないと自動で取り消されます。"
+    "holdHint": "リクエストした時点で席は確保されます。30分以内にドライバーが回答しないと自動で取り消されます。",
+    "myPrefs": "あなたの好み",
+    "myPrefsHint": "リクエストと一緒にドライバーに表示されます。",
+    "editPrefs": "変更",
+    "noPrefs": "同乗者としての好みがまだありません。",
+    "addPrefs": "好みを追加"
   },
   "rating": {
     "title": "評価する",
@@ -480,7 +498,8 @@
     "noReviews": "まだレビューはありません。",
     "notFound": "ユーザーが見つかりません",
     "penalty": "ライドを開始しませんでした：出発の10分後に募集は自動的に取り消されました。",
-    "penaltyAuthor": "IşıkRide（自動）"
+    "penaltyAuthor": "IşıkRide（自動）",
+    "preferences": "乗車の好み"
   },
   "admin": {
     "title": "管理パネル",
@@ -647,7 +666,7 @@
   },
   "rideOptions": {
     "title": "このライドでは",
-    "hint": "同乗者に知ってほしいことにチェックを入れてください。プロフィールの好みから事前に選択されています。",
+    "hint": "同乗者に知ってほしいことを選んでください。ドライバーとしての好みから事前に選択されています。",
     "groups": {
       "luggage": "荷物（1つ選択）",
       "rules": "車内ルール",
@@ -661,6 +680,17 @@
     "food_ok": "飲食OK",
     "music": "音楽あり",
     "chatty": "おしゃべりOK",
-    "quiet": "静かに過ごしたい"
+    "quiet": "静かに過ごしたい",
+    "editDriverPrefs": "ドライバーとしての好みを変更"
+  },
+  "onboarding": {
+    "title": "乗車の好み",
+    "intro": "同乗者とドライバーで希望が違うこともあるので、別々に選んでください。プロフィールで相手に表示されます。",
+    "passengerHint": "座席をリクエストするとドライバーに表示されます。",
+    "driverHint": "ライドを投稿するとき、これに基づいてオプションが事前に選択されます。",
+    "save": "保存して続ける",
+    "skip": "今はスキップ",
+    "later": "プロフィール → 編集 からいつでも変更できます。",
+    "saved": "好みを保存しました"
   }
 }

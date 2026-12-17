@@ -11,6 +11,7 @@ import Button from "../components/Button.jsx";
 import ErrorBox from "../components/ErrorBox.jsx";
 import KvkkModal from "../components/KvkkModal.jsx";
 import { isUniversityEmail, MIN_PASSWORD_LENGTH } from "../utils/validation.js";
+import { clearOnboarding, startOnboarding } from "../utils/onboarding.js";
 
 // S02 - Kayıt ekranı
 export default function RegisterPage() {
@@ -87,9 +88,16 @@ export default function RegisterPage() {
     setError("");
     setSubmitting(true);
     try {
-      await completeRegistration(pendingEmail, code);
+      // Hesap açılınca önce yolculuk tercihleri ekranı (yolcuyken / sürücüyken).
+      startOnboarding();
+      try {
+        await completeRegistration(pendingEmail, code);
+      } catch (err) {
+        clearOnboarding();
+        throw err;
+      }
       showToast(t("register.success"), "success");
-      navigate("/", { replace: true });
+      navigate("/onboarding", { replace: true });
     } catch (err) {
       const left = err.data?.attemptsLeft;
       setError(

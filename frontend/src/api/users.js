@@ -16,6 +16,7 @@ export async function getUser(id) {
     emailVerified: Boolean(raw.email_verified),
     bio: raw.bio ?? "",
     preferences: fromApiPreferences(raw.preferences),
+    driverPreferences: fromApiPreferences(raw.driver_preferences),
     carModel: raw.car_model ?? "",
     carColor: raw.car_color ?? "",
     reviewCount: Number(raw.review_count ?? 0),

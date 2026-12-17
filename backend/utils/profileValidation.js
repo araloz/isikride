@@ -47,15 +47,17 @@ export function buildProfileUpdates(body) {
     updates.bio = body.bio?.trim() || null;
   }
 
-  if (body.preferences !== undefined) {
-    const prefs = body.preferences;
+  // preferences: yolcuyken, driverPreferences: sürücüyken (aynı seçenek listesi, ayrı seçimler)
+  for (const [field, column] of [["preferences", "preferences"], ["driverPreferences", "driver_preferences"]]) {
+    if (body[field] === undefined) continue;
+    const prefs = body[field];
     if (!Array.isArray(prefs) || prefs.some((p) => !PREFERENCES.includes(p))) {
       return { error: `Geçerli tercihler: ${PREFERENCES.join(", ")}` };
     }
     if (prefs.includes("chatty") && prefs.includes("quiet")) {
       return { error: "\"Sohbet severim\" ve \"Sessiz yolculuk\" aynı anda seçilemez." };
     }
-    updates.preferences = [...new Set(prefs)];
+    updates[column] = [...new Set(prefs)];
   }
 
   if (body.carModel !== undefined) {

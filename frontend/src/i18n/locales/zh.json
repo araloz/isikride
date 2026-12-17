@@ -321,7 +321,20 @@
     "plateVisibility": "车牌仅对你确认的乘客可见。",
     "photoLocalNote": "头像目前只保存在此设备上。",
     "carModelPlaceholder": "例如 Fiat Egea",
-    "carColorPlaceholder": "例如 白色"
+    "carColorPlaceholder": "例如 白色",
+    "prefsAs": {
+      "passenger": "作为乘客",
+      "driver": "作为司机"
+    },
+    "prefsPassenger": {
+      "noSmoking": "请勿吸烟",
+      "iqosOk": "不要香烟，IQOS 可以",
+      "music": "喜欢音乐",
+      "pets": "不介意宠物",
+      "luggage": "我带行李"
+    },
+    "noPreferences": "你还没有选择偏好。",
+    "driverPrefsHint": "发布行程时，会根据这些偏好预先勾选行程选项。"
   },
   "date": {
     "today": "今天",
@@ -367,7 +380,12 @@
     "pickupPlaceholder": "例如 Ümraniye 地铁出口",
     "noteToDriver": "给司机的备注",
     "notePlaceholder": "例如 我有一个小行李箱",
-    "holdHint": "申请后座位立即保留；司机 30 分钟内未回复，申请将自动失效。"
+    "holdHint": "申请后座位立即保留；司机 30 分钟内未回复，申请将自动失效。",
+    "myPrefs": "你的偏好",
+    "myPrefsHint": "司机会随申请一起看到这些。",
+    "editPrefs": "修改",
+    "noPrefs": "你还没有选择乘客偏好。",
+    "addPrefs": "添加偏好"
   },
   "rating": {
     "title": "评分",
@@ -480,7 +498,8 @@
     "noReviews": "暂无评价。",
     "notFound": "未找到用户",
     "penalty": "未开始行程：该行程在出发 10 分钟后被自动取消。",
-    "penaltyAuthor": "IşıkRide（自动）"
+    "penaltyAuthor": "IşıkRide（自动）",
+    "preferences": "出行偏好"
   },
   "admin": {
     "title": "管理后台",
@@ -647,7 +666,7 @@
   },
   "rideOptions": {
     "title": "本次行程",
-    "hint": "勾选乘客需要了解的事项。已根据你的个人偏好预先选择。",
+    "hint": "勾选乘客需要了解的事项。已根据你的司机偏好预先勾选。",
     "groups": {
       "luggage": "行李（单选）",
       "rules": "车内规则",
@@ -661,6 +680,17 @@
     "food_ok": "可以吃喝",
     "music": "播放音乐",
     "chatty": "愿意聊天",
-    "quiet": "安静出行"
+    "quiet": "安静出行",
+    "editDriverPrefs": "修改我的司机偏好"
+  },
+  "onboarding": {
+    "title": "你的出行偏好",
+    "intro": "作为乘客和作为司机，你的需求可能不同，请分别选择。同行者会在你的个人资料中看到。",
+    "passengerHint": "你申请座位时司机会看到这些。",
+    "driverHint": "发布行程时，会根据这些偏好预先勾选行程选项。",
+    "save": "保存并继续",
+    "skip": "暂时跳过",
+    "later": "你可以随时在 个人资料 → 编辑 中修改。",
+    "saved": "偏好已保存"
   }
 }

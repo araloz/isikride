@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { respondToBooking } from "../api/bookings.js";
 import BookingStatusTag from "./BookingStatusTag.jsx";
 import Countdown from "./Countdown.jsx";
+import PreferenceTags from "./PreferenceTags.jsx";
 import ErrorBox from "./ErrorBox.jsx";
 import { showToast } from "../utils/toast.js";
 import { formatRating, getInitials } from "../utils/format.js";
@@ -86,6 +87,11 @@ export default function RideRequestsList({ bookings, canRespond = true, onChange
                   {booking.pickupPoint && ` · 📍 ${booking.pickupPoint}`}
                 </p>
                 {booking.notes && <p className="request-note">“{booking.notes}”</p>}
+                {booking.passengerPreferences.length > 0 && (
+                  <div className="request-prefs">
+                    <PreferenceTags preferences={booking.passengerPreferences} role="passenger" />
+                  </div>
+                )}
                 {["pending", "confirmed"].includes(booking.status) && (
                   <Link to={`/chats/${booking.id}`} className="chat-link">✉ {t("chat.message")}</Link>
                 )}

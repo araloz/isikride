@@ -323,7 +323,20 @@
     "plateVisibility": "Ta plaque n'est visible que par les passagers confirmés.",
     "photoLocalNote": "Ta photo de profil n'est enregistrée que sur cet appareil pour l'instant.",
     "carModelPlaceholder": "ex. Fiat Egea",
-    "carColorPlaceholder": "ex. Blanc"
+    "carColorPlaceholder": "ex. Blanc",
+    "prefsAs": {
+      "passenger": "En tant que passager",
+      "driver": "En tant que conducteur"
+    },
+    "prefsPassenger": {
+      "noSmoking": "Pas de cigarette, s'il te plaît",
+      "iqosOk": "Pas de cigarette, l'IQOS ça va",
+      "music": "J'aime la musique",
+      "pets": "Les animaux ne me dérangent pas",
+      "luggage": "J'ai des bagages"
+    },
+    "noPreferences": "Tu n'as encore choisi aucune préférence.",
+    "driverPrefsHint": "Les options du trajet sont présélectionnées d'après celles-ci quand tu publies un trajet."
   },
   "date": {
     "today": "Aujourd'hui",
@@ -369,7 +382,12 @@
     "pickupPlaceholder": "ex. sortie du métro Ümraniye",
     "noteToDriver": "Note au conducteur",
     "notePlaceholder": "ex. J'ai une petite valise",
-    "holdHint": "La place est réservée dès ta demande ; sans réponse du conducteur sous 30 minutes, la demande tombe."
+    "holdHint": "La place est réservée dès ta demande ; sans réponse du conducteur sous 30 minutes, la demande tombe.",
+    "myPrefs": "Tes préférences",
+    "myPrefsHint": "Le conducteur les verra avec ta demande.",
+    "editPrefs": "Modifier",
+    "noPrefs": "Tu n'as pas encore choisi de préférences passager.",
+    "addPrefs": "Ajouter des préférences"
   },
   "rating": {
     "title": "Noter",
@@ -482,7 +500,8 @@
     "noReviews": "Pas encore d'avis.",
     "notFound": "Utilisateur introuvable",
     "penalty": "N'a pas démarré le trajet : l'annonce a été annulée automatiquement 10 minutes après le départ.",
-    "penaltyAuthor": "IşıkRide (automatique)"
+    "penaltyAuthor": "IşıkRide (automatique)",
+    "preferences": "Préférences de trajet"
   },
   "admin": {
     "title": "Administration",
@@ -649,7 +668,7 @@
   },
   "rideOptions": {
     "title": "Pour ce trajet",
-    "hint": "Coche ce que les passagers doivent savoir. Présélectionné selon les préférences de ton profil.",
+    "hint": "Indique ce que les passagers doivent savoir. Présélectionné d'après tes préférences de conducteur.",
     "groups": {
       "luggage": "Bagages (un seul choix)",
       "rules": "Règles du véhicule",
@@ -663,6 +682,17 @@
     "food_ok": "Nourriture et boissons OK",
     "music": "Musique",
     "chatty": "Trajet bavard",
-    "quiet": "Trajet calme"
+    "quiet": "Trajet calme",
+    "editDriverPrefs": "Modifier mes préférences de conducteur"
+  },
+  "onboarding": {
+    "title": "Tes préférences de trajet",
+    "intro": "Passager ou conducteur, tes envies peuvent différer : choisis-les séparément. Tes compagnons de route les voient sur ton profil.",
+    "passengerHint": "Les conducteurs les voient quand tu demandes une place.",
+    "driverHint": "Les options du trajet sont présélectionnées d'après celles-ci quand tu publies un trajet.",
+    "save": "Enregistrer et continuer",
+    "skip": "Passer pour l'instant",
+    "later": "Tu peux les modifier à tout moment dans Profil → Modifier.",
+    "saved": "Tes préférences ont été enregistrées"
   }
 }

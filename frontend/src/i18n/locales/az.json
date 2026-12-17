@@ -321,7 +321,20 @@
     "plateVisibility": "Nömrən yalnız təsdiqlədiyin sərnişinlərə görünür.",
     "photoLocalNote": "Profil şəkli hələlik yalnız bu cihazda saxlanılır.",
     "carModelPlaceholder": "Məs. Fiat Egea",
-    "carColorPlaceholder": "Məs. Ağ"
+    "carColorPlaceholder": "Məs. Ağ",
+    "prefsAs": {
+      "passenger": "Sərnişin kimi",
+      "driver": "Sürücü kimi"
+    },
+    "prefsPassenger": {
+      "noSmoking": "Siqaret çəkilməsin",
+      "iqosOk": "Siqaret olmasın, IQOS olar",
+      "music": "Musiqi olsun",
+      "pets": "Ev heyvanı problem deyil",
+      "luggage": "Yanımda baqaj olur"
+    },
+    "noPreferences": "Hələ seçim etməmisən.",
+    "driverPrefsHint": "Elan verərkən səfər seçimləri bunlara görə əvvəlcədən işarələnir."
   },
   "date": {
     "today": "Bu gün",
@@ -367,7 +380,12 @@
     "pickupPlaceholder": "məs. Ümraniye metro çıxışı",
     "noteToDriver": "Sürücüyə qeyd",
     "notePlaceholder": "məs. Kiçik çamadanım var",
-    "holdHint": "Yer istədiyin anda ayrılır; sürücü 30 dəqiqə ərzində cavab verməsə, istək ləğv olunur."
+    "holdHint": "Yer istədiyin anda ayrılır; sürücü 30 dəqiqə ərzində cavab verməsə, istək ləğv olunur.",
+    "myPrefs": "Seçimlərin",
+    "myPrefsHint": "Sürücü bunları istəyinlə birlikdə görəcək.",
+    "editPrefs": "Dəyiş",
+    "noPrefs": "Hələ sərnişin seçimi etməmisən.",
+    "addPrefs": "Seçim əlavə et"
   },
   "rating": {
     "title": "Qiymət ver",
@@ -480,7 +498,8 @@
     "noReviews": "Hələ rəy yoxdur.",
     "notFound": "İstifadəçi tapılmadı",
     "penalty": "Səfəri başlatmadı: elan yola düşmədən 10 dəqiqə sonra avtomatik ləğv edildi.",
-    "penaltyAuthor": "IşıkRide (avtomatik)"
+    "penaltyAuthor": "IşıkRide (avtomatik)",
+    "preferences": "Səfər seçimləri"
   },
   "admin": {
     "title": "Admin paneli",
@@ -647,7 +666,7 @@
   },
   "rideOptions": {
     "title": "Bu səfərdə",
-    "hint": "Sərnişinlərin bilməli olduqlarını işarələ. Profildəki seçimlərinə görə əvvəlcədən seçilib.",
+    "hint": "Sərnişinlərin bilməli olduqlarını işarələ. Sürücü seçimlərinə görə əvvəlcədən seçilib.",
     "groups": {
       "luggage": "Əşya (birini seç)",
       "rules": "Avtomobil qaydaları",
@@ -661,6 +680,17 @@
     "food_ok": "Yemək-içmək olar",
     "music": "Musiqi açıq",
     "chatty": "Söhbətli səfər",
-    "quiet": "Sakit səfər"
+    "quiet": "Sakit səfər",
+    "editDriverPrefs": "Sürücü seçimlərimi dəyiş"
+  },
+  "onboarding": {
+    "title": "Səfər seçimlərin",
+    "intro": "Sərnişin və sürücü kimi fərqli şeylər istəyə bilərsən; ikisini ayrıca seç. Yol yoldaşların profilində görür.",
+    "passengerHint": "Yer istəyəndə sürücü bunları görür.",
+    "driverHint": "Elan verərkən səfər seçimləri bunlara görə əvvəlcədən işarələnir.",
+    "save": "Yadda saxla və davam et",
+    "skip": "İndilik keç",
+    "later": "İstənilən vaxt Profil → Redaktə bölməsindən dəyişə bilərsən.",
+    "saved": "Seçimlərin yadda saxlanıldı"
   }
 }

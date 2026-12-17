@@ -323,7 +323,20 @@
     "plateVisibility": "Tu matrícula solo la ven los pasajeros que confirmes.",
     "photoLocalNote": "Tu foto de perfil por ahora solo se guarda en este dispositivo.",
     "carModelPlaceholder": "p. ej. Fiat Egea",
-    "carColorPlaceholder": "p. ej. Blanco"
+    "carColorPlaceholder": "p. ej. Blanco",
+    "prefsAs": {
+      "passenger": "Como pasajero",
+      "driver": "Como conductor"
+    },
+    "prefsPassenger": {
+      "noSmoking": "Que no se fume, por favor",
+      "iqosOk": "Sin cigarrillos, IQOS sí",
+      "music": "Me gusta la música",
+      "pets": "Las mascotas no me molestan",
+      "luggage": "Llevo equipaje"
+    },
+    "noPreferences": "Aún no has elegido preferencias.",
+    "driverPrefsHint": "Al publicar un viaje, las opciones se preseleccionan según estas."
   },
   "date": {
     "today": "Hoy",
@@ -369,7 +382,12 @@
     "pickupPlaceholder": "p. ej. salida del metro Ümraniye",
     "noteToDriver": "Nota para el conductor",
     "notePlaceholder": "p. ej. Llevo una maleta pequeña",
-    "holdHint": "La plaza se reserva al pedirla; si el conductor no responde en 30 minutos, la solicitud caduca."
+    "holdHint": "La plaza se reserva al pedirla; si el conductor no responde en 30 minutos, la solicitud caduca.",
+    "myPrefs": "Tus preferencias",
+    "myPrefsHint": "El conductor las verá junto con tu solicitud.",
+    "editPrefs": "Cambiar",
+    "noPrefs": "Aún no has elegido preferencias de pasajero.",
+    "addPrefs": "Añadir preferencias"
   },
   "rating": {
     "title": "Valorar",
@@ -482,7 +500,8 @@
     "noReviews": "Aún no hay opiniones.",
     "notFound": "Usuario no encontrado",
     "penalty": "No inició el viaje: el anuncio se canceló automáticamente 10 minutos después de la salida.",
-    "penaltyAuthor": "IşıkRide (automático)"
+    "penaltyAuthor": "IşıkRide (automático)",
+    "preferences": "Preferencias de viaje"
   },
   "admin": {
     "title": "Panel de administración",
@@ -649,7 +668,7 @@
   },
   "rideOptions": {
     "title": "En este viaje",
-    "hint": "Marca lo que los pasajeros deben saber. Preseleccionado según las preferencias de tu perfil.",
+    "hint": "Marca lo que los pasajeros deben saber. Preseleccionado según tus preferencias de conductor.",
     "groups": {
       "luggage": "Equipaje (elige uno)",
       "rules": "Normas del coche",
@@ -663,6 +682,17 @@
     "food_ok": "Se puede comer y beber",
     "music": "Música",
     "chatty": "Viaje con charla",
-    "quiet": "Viaje tranquilo"
+    "quiet": "Viaje tranquilo",
+    "editDriverPrefs": "Cambiar mis preferencias de conductor"
+  },
+  "onboarding": {
+    "title": "Tus preferencias de viaje",
+    "intro": "Como pasajero y como conductor puedes querer cosas distintas; elige cada una por separado. Tus compañeros las ven en tu perfil.",
+    "passengerHint": "Los conductores las ven cuando pides una plaza.",
+    "driverHint": "Al publicar un viaje, las opciones se preseleccionan según estas.",
+    "save": "Guardar y continuar",
+    "skip": "Omitir por ahora",
+    "later": "Puedes cambiarlas cuando quieras en Perfil → Editar.",
+    "saved": "Tus preferencias se guardaron"
   }
 }

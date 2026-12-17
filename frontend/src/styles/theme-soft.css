@@ -614,6 +614,60 @@ form[role="search"] .btn {
   gap: 6px;
 }
 
+/* ---- Yolcuyken / sürücüyken tercihler ---- */
+.role-prefs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.role-prefs-title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.booking-prefs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.request-prefs {
+  margin-top: 6px;
+}
+
+.request-prefs .tag {
+  font-size: 0.72rem;
+}
+
+.onboarding-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 520px;
+  margin: 24px auto;
+}
+
+.onboarding-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.onboarding-section .profile-subtitle {
+  margin: 0 0 4px;
+}
+
+.onboarding-section .field-hint {
+  margin: 0 0 8px;
+}
+
+.onboarding-skip {
+  align-self: center;
+}
+
 /* ---- Yolculuk seçenekleri (ilan ver / arama / ilan detayı / kart) ---- */
 .ride-option-groups {
   display: flex;

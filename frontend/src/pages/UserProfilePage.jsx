@@ -7,7 +7,7 @@ import BackButton from "../components/BackButton.jsx";
 import BottomNav from "../components/BottomNav.jsx";
 import ErrorBox from "../components/ErrorBox.jsx";
 import LoadingScreen from "../components/LoadingScreen.jsx";
-import PreferenceTags from "../components/PreferenceTags.jsx";
+import RolePreferences from "../components/RolePreferences.jsx";
 import ReportForm from "../components/ReportForm.jsx";
 import ReviewList from "../components/ReviewList.jsx";
 import { formatDate, getInitials } from "../utils/format.js";
@@ -87,8 +87,14 @@ export default function UserProfilePage() {
           <p className={person.bio ? "profile-bio" : "muted-text"}>
             {person.bio || t("publicProfile.noAbout")}
           </p>
-          <PreferenceTags preferences={person.preferences} />
         </section>
+
+        {(person.preferences.length > 0 || person.driverPreferences.length > 0) && (
+          <section className="profile-section">
+            <h2 className="profile-section-title">{t("publicProfile.preferences")}</h2>
+            <RolePreferences passenger={person.preferences} driver={person.driverPreferences} />
+          </section>
+        )}
 
         {car && (
           <section className="profile-section">

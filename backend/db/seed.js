@@ -61,12 +61,13 @@ try {
   async function user(key, fullName, extra = {}) {
     const result = await client.query(
       `INSERT INTO users (full_name, student_id, email, password_hash, email_verified, role,
-                          bio, preferences, car_model, car_color, car_plate, created_at)
-       VALUES ($1, $2, $3, $4, true, $5, $6, $7, $8, $9, $10, now() - make_interval(days => $11))
+                          bio, preferences, driver_preferences, car_model, car_color, car_plate, created_at)
+       VALUES ($1, $2, $3, $4, true, $5, $6, $7, $8, $9, $10, $11, now() - make_interval(days => $12))
        RETURNING id, full_name`,
       [
         fullName, extra.studentId, `demo.${key}@isik.edu.tr`, hash, extra.role || "student",
-        extra.bio || null, extra.preferences || [], extra.car?.[0] || null, extra.car?.[1] || null,
+        extra.bio || null, extra.preferences || [], extra.driverPreferences || [],
+        extra.car?.[0] || null, extra.car?.[1] || null,
         extra.car?.[2] || null, extra.daysAgo ?? 30,
       ],
     );
@@ -75,15 +76,18 @@ try {
 
   const admin = await user("admin", "Demo Yönetici", { studentId: "DEMO0000", role: "admin" });
   const ahmet = await user("ahmet", "Ahmet Yılmaz", {
-    studentId: "DEMO2101", car: ["Fiat Egea", "Beyaz", "34 IRK 101"], preferences: ["no_smoking", "music"],
+    studentId: "DEMO2101", car: ["Fiat Egea", "Beyaz", "34 IRK 101"],
+    preferences: ["music", "chatty"], driverPreferences: ["no_smoking", "music", "luggage"],
     bio: "Bilgisayar Mühendisliği 4. sınıf. Her gün Kadıköy'den Şile'ye gidiyorum.",
   });
   const zeynep = await user("zeynep", "Zeynep Kaya", {
-    studentId: "DEMO2102", car: ["Renault Clio", "Kırmızı", "34 IRK 202"], preferences: ["quiet", "no_smoking"],
+    studentId: "DEMO2102", car: ["Renault Clio", "Kırmızı", "34 IRK 202"],
+    preferences: ["quiet"], driverPreferences: ["quiet", "no_smoking"],
     bio: "Maslak kampüsündeyim, akşamları Taksim tarafına dönüyorum.",
   });
   const mert = await user("mert", "Mert Demir", {
-    studentId: "DEMO2103", car: ["Toyota Corolla", "Gri", "34 IRK 303"], preferences: ["chatty", "pets_ok", "luggage"],
+    studentId: "DEMO2103", car: ["Toyota Corolla", "Gri", "34 IRK 303"],
+    preferences: ["chatty", "pets_ok"], driverPreferences: ["chatty", "pets_ok", "luggage"],
   });
   const elif = await user("elif", "Elif Şahin", { studentId: "DEMO2201", preferences: ["no_smoking"], bio: "Psikoloji 2. sınıf." });
   const can = await user("can", "Can Öztürk", { studentId: "DEMO2202", preferences: ["music", "chatty"] });

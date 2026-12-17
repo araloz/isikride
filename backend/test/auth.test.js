@@ -2,7 +2,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
-import { api, createUser, lastMailTo, pool, PASSWORD } from "./helpers.js";
+import { api, createRide, createUser, lastMailTo, pool, PASSWORD, requestSeat } from "./helpers.js";
 
 let n = 0;
 const newEmail = (domain = "isik.edu.tr") => `kayit${Date.now().toString(36)}${++n}@${domain}`;
@@ -200,5 +200,43 @@ describe("Şifre sıfırlama", () => {
 
     const again = await api().post("/api/auth/reset-password").send({ token, newPassword: "baska-sifre-123" });
     assert.equal(again.status, 400);
+  });
+});
+
+describe("Yolcuyken / sürücüyken tercihler", () => {
+  it("iki liste ayrı kaydedilir; profilde ve gelen istekte görünür", async () => {
+    const driver = await createUser();
+    const passenger = await createUser();
+
+    const saved = await api(passenger).patch("/api/auth/me")
+      .send({ preferences: ["quiet", "luggage"], driverPreferences: ["no_smoking", "music"] });
+    assert.equal(saved.status, 200);
+    assert.deepEqual(saved.body.user.preferences, ["quiet", "luggage"]);
+    assert.deepEqual(saved.body.user.driver_preferences, ["no_smoking", "music"]);
+
+    // Sadece birini değiştirmek diğerine dokunmaz.
+    await api(passenger).patch("/api/auth/me").send({ driverPreferences: [] });
+    const me = await api(passenger).get("/api/auth/me");
+    assert.deepEqual(me.body.user.preferences, ["quiet", "luggage"]);
+    assert.deepEqual(me.body.user.driver_preferences, []);
+
+    // Herkese açık profilde ikisi de var.
+    const pub = await api(driver).get(`/api/users/${passenger.id}`);
+    assert.deepEqual(pub.body.user.preferences, ["quiet", "luggage"]);
+    assert.deepEqual(pub.body.user.driver_preferences, []);
+
+    // Sürücü, gelen istekte yolcunun YOLCU tercihlerini görür.
+    const ride = await createRide(driver);
+    await requestSeat(passenger, ride);
+    const mine = await api(driver).get("/api/rides/mine");
+    const booking = mine.body.rides.find((r) => r.id === ride.id).bookings[0];
+    assert.deepEqual(booking.passenger_preferences, ["quiet", "luggage"]);
+  });
+
+  it("geçersiz ya da çelişen sürücü tercihi reddedilir", async () => {
+    const user = await createUser();
+    assert.equal((await api(user).patch("/api/auth/me").send({ driverPreferences: ["uçan_araba"] })).status, 400);
+    assert.equal((await api(user).patch("/api/auth/me").send({ driverPreferences: ["chatty", "quiet"] })).status, 400);
+    assert.equal((await api(user).patch("/api/auth/me").send({ driverPreferences: "music" })).status, 400);
   });
 });

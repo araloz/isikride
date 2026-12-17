@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { showToast } from "../utils/toast.js";
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { createRide, previewRoute } from "../api/rides.js";
 import { resendVerification, updateMe } from "../api/auth.js";
 import { isValidPlate } from "../utils/validation.js";
@@ -59,8 +59,8 @@ export default function PostRidePage() {
   const [time, setTime] = useState("");
   const [seats, setSeats] = useState(DEFAULT_SEATS);
   const [notes, setNotes] = useState("");
-  // Yolculuk seçenekleri (bagaj, sigara, müzik...): profildeki tercihlerle önceden işaretli gelir.
-  const [rideOptions, setRideOptions] = useState(() => rideOptionsFromProfile(user.preferences));
+  // Yolculuk seçenekleri (bagaj, sigara, müzik...): profildeki SÜRÜCÜ tercihleriyle önceden işaretli gelir.
+  const [rideOptions, setRideOptions] = useState(() => rideOptionsFromProfile(user.driverPreferences));
   // Araç bilgileri profilden gelir; burada değiştirilirse ilanla birlikte profile de kaydedilir
   // (ilan detayında sürücünün aracı profilden gösterilir).
   const [carModel, setCarModel] = useState(user.carModel || "");
@@ -320,7 +320,9 @@ export default function PostRidePage() {
 
         <div className="field">
           <span className="field-label">{t("rideOptions.title")}</span>
-          <p className="field-hint">{t("rideOptions.hint")}</p>
+          <p className="field-hint">
+            {t("rideOptions.hint")} <Link to="/profile">{t("rideOptions.editDriverPrefs")}</Link>
+          </p>
           <RideOptionPicker selected={rideOptions} onChange={setRideOptions} />
         </div>
 

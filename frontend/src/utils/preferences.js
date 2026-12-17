@@ -28,6 +28,26 @@ export const PREFERENCE_ICONS = {
 // Backend: "Sohbet severim" ve "Sessiz yolculuk" aynı anda seçilemez.
 export const EXCLUSIVE_PREFERENCES = { chatty: "quiet", quiet: "chatty" };
 
+// Bir tercihi aç/kapat; "Sohbet severim" seçilince "Sessiz yolculuk" kalkar (ve tersi).
+export function togglePreference(list, key) {
+  const has = list.includes(key);
+  let next = has ? list.filter((k) => k !== key) : [...list, key];
+  if (!has && EXCLUSIVE_PREFERENCES[key]) next = next.filter((k) => k !== EXCLUSIVE_PREFERENCES[key]);
+  return next;
+}
+
+// Bazı tercihler yolcu için farklı okunur ("Bagaj yeri var" → "Yanımda bagaj olur").
+// role: "passenger" | "driver". Yolcuya özel çeviri yoksa ortak çeviri kullanılır.
+export function preferenceLabel(t, key, role) {
+  const common = t(`profile.prefs.${key}`);
+  return role === "passenger" ? t(`profile.prefsPassenger.${key}`, { defaultValue: common }) : common;
+}
+
+// Sabit sıralama (seçim sırası değil): ekranda hep aynı düzende görünsün.
+export function sortPreferences(list) {
+  return PREFERENCE_KEYS.filter((key) => (list || []).includes(key));
+}
+
 export function fromApiPreferences(list) {
   return (list || []).map((key) => FROM_API[key]).filter(Boolean);
 }

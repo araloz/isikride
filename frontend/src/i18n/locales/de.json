@@ -323,7 +323,20 @@
     "plateVisibility": "Dein Kennzeichen sehen nur bestätigte Mitfahrer.",
     "photoLocalNote": "Dein Profilfoto wird vorerst nur auf diesem Gerät gespeichert.",
     "carModelPlaceholder": "z. B. Fiat Egea",
-    "carColorPlaceholder": "z. B. Weiß"
+    "carColorPlaceholder": "z. B. Weiß",
+    "prefsAs": {
+      "passenger": "Als Mitfahrer",
+      "driver": "Als Fahrer"
+    },
+    "prefsPassenger": {
+      "noSmoking": "Bitte nicht rauchen",
+      "iqosOk": "Keine Zigaretten, IQOS ist okay",
+      "music": "Ich mag Musik",
+      "pets": "Haustiere sind okay",
+      "luggage": "Ich habe Gepäck dabei"
+    },
+    "noPreferences": "Du hast noch keine Präferenzen gewählt.",
+    "driverPrefsHint": "Beim Erstellen einer Fahrt werden die Fahrtoptionen danach vorausgewählt."
   },
   "date": {
     "today": "Heute",
@@ -369,7 +382,12 @@
     "pickupPlaceholder": "z. B. Ausgang Metro Ümraniye",
     "noteToDriver": "Notiz an den Fahrer",
     "notePlaceholder": "z. B. Ich habe einen kleinen Koffer",
-    "holdHint": "Der Platz wird sofort reserviert; antwortet der Fahrer nicht innerhalb von 30 Minuten, verfällt die Anfrage."
+    "holdHint": "Der Platz wird sofort reserviert; antwortet der Fahrer nicht innerhalb von 30 Minuten, verfällt die Anfrage.",
+    "myPrefs": "Deine Präferenzen",
+    "myPrefsHint": "Der Fahrer sieht sie zusammen mit deiner Anfrage.",
+    "editPrefs": "Ändern",
+    "noPrefs": "Du hast noch keine Mitfahrer-Präferenzen gewählt.",
+    "addPrefs": "Präferenzen hinzufügen"
   },
   "rating": {
     "title": "Bewerten",
@@ -482,7 +500,8 @@
     "noReviews": "Noch keine Bewertungen.",
     "notFound": "Nutzer nicht gefunden",
     "penalty": "Fahrt nicht gestartet: Das Angebot wurde 10 Minuten nach Abfahrt automatisch storniert.",
-    "penaltyAuthor": "IşıkRide (automatisch)"
+    "penaltyAuthor": "IşıkRide (automatisch)",
+    "preferences": "Fahrpräferenzen"
   },
   "admin": {
     "title": "Admin-Bereich",
@@ -649,7 +668,7 @@
   },
   "rideOptions": {
     "title": "Auf dieser Fahrt",
-    "hint": "Markiere, was Mitfahrende wissen sollten. Vorausgewählt nach deinen Profil-Vorlieben.",
+    "hint": "Markiere, was Mitfahrende wissen sollten. Nach deinen Fahrer-Präferenzen vorausgewählt.",
     "groups": {
       "luggage": "Gepäck (eins wählen)",
       "rules": "Regeln im Auto",
@@ -663,6 +682,17 @@
     "food_ok": "Essen & Trinken ok",
     "music": "Musik an",
     "chatty": "Gesprächige Fahrt",
-    "quiet": "Ruhige Fahrt"
+    "quiet": "Ruhige Fahrt",
+    "editDriverPrefs": "Meine Fahrer-Präferenzen ändern"
+  },
+  "onboarding": {
+    "title": "Deine Fahrpräferenzen",
+    "intro": "Als Mitfahrer und als Fahrer willst du vielleicht Unterschiedliches – wähle beides getrennt. Mitfahrende sehen es in deinem Profil.",
+    "passengerHint": "Fahrer sehen das, wenn du einen Platz anfragst.",
+    "driverHint": "Beim Erstellen einer Fahrt werden die Fahrtoptionen danach vorausgewählt.",
+    "save": "Speichern und weiter",
+    "skip": "Jetzt überspringen",
+    "later": "Du kannst sie jederzeit unter Profil → Bearbeiten ändern.",
+    "saved": "Deine Präferenzen wurden gespeichert"
   }
 }

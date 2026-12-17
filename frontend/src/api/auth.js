@@ -18,7 +18,9 @@ export function normalizeUser(raw) {
     createdAt: raw.created_at ?? raw.createdAt ?? null,
     phoneNumber: raw.phone_number ?? "",
     bio: raw.bio ?? "",
+    // Yolcuyken / sürücüyken ayrı tercihler
     preferences: fromApiPreferences(raw.preferences),
+    driverPreferences: fromApiPreferences(raw.driver_preferences),
     carModel: raw.car_model ?? "",
     carColor: raw.car_color ?? "",
     carPlate: raw.car_plate ?? ""
@@ -62,11 +64,11 @@ export async function getMe() {
 }
 
 // Sadece gönderilen alanlar değişir; boş metin → null (alanı temizler).
-// changes: { fullName?, phoneNumber?, bio?, preferences?, carModel?, carColor?, carPlate? }
+// changes: { fullName?, phoneNumber?, bio?, preferences?, driverPreferences?, carModel?, carColor?, carPlate? }
 export async function updateMe(changes) {
   const body = {};
   for (const [key, value] of Object.entries(changes)) {
-    if (key === "preferences") body.preferences = toApiPreferences(value);
+    if (key === "preferences" || key === "driverPreferences") body[key] = toApiPreferences(value);
     else if (key === "fullName") body.fullName = value.trim();
     else body[key] = typeof value === "string" && value.trim() === "" ? null : value;
   }

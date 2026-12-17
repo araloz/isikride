@@ -321,7 +321,20 @@
     "plateVisibility": "Plakan sadece onayladığın yolculara görünür.",
     "photoLocalNote": "Profil fotoğrafı şimdilik sadece bu cihazda saklanıyor.",
     "carModelPlaceholder": "Ör. Fiat Egea",
-    "carColorPlaceholder": "Ör. Beyaz"
+    "carColorPlaceholder": "Ör. Beyaz",
+    "prefsAs": {
+      "passenger": "Yolcuyken",
+      "driver": "Sürücüyken"
+    },
+    "prefsPassenger": {
+      "noSmoking": "Sigara içilmesin",
+      "iqosOk": "Sigara olmasın, IQOS olur",
+      "music": "Müzik olsun",
+      "pets": "Evcil hayvan sorun değil",
+      "luggage": "Yanımda bagaj olur"
+    },
+    "noPreferences": "Henüz tercih seçmedin.",
+    "driverPrefsHint": "İlan verirken yolculuk seçenekleri bunlara göre önceden işaretlenir."
   },
   "date": {
     "today": "Bugün",
@@ -367,7 +380,12 @@
     "pickupPlaceholder": "ör. Ümraniye Metro çıkışı",
     "noteToDriver": "Sürücüye not",
     "notePlaceholder": "ör. Küçük bir valizim var",
-    "holdHint": "Koltuk sen isteyince ayrılır; sürücü 30 dakika içinde yanıt vermezse istek kendiliğinden düşer."
+    "holdHint": "Koltuk sen isteyince ayrılır; sürücü 30 dakika içinde yanıt vermezse istek kendiliğinden düşer.",
+    "myPrefs": "Tercihlerin",
+    "myPrefsHint": "Sürücü isteğinle birlikte bunları görecek.",
+    "editPrefs": "Değiştir",
+    "noPrefs": "Henüz yolcu tercihi seçmedin.",
+    "addPrefs": "Tercih ekle"
   },
   "rating": {
     "title": "Puan ver",
@@ -480,7 +498,8 @@
     "noReviews": "Henüz değerlendirme yok.",
     "notFound": "Kullanıcı bulunamadı",
     "penalty": "Yolculuğu başlatmadı: ilan kalkıştan 10 dakika sonra otomatik iptal edildi.",
-    "penaltyAuthor": "IşıkRide (otomatik)"
+    "penaltyAuthor": "IşıkRide (otomatik)",
+    "preferences": "Yolculuk tercihleri"
   },
   "admin": {
     "title": "Yönetici paneli",
@@ -647,7 +666,7 @@
   },
   "rideOptions": {
     "title": "Bu yolculukta",
-    "hint": "Yolcuların bilmesi gerekenleri işaretle. Profildeki tercihlerine göre önceden seçildi.",
+    "hint": "Yolcuların bilmesi gerekenleri işaretle. Sürücü tercihlerine göre önceden seçildi.",
     "groups": {
       "luggage": "Eşya (birini seç)",
       "rules": "Araç kuralları",
@@ -661,6 +680,17 @@
     "food_ok": "Yiyecek-içecek olur",
     "music": "Müzik açık",
     "chatty": "Sohbetli yolculuk",
-    "quiet": "Sessiz yolculuk"
+    "quiet": "Sessiz yolculuk",
+    "editDriverPrefs": "Sürücü tercihlerimi değiştir"
+  },
+  "onboarding": {
+    "title": "Yolculuk tercihlerin",
+    "intro": "Yolcuyken ve sürücüyken farklı şeyler isteyebilirsin; ikisini ayrı seç. Yol arkadaşların profilinde görür.",
+    "passengerHint": "Koltuk isterken sürücü bunları görür.",
+    "driverHint": "İlan verirken yolculuk seçenekleri bunlara göre önceden işaretlenir.",
+    "save": "Kaydet ve devam et",
+    "skip": "Şimdilik geç",
+    "later": "İstediğin zaman Profil → Düzenle'den değiştirebilirsin.",
+    "saved": "Tercihlerin kaydedildi"
   }
 }

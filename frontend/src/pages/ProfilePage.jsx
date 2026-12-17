@@ -9,17 +9,13 @@ import Button from "../components/Button.jsx";
 import BottomNav from "../components/BottomNav.jsx";
 import ErrorBox from "../components/ErrorBox.jsx";
 import LanguageSwitcher from "../components/LanguageSwitcher.jsx";
-import PreferenceTags from "../components/PreferenceTags.jsx";
+import PreferencePicker from "../components/PreferencePicker.jsx";
+import RolePreferences from "../components/RolePreferences.jsx";
 import ReviewList from "../components/ReviewList.jsx";
 import TripCard from "../components/TripCard.jsx";
 import { showToast } from "../utils/toast.js";
 import { formatDate, getInitials } from "../utils/format.js";
 import { loadPhoto, savePhoto, resizePhoto } from "../utils/profileExtras.js";
-import {
-  EXCLUSIVE_PREFERENCES,
-  PREFERENCE_ICONS,
-  PREFERENCE_KEYS
-} from "../utils/preferences.js";
 import { isValidPhone, isValidPlate, MAX_BIO_LENGTH } from "../utils/validation.js";
 
 // S10 - Profil ekranı: fotoğraf, hakkımda, yolculuk tercihleri, araç, telefon, istatistikler.
@@ -79,20 +75,11 @@ export default function ProfilePage() {
       phoneNumber: user.phoneNumber,
       bio: user.bio,
       preferences: [...user.preferences],
+      driverPreferences: [...user.driverPreferences],
       carModel: user.carModel,
       carColor: user.carColor,
       carPlate: user.carPlate
     });
-  }
-
-  function togglePref(key) {
-    const has = draft.preferences.includes(key);
-    let next = has ? draft.preferences.filter((k) => k !== key) : [...draft.preferences, key];
-    // "Sohbet severim" ile "Sessiz yolculuk" birlikte seçilemez: biri seçilince diğeri kalkar.
-    if (!has && EXCLUSIVE_PREFERENCES[key]) {
-      next = next.filter((k) => k !== EXCLUSIVE_PREFERENCES[key]);
-    }
-    setDraft({ ...draft, preferences: next });
   }
 
   const phoneInvalid = draft && draft.phoneNumber.trim() !== "" && !isValidPhone(draft.phoneNumber);
@@ -239,21 +226,23 @@ export default function ProfilePage() {
               <p className="field-hint counter">{draft.bio.length} / {MAX_BIO_LENGTH}</p>
             </div>
 
+            <h3 className="profile-subtitle">{t("profile.preferences")}</h3>
             <div className="field">
-              <span className="field-label">{t("profile.preferences")}</span>
-              <div className="pref-chips">
-                {PREFERENCE_KEYS.map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className="chip-button"
-                    aria-pressed={draft.preferences.includes(key)}
-                    onClick={() => togglePref(key)}
-                  >
-                    {PREFERENCE_ICONS[key]} {t(`profile.prefs.${key}`)}
-                  </button>
-                ))}
-              </div>
+              <span className="field-label">🙋 {t("profile.prefsAs.passenger")}</span>
+              <PreferencePicker
+                role="passenger"
+                value={draft.preferences}
+                onChange={(next) => setDraft({ ...draft, preferences: next })}
+              />
+            </div>
+            <div className="field">
+              <span className="field-label">🚗 {t("profile.prefsAs.driver")}</span>
+              <PreferencePicker
+                role="driver"
+                value={draft.driverPreferences}
+                onChange={(next) => setDraft({ ...draft, driverPreferences: next })}
+              />
+              <p className="field-hint">{t("profile.driverPrefsHint")}</p>
             </div>
 
             <h3 className="profile-subtitle">🚗 {t("profile.car")}</h3>
@@ -322,8 +311,21 @@ export default function ProfilePage() {
               <p className={user.bio ? "profile-bio" : "muted-text"}>
                 {user.bio || t("profile.noAbout")}
               </p>
-              <PreferenceTags preferences={user.preferences} />
               {user.phoneNumber && <p className="muted-text profile-phone">📞 {user.phoneNumber}</p>}
+            </section>
+
+            <section className="profile-section">
+              <div className="profile-section-head">
+                <h2 className="profile-section-title">{t("profile.preferences")}</h2>
+                <button type="button" className="link-button" onClick={startEdit}>
+                  ✎ {t("profile.edit")}
+                </button>
+              </div>
+              <RolePreferences
+                passenger={user.preferences}
+                driver={user.driverPreferences}
+                emptyText={t("profile.noPreferences")}
+              />
             </section>
 
             <section className="profile-section">

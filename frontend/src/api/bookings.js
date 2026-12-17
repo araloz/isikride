@@ -1,4 +1,5 @@
 import { apiFetch } from "./client.js";
+import { fromApiPreferences } from "../utils/preferences.js";
 
 // Koltuk istekleri — backend: routes/bookings.js
 //   POST /api/bookings                { rideId, seats, pickupPoint?, notes? }
@@ -44,6 +45,7 @@ export function normalizeBooking(raw) {
     passengerId: raw.passenger_id ?? null,
     passengerName: raw.passenger_name ?? "",
     passengerRating: num(raw.passenger_rating),
+    passengerPreferences: fromApiPreferences(raw.passenger_preferences),
     // Yolcu görünümünde (GET /bookings/mine): yolculuk özeti
     ride: raw.origin_name
       ? {
