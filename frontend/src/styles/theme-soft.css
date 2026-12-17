@@ -960,6 +960,13 @@ a.btn {
   stroke-opacity: 0.9;
 }
 
+.map-point--me {
+  fill: #2f80ed;
+  fill-opacity: 1;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
 .map-point--live {
   fill: var(--color-star);
   fill-opacity: 1;

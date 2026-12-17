@@ -8,6 +8,8 @@ import { parseSearchQuery } from "../utils/searchValidation.js";
 import { RIDE_TRANSITIONS, RIDE_STATUS_LABELS } from "../utils/rideTransitions.js";
 import { RIDE_OPTIONS, RIDE_START_WINDOW_MINUTES } from "../utils/constants.js";
 import { broadcastRideEvent } from "../realtime/socket.js";
+import { getRoute } from "../services/routing.js";
+import { savePlannedRoute } from "../services/plannedRoute.js";
 
 const router = Router();
 
@@ -79,6 +81,25 @@ router.post("/", requireVerified, async (req, res) => {
   } finally {
     client.release();
   }
+});
+
+// POST /api/rides/route-preview → ilan verirken önizleme haritası için yol rotası (kaydedilmez)
+// body: { points: [{ lat, lng }, ...] }  sırayla kalkış → duraklar → varış (2–7 nokta)
+const MAX_PREVIEW_POINTS = 7;
+router.post("/route-preview", async (req, res) => {
+  const { points } = req.body;
+  const valid =
+    Array.isArray(points) &&
+    points.length >= 2 &&
+    points.length <= MAX_PREVIEW_POINTS &&
+    points.every((p) =>
+      typeof p?.lat === "number" && p.lat >= -90 && p.lat <= 90 &&
+      typeof p?.lng === "number" && p.lng >= -180 && p.lng <= 180);
+  if (!valid) {
+    return res.status(400).json({ error: `2 ile ${MAX_PREVIEW_POINTS} arasında geçerli nokta gönderilmeli.` });
+  }
+  const route = await getRoute(points.map((p) => ({ lat: p.lat, lng: p.lng })));
+  res.json({ route });
 });
 
 // GET /api/rides → yaklaşan aktif yolculuklar (UC-03)
@@ -197,6 +218,35 @@ router.get("/mine", async (req, res) => {
 });
 
 
+
+// GET /api/rides/:id/route → ilanın planlanan yol rotası (herkese açık: kalkış/durak/varış zaten görünüyor).
+// Daha önce hesaplanmadıysa şimdi hesaplanıp kaydedilir. Aracın canlı konumu burada YOK (o /api/tracking'de).
+router.get("/:id/route", async (req, res) => {
+  const { id } = req.params;
+  if (!UUID_REGEX.test(id)) {
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
+  }
+  const result = await pool.query(
+    `SELECT id, origin_lat, origin_lng, dest_lat, dest_lng,
+            route_geometry, route_distance_m, route_duration_s, route_source
+     FROM rides WHERE id = $1`,
+    [id],
+  );
+  const ride = result.rows[0];
+  if (!ride) {
+    return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
+  }
+
+  const route = ride.route_geometry
+    ? {
+        geometry: ride.route_geometry,
+        distanceM: ride.route_distance_m,
+        durationS: ride.route_duration_s,
+        source: ride.route_source,
+      }
+    : await savePlannedRoute(ride);
+  res.json({ route });
+});
 
 // GET /api/rides/:id → tek yolculuğun detayı + ara durakları (S05)
 router.get("/:id", async (req, res) => {

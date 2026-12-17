@@ -454,7 +454,12 @@
       "denied": "Location permission denied. Allow it in your browser settings.",
       "unavailable": "Couldn't get your location.",
       "unsupported": "This device doesn't support location sharing."
-    }
+    },
+    "me": "You",
+    "showMe": "Show my location on the map",
+    "hideMe": "Hide my location",
+    "meHint": "The blue dot is you. Only you can see it; it isn't shared with anyone.",
+    "meLocating": "Finding your location..."
   },
   "report": {
     "open": "Report a problem",

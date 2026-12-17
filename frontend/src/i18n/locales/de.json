@@ -447,7 +447,12 @@
       "denied": "Standortzugriff verweigert. Erlaube ihn in den Browsereinstellungen.",
       "unavailable": "Standort nicht verfügbar.",
       "unsupported": "Dieses Gerät unterstützt kein Standortteilen."
-    }
+    },
+    "me": "Du",
+    "showMe": "Meinen Standort auf der Karte zeigen",
+    "hideMe": "Meinen Standort ausblenden",
+    "meHint": "Der blaue Punkt bist du. Nur du siehst ihn, er wird mit niemandem geteilt.",
+    "meLocating": "Standort wird ermittelt..."
   },
   "report": {
     "open": "Problem melden",

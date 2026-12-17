@@ -447,7 +447,12 @@
       "denied": "Accès à la position refusé. Autorise-le dans le navigateur.",
       "unavailable": "Position indisponible.",
       "unsupported": "Cet appareil ne permet pas le partage de position."
-    }
+    },
+    "me": "Toi",
+    "showMe": "Afficher ma position sur la carte",
+    "hideMe": "Masquer ma position",
+    "meHint": "Le point bleu, c'est toi. Toi seul le vois ; il n'est partagé avec personne.",
+    "meLocating": "Recherche de ta position..."
   },
   "report": {
     "open": "Signaler un problème",

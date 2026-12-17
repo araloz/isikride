@@ -447,7 +447,12 @@
       "denied": "Permiso de ubicación denegado. Actívalo en el navegador.",
       "unavailable": "No se pudo obtener la ubicación.",
       "unsupported": "Este dispositivo no permite compartir ubicación."
-    }
+    },
+    "me": "Tú",
+    "showMe": "Mostrar mi ubicación en el mapa",
+    "hideMe": "Ocultar mi ubicación",
+    "meHint": "El punto azul eres tú. Solo tú lo ves; no se comparte con nadie.",
+    "meLocating": "Buscando tu ubicación..."
   },
   "report": {
     "open": "Reportar un problema",

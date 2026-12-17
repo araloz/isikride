@@ -1,7 +1,7 @@
 // Canlı takip: konumu kim gönderebilir, kim görebilir.
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { api, confirmedTrip, createUser, pool } from "./helpers.js";
+import { api, confirmedTrip, createRide, createUser, pool } from "./helpers.js";
 
 const location = (user, rideId, point = { lat: 41.1, lng: 29.3 }) =>
   api(user).post(`/api/tracking/${rideId}/location`).send(point);
@@ -68,5 +68,42 @@ describe("Canlı takip", () => {
     assert.equal(res.body.ride.off_route, true);
     const log = await pool.query("SELECT 1 FROM audit_logs WHERE action_type = 'ride.off_route' AND details->>'rideId' = $1", [ride.id]);
     assert.equal(log.rowCount, 1);
+  });
+});
+
+describe("Planlanan yol rotası (yolculuk başlamadan)", () => {
+  it("ilanın rotası herkese açık; ilk istekte hesaplanıp kaydedilir", async () => {
+    const driver = await createUser();
+    const stranger = await createUser();
+    const ride = await createRide(driver, {
+      stops: [{ name: "Ümraniye", lat: 41.0256, lng: 29.0963 }],
+    });
+
+    const res = await api(stranger).get(`/api/rides/${ride.id}/route`);
+    assert.equal(res.status, 200);
+    // Testte OSRM'e ulaşılamıyor → yedek tahmin: kalkış, durak, varış ([lng, lat] sırasıyla).
+    assert.equal(res.body.route.source, "estimate");
+    assert.deepEqual(res.body.route.geometry, [[29.6046, 41.1754], [29.0963, 41.0256], [29.0291, 40.9903]]);
+    assert.ok(res.body.route.distanceM > 0 && res.body.route.durationS > 0);
+
+    const saved = await pool.query("SELECT route_geometry, route_source FROM rides WHERE id = $1", [ride.id]);
+    assert.equal(saved.rows[0].route_source, "estimate");
+    assert.equal(saved.rows[0].route_geometry.length, 3);
+
+    // Rota canlı konum içermez.
+    assert.equal(res.body.route.last_lat, undefined);
+    assert.equal((await api(stranger).get("/api/rides/00000000-0000-0000-0000-000000000000/route")).status, 404);
+  });
+
+  it("ilan verirken önizleme rotası: 2–7 geçerli nokta", async () => {
+    const user = await createUser();
+    const ok = await api(user).post("/api/rides/route-preview")
+      .send({ points: [{ lat: 41.1754, lng: 29.6046 }, { lat: 40.9903, lng: 29.0291 }] });
+    assert.equal(ok.status, 200);
+    assert.equal(ok.body.route.geometry.length, 2);
+
+    for (const points of [[{ lat: 41, lng: 29 }], [{ lat: 95, lng: 29 }, { lat: 41, lng: 29 }], "x", Array(8).fill({ lat: 41, lng: 29 })]) {
+      assert.equal((await api(user).post("/api/rides/route-preview").send({ points })).status, 400, JSON.stringify(points).slice(0, 40));
+    }
   });
 });

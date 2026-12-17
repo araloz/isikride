@@ -10,14 +10,20 @@ import FitBounds from "./FitBounds.jsx";
 //   trail:        [[lat, lng], ...] aracın şimdiye kadar gittiği iz
 //   livePosition: [lat, lng] aracın son konumu
 //   liveLabel:    son konum işaretçisinin yazısı
+//   myPosition:   [lat, lng] kullanıcının KENDİ konumu (mavi nokta; sadece bu ekranda)
+//   myLabel:      kendi konum işaretçisinin yazısı
 //
 // Vite'ta Leaflet'in resimli varsayılan işaretçileri bozuk çıkar; bu yüzden
 // renkli daire (CircleMarker) kullanıyoruz. Renkler CSS'te .map-point--* sınıflarında.
-export default function RouteMap({ points, height = 240, road, trail, livePosition, liveLabel }) {
+export default function RouteMap({ points, height = 240, road, trail, livePosition, liveLabel, myPosition, myLabel }) {
   const line = road && road.length > 1 ? road : points.map((p) => [p.lat, p.lng]);
-  const fitPoints = livePosition
-    ? [...points, { lat: livePosition[0], lng: livePosition[1] }]
-    : points;
+  // Yol rotası noktalardan dışarı taşabilir (kıvrımlar); harita onu da kapsasın.
+  const fitPoints = [...points];
+  if (road && road.length > 1) {
+    for (const [lat, lng] of road) fitPoints.push({ lat, lng });
+  }
+  if (livePosition) fitPoints.push({ lat: livePosition[0], lng: livePosition[1] });
+  if (myPosition) fitPoints.push({ lat: myPosition[0], lng: myPosition[1] });
 
   return (
     <BaseMap height={height}>
@@ -46,6 +52,16 @@ export default function RouteMap({ points, height = 240, road, trail, livePositi
           pathOptions={{ className: "map-point map-point--live" }}
         >
           {liveLabel && <Tooltip permanent direction="top">{liveLabel}</Tooltip>}
+        </CircleMarker>
+      )}
+
+      {myPosition && (
+        <CircleMarker
+          center={myPosition}
+          radius={9}
+          pathOptions={{ className: "map-point map-point--me" }}
+        >
+          {myLabel && <Tooltip permanent direction="bottom">{myLabel}</Tooltip>}
         </CircleMarker>
       )}
 

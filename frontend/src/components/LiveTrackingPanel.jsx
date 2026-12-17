@@ -4,8 +4,10 @@ import { formatDistance, formatTime } from "../utils/format.js";
 
 // Yolculuk sürerken: varış tahmini, kalan mesafe, uyarılar.
 // Sürücüye ayrıca "Konumumu paylaş" düğmesi.
+// Yolcuya "Konumumu haritada göster" düğmesi (konum sadece kendi ekranında, kimseye gitmez).
 // tracking: useLiveTracking() sonucu; share: useShareLocation() sonucu (sadece sürücü)
-export default function LiveTrackingPanel({ tracking, share }) {
+// myLocation: { on, toggle, error, found } (sadece yolcu)
+export default function LiveTrackingPanel({ tracking, share, myLocation }) {
   const { t } = useTranslation();
   const remaining = formatDistance(tracking?.remainingDistanceM);
 
@@ -41,6 +43,20 @@ export default function LiveTrackingPanel({ tracking, share }) {
             <li key={alert} className="tag tag--error">⚠️ {t(`tracking.alerts.${alert}`)}</li>
           ))}
         </ul>
+      )}
+
+      {myLocation && (
+        <div className="live-share">
+          <Button variant={myLocation.on ? "secondary" : "primary"} onClick={myLocation.toggle}>
+            📍 {t(myLocation.on ? "tracking.hideMe" : "tracking.showMe")}
+          </Button>
+          {myLocation.on && !myLocation.error && (
+            <p className="field-hint">{t(myLocation.found ? "tracking.meHint" : "tracking.meLocating")}</p>
+          )}
+          {myLocation.on && myLocation.error && (
+            <p className="field-hint field-hint--error">{t(`tracking.geoErrors.${myLocation.error}`)}</p>
+          )}
+        </div>
       )}
 
       {share && (

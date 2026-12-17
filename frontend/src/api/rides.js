@@ -79,7 +79,29 @@ export async function createRide(ride) {
   return normalizeRide(data.ride);
 }
 
-// Sürücü: yolculuğu başlat (kalkışa ≤30 dk kala) / bitir / iptal et.
+// Backend rotayı [lng, lat] sırasıyla tutuyor → Leaflet için [lat, lng]
+function toLatLngLine(geometry) {
+  return Array.isArray(geometry) ? geometry.map(([lng, lat]) => [lat, lng]) : [];
+}
+
+// GET /api/rides/:id/route — ilanın planlanan YOL rotası (yolculuk başlamadan önce de).
+// → { line: [[lat, lng], ...], distanceM, durationS, source: "osrm" | "estimate" }
+export async function getRideRoute(id) {
+  const data = await apiFetch(`/rides/${encodeURIComponent(id)}/route`);
+  return { ...data.route, line: toLatLngLine(data.route.geometry) };
+}
+
+// POST /api/rides/route-preview — ilan verirken önizleme için yol rotası (kaydedilmez).
+// points: [{ lat, lng }, ...] sırayla kalkış → duraklar → varış
+export async function previewRoute(points) {
+  const data = await apiFetch("/rides/route-preview", {
+    method: "POST",
+    body: { points: points.map((p) => ({ lat: p.lat, lng: p.lng })) }
+  });
+  return { ...data.route, line: toLatLngLine(data.route.geometry) };
+}
+
+// Sürücü: yolculuğu başlat (kalkışın ±10 dk'sı içinde) / bitir / iptal et.
 // action: "start" | "finish" | "cancel"  → { message, affectedBookings }
 export async function changeRideStatus(id, action) {
   const data = await apiFetch(`/rides/${encodeURIComponent(id)}/${action}`, { method: "POST" });

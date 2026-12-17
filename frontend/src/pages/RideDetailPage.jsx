@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
-import { getRide, listMyRides } from "../api/rides.js";
+import { getRide, getRideRoute, listMyRides } from "../api/rides.js";
 import { listMyBookings } from "../api/bookings.js";
 import { listPendingReviews } from "../api/reviews.js";
 import BackButton from "../components/BackButton.jsx";
@@ -17,6 +17,7 @@ import LiveTrackingPanel from "../components/LiveTrackingPanel.jsx";
 import ReportForm from "../components/ReportForm.jsx";
 import RideOptionTags from "../components/RideOptionTags.jsx";
 import { useLiveTracking, useShareLocation } from "../hooks/useTracking.js";
+import { useMyPosition } from "../hooks/useMyPosition.js";
 import { useSocketEvent } from "../realtime/socket.js";
 import { getRideStatusInfo } from "../utils/rideStatus.js";
 import { formatDate, formatDayLabel, formatRating, formatTime, getInitials } from "../utils/format.js";
@@ -50,6 +51,10 @@ export default function RideDetailPage() {
   const [myBooking, setMyBooking] = useState(null);
   // Bu yolculukta puanlamam beklenen kişiler (GET /reviews/pending)
   const [pendingReviews, setPendingReviews] = useState([]);
+  // Planlanan YOL rotası (kuş uçuşu değil): yolculuk başlamadan önce de herkese gösterilir.
+  const [plannedRoute, setPlannedRoute] = useState(null);
+  // Yolcu "Konumumu haritada göster"e basınca kendi konumu (sadece bu ekranda, gönderilmez).
+  const [showMe, setShowMe] = useState(false);
 
   function loadRide() {
     return getRide(id).then(setRide);
@@ -65,6 +70,13 @@ export default function RideDetailPage() {
         else setError(err.message);
       })
       .finally(() => setLoading(false));
+  }, [id]);
+
+  useEffect(() => {
+    setPlannedRoute(null);
+    getRideRoute(id)
+      .then((route) => setPlannedRoute(route.line))
+      .catch(() => setPlannedRoute(null)); // olmazsa harita düz çizgiyle devam eder
   }, [id]);
 
   const isMine = Boolean(user && ride && ride.driverId === user.id);
@@ -104,6 +116,7 @@ export default function RideDetailPage() {
   const inProgress = ride?.status === "in_progress";
   const tracking = useLiveTracking(id, Boolean(ride) && isParticipant && (inProgress || isDone), inProgress);
   const share = useShareLocation(id);
+  const me = useMyPosition(showMe && inProgress && isConfirmedPassenger);
 
   // Bir istek gönderilince / yanıtlanınca / yolculuk durumu değişince: hepsini yenile.
   function refresh() {
@@ -163,10 +176,12 @@ export default function RideDetailPage() {
         <RouteMap
           points={points}
           height={260}
-          road={tracking?.route}
+          road={tracking?.route?.length > 1 ? tracking.route : plannedRoute}
           trail={tracking?.trail}
           livePosition={inProgress ? tracking?.lastPosition : null}
           liveLabel={inProgress ? "🚗" : null}
+          myPosition={me.position}
+          myLabel={me.position ? t("tracking.me") : null}
         />
         <BackButton className="back-button--floating" />
       </div>
@@ -187,7 +202,11 @@ export default function RideDetailPage() {
         </div>
 
         {inProgress && isParticipant && (
-          <LiveTrackingPanel tracking={tracking} share={isMine ? share : null} />
+          <LiveTrackingPanel
+            tracking={tracking}
+            share={isMine ? share : null}
+            myLocation={isMine ? null : { on: showMe, toggle: () => setShowMe((v) => !v), error: me.error, found: Boolean(me.position) }}
+          />
         )}
 
         {/* Dikey çizgili zaman çizelgesi: kalkış → duraklar → varış */}

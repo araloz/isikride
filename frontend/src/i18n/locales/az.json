@@ -445,7 +445,12 @@
       "denied": "Məkan icazəsi verilmədi. Brauzer ayarlarından icazə ver.",
       "unavailable": "Məkan alınmadı.",
       "unsupported": "Bu cihaz məkan paylaşımını dəstəkləmir."
-    }
+    },
+    "me": "Sən",
+    "showMe": "Məkanımı xəritədə göstər",
+    "hideMe": "Məkanımı gizlət",
+    "meHint": "Mavi nöqtə sənin məkanındır. Yalnız sən görürsən, heç kimlə paylaşılmır.",
+    "meLocating": "Məkanın tapılır..."
   },
   "report": {
     "open": "Problem bildir",

@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { showToast } from "../utils/toast.js";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createRide } from "../api/rides.js";
+import { createRide, previewRoute } from "../api/rides.js";
 import { resendVerification, updateMe } from "../api/auth.js";
 import { isValidPlate } from "../utils/validation.js";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -130,6 +130,29 @@ export default function PostRidePage() {
     if (s.place) previewPoints.push({ ...s.place, type: "stop" });
   });
   if (destination) previewPoints.push({ ...destination, type: "destination" });
+
+  // Önizlemede kuş uçuşu çizgi yerine YOL rotası: kalkış ve varış seçilince (ve her değişiklikte)
+  // biraz bekleyip backend'den rotayı ister. Gelene kadar / gelmezse düz çizgi görünür.
+  const [previewRoad, setPreviewRoad] = useState(null);
+  const routeKey =
+    origin && destination
+      ? previewPoints.map((p) => `${p.lat.toFixed(5)},${p.lng.toFixed(5)}`).join("|")
+      : "";
+  useEffect(() => {
+    setPreviewRoad(null);
+    if (!routeKey) return undefined;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      previewRoute(previewPoints)
+        .then((route) => !cancelled && setPreviewRoad(route.line))
+        .catch(() => {});
+    }, 600);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+    // previewPoints her render'da yeni dizi; değişikliği routeKey yakalıyor.
+  }, [routeKey]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -319,7 +342,7 @@ export default function PostRidePage() {
 
         <div className="field">
           <span className="field-label">{t("post.preview")}</span>
-          <RouteMap points={previewPoints} height={200} />
+          <RouteMap points={previewPoints} height={200} road={previewRoad} />
         </div>
 
         <div className="warning-box">

@@ -15,33 +15,12 @@ import {
 } from "../utils/constants.js";
 import { haversineMeters, locateOnRoute } from "../utils/geo.js";
 import { getRoute } from "../services/routing.js";
+import { savePlannedRoute } from "../services/plannedRoute.js";
 import { broadcastRideEvent } from "../realtime/socket.js";
 
 const router = Router();
 
 router.use(requireAuth);
-
-// Yolculuğun planlanan rotasını (kalkış → duraklar → varış) OSRM'den çeker ve kaydeder.
-async function savePlannedRoute(ride) {
-  const stopsResult = await pool.query(
-    "SELECT latitude, longitude FROM route_waypoints WHERE ride_id = $1 ORDER BY stop_order",
-    [ride.id],
-  );
-  const points = [
-    { lat: ride.origin_lat, lng: ride.origin_lng },
-    ...stopsResult.rows.map((s) => ({ lat: s.latitude, lng: s.longitude })),
-    { lat: ride.dest_lat, lng: ride.dest_lng },
-  ];
-
-  const route = await getRoute(points);
-  await pool.query(
-    `UPDATE rides
-     SET route_geometry = $2, route_distance_m = $3, route_duration_s = $4, route_source = $5
-     WHERE id = $1`,
-    [ride.id, JSON.stringify(route.geometry), route.distanceM, route.durationS, route.source],
-  );
-  return route;
-}
 
 // Son LONG_STOP_MINUTES dakikadır araç LONG_STOP_RADIUS_M metre içinde mi?
 async function isLongStopped(rideId, current) {

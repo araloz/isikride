@@ -445,7 +445,12 @@
       "denied": "Konum izni verilmedi. Tarayıcı ayarlarından izin ver.",
       "unavailable": "Konum alınamadı.",
       "unsupported": "Bu cihaz konum paylaşımını desteklemiyor."
-    }
+    },
+    "me": "Sen",
+    "showMe": "Konumumu haritada göster",
+    "hideMe": "Konumumu gizle",
+    "meHint": "Mavi nokta senin konumun. Sadece sen görüyorsun, kimseyle paylaşılmıyor.",
+    "meLocating": "Konumun bulunuyor..."
   },
   "report": {
     "open": "Sorun bildir",
