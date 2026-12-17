@@ -26,6 +26,9 @@ export default function SeatRequestBox({ ride, myBooking, canRequest, onChange }
   const [pickupPoint, setPickupPoint] = useState("");
   const [notes, setNotes] = useState("");
   const [showExtras, setShowExtras] = useState(false);
+  // Ücretli ilanda "ödeme elden yapılır" uyarısı onaylanmadan istek gönderilemez.
+  const [costAck, setCostAck] = useState(false);
+  const isPaid = ride.costType === "paid";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -166,11 +169,26 @@ export default function SeatRequestBox({ ride, myBooking, canRequest, onChange }
         )}
       </div>
 
+      {isPaid && (
+        <div className="cost-notice" role="note">
+          <p className="cost-notice-title">⛽ {t("cost.passengerNoticeTitle")}</p>
+          <p className="cost-notice-text">{t("cost.passengerNotice")}</p>
+          <label className="checkbox cost-notice-check">
+            <input type="checkbox" checked={costAck} onChange={(e) => setCostAck(e.target.checked)} />
+            <span>{t("cost.acknowledge")}</span>
+          </label>
+        </div>
+      )}
+
       <ErrorBox message={error} />
       <Button
         loading={busy}
+        disabled={isPaid && !costAck}
         onClick={() =>
-          run(() => requestSeat(ride.id, { seats, pickupPoint, notes }), t("booking.sent"))
+          run(
+            () => requestSeat(ride.id, { seats, pickupPoint, notes, costAcknowledged: isPaid && costAck }),
+            t("booking.sent")
+          )
         }
       >
         {t("detail.requestSeat")}

@@ -70,7 +70,8 @@
       "SIGNUP_NOT_FOUND": "Aucune inscription en attente. Saisis à nouveau tes informations.",
       "REASON_NEEDS_RIDE": "Depuis un profil, tu peux seulement signaler un profil inapproprié ou faux. Signale les problèmes de trajet sur la page du trajet.",
       "NOT_IN_RIDE": "La personne signalée ne fait pas partie de ce trajet.",
-      "RIDE_NOT_FINISHED": "Tu peux signaler un problème de trajet une fois le trajet terminé."
+      "RIDE_NOT_FINISHED": "Tu peux signaler un problème de trajet une fois le trajet terminé.",
+      "COST_NOT_ACKNOWLEDGED": "Ce trajet est payant : confirme que le paiement se fait directement au conducteur."
     }
   },
   "nav": {
@@ -222,7 +223,6 @@
     "note": "Note :",
     "createdAt": "Publié le :",
     "price": "Prix :",
-    "priceText": "gratuit / partagé en espèces (pas de paiement dans l'app)",
     "requestSeat": "Demander une place",
     "plateHidden": "La plaque s'affiche une fois ta demande confirmée."
   },
@@ -254,7 +254,8 @@
       "past": "L'heure choisie est passée ; choisis une heure plus tard.",
       "carModel": "Indique ta voiture (marque / modèle).",
       "carPlate": "Indique ta plaque.",
-      "plateInvalid": "La plaque n'est pas valide (ex. 34 ABC 123)."
+      "plateInvalid": "La plaque n'est pas valide (ex. 34 ABC 123).",
+      "cost": "Choisis le prix : gratuit ou payant."
     },
     "carTitle": "Ta voiture",
     "carModel": "Voiture (marque / modèle)",
@@ -694,5 +695,21 @@
     "skip": "Passer pour l'instant",
     "later": "Tu peux les modifier à tout moment dans Profil → Modifier.",
     "saved": "Tes préférences ont été enregistrées"
+  },
+  "cost": {
+    "title": "Prix",
+    "free": "Gratuit",
+    "paid": "Payant",
+    "freeHint": "Les passagers ne paient rien.",
+    "paidHint": "Essence + péages autoroute/pont partagés avec les passagers.",
+    "noInApp": "Aucun paiement dans l'application.",
+    "any": "Tous",
+    "detailFree": "Gratuit — les passagers ne paient rien.",
+    "detailPaid": "Payant — essence + péages autoroute/pont partagés (pas de paiement dans l'app).",
+    "passengerNoticeTitle": "Ce trajet est payant",
+    "passengerNotice": "Le paiement ne se fait pas dans l'app : tu paies le conducteur en espèces ou par virement (IBAN). Mettez-vous d'accord sur le montant par message avant le trajet.",
+    "acknowledge": "Compris, je paierai le conducteur directement.",
+    "driverNoticeTitle": "Trajet payant",
+    "driverNotice": "L'application n'encaisse aucun paiement. Nous te conseillons d'indiquer le montant aux passagers par message à l'avance. Le transport de personnes à but lucratif n'est pas légal ; partagez seulement les frais."
   }
 }

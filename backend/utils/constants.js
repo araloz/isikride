@@ -26,6 +26,9 @@ export const PREFERENCES = [
 export const BIO_MAX_LENGTH = 300;
 
 
+// İlanın ücret durumu: ücretsiz ya da ücretli (benzin + otoban/köprü, elden ödenir).
+export const COST_TYPES = ["free", "paid"];
+
 // İlan verirken işaretlenebilen yolculuk seçenekleri (gruplar sadece ekranda başlık için).
 export const RIDE_OPTIONS = [
   // Eşya (üçünden en fazla biri)

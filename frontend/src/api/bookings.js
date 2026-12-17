@@ -53,6 +53,7 @@ export function normalizeBooking(raw) {
           originName: raw.origin_name,
           destinationName: raw.destination_name,
           departureTime: raw.departure_time,
+          costType: raw.cost_type ?? "free",
           driverName: raw.driver_name ?? "",
           driverRating: num(raw.driver_rating)
         }
@@ -60,8 +61,10 @@ export function normalizeBooking(raw) {
   };
 }
 
-export async function requestSeat(rideId, { seats = 1, pickupPoint = "", notes = "" } = {}) {
+// costAcknowledged: ücretli ilanda yolcu "ödeme elden yapılır" uyarısını onayladı mı
+export async function requestSeat(rideId, { seats = 1, pickupPoint = "", notes = "", costAcknowledged = false } = {}) {
   const body = { rideId, seats };
+  if (costAcknowledged) body.costAcknowledged = true;
   if (pickupPoint.trim() !== "") body.pickupPoint = pickupPoint.trim();
   if (notes.trim() !== "") body.notes = notes.trim();
   const data = await apiFetch("/bookings", { method: "POST", body });

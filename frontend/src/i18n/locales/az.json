@@ -70,7 +70,8 @@
       "SIGNUP_NOT_FOUND": "Gözləyən qeydiyyat tapılmadı. Məlumatlarını yenidən daxil et.",
       "REASON_NEEDS_RIDE": "Profildən yalnız uyğunsuz və ya saxta profil bildirilə bilər. Səfər problemlərini səfərin səhifəsindən bildir.",
       "NOT_IN_RIDE": "Bildirdiyin şəxs bu səfərdə deyil.",
-      "RIDE_NOT_FINISHED": "Səfər problemlərini səfər tamamlandıqdan sonra bildirə bilərsən."
+      "RIDE_NOT_FINISHED": "Səfər problemlərini səfər tamamlandıqdan sonra bildirə bilərsən.",
+      "COST_NOT_ACKNOWLEDGED": "Bu səfər ödənişlidir: ödənişin birbaşa sürücüyə ediləcəyini təsdiqləməlisən."
     }
   },
   "nav": {
@@ -220,7 +221,6 @@
     "note": "Qeyd:",
     "createdAt": "Elan tarixi:",
     "price": "Qiymət:",
-    "priceText": "pulsuz / nağd bölüşülür (tətbiqdaxili ödəniş yoxdur)",
     "requestSeat": "Yer istə",
     "plateHidden": "Nömrə istəyin təsdiqlənəndə görünür."
   },
@@ -252,7 +252,8 @@
       "past": "Seçdiyin saat keçib; daha gec saat seç.",
       "carModel": "Avtomobili yaz (marka / model).",
       "carPlate": "Nömrəni yaz.",
-      "plateInvalid": "Nömrə düzgün deyil (məs. 34 ABC 123)."
+      "plateInvalid": "Nömrə düzgün deyil (məs. 34 ABC 123).",
+      "cost": "Ödəniş növünü seç: ödənişsiz və ya ödənişli."
     },
     "carTitle": "Avtomobilin",
     "carModel": "Avtomobil (marka / model)",
@@ -692,5 +693,21 @@
     "skip": "İndilik keç",
     "later": "İstənilən vaxt Profil → Redaktə bölməsindən dəyişə bilərsən.",
     "saved": "Seçimlərin yadda saxlanıldı"
+  },
+  "cost": {
+    "title": "Ödəniş",
+    "free": "Ödənişsiz",
+    "paid": "Ödənişli",
+    "freeHint": "Sərnişinlər heç nə ödəmir.",
+    "paidHint": "Benzin + avtoban/körpü xərci sərnişinlərlə bölüşdürülür.",
+    "noInApp": "Tətbiq daxilində ödəniş edilmir.",
+    "any": "Hamısı",
+    "detailFree": "Ödənişsiz — sərnişinlər heç nə ödəmir.",
+    "detailPaid": "Ödənişli — benzin + avtoban/körpü xərci bölüşdürülür (tətbiqdə ödəniş yoxdur).",
+    "passengerNoticeTitle": "Bu səfər ödənişlidir",
+    "passengerNotice": "Ödəniş tətbiqdə deyil, sürücüyə nağd və ya IBAN ilə edilir. Məbləği səfərdən əvvəl mesajla danışın.",
+    "acknowledge": "Anladım, ödənişi sürücüyə birbaşa edəcəyəm.",
+    "driverNoticeTitle": "Ödənişli səfər",
+    "driverNotice": "Tətbiq ödəniş qəbul etmir. Məbləği sərnişinlərə əvvəlcədən mesajla deməyi tövsiyə edirik. Mənfəət məqsədli daşıma qanuni deyil; yalnız xərci bölüşün."
   }
 }

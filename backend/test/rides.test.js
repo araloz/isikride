@@ -160,6 +160,40 @@ describe("Yolculuk seçenekleri", () => {
   });
 });
 
+describe("Ücret durumu (ücretsiz / ücretli)", () => {
+  it("ilan verirken seçilmesi zorunlu; sadece free ya da paid", async () => {
+    const driver = await createUser();
+    for (const costType of [undefined, "", "cheap", 50]) {
+      const res = await api(driver).post("/api/rides").send(rideBody({ costType }));
+      assert.equal(res.status, 400, String(costType));
+    }
+    const paid = await createRide(driver, { costType: "paid" });
+    assert.equal(paid.cost_type, "paid");
+    assert.equal((await getRide(paid.id)).cost_type, "paid");
+  });
+
+  it("listede, sürücünün ilanlarında ve yolcunun isteklerinde görünür; cost ile filtrelenir", async () => {
+    const driver = await createUser();
+    const passenger = await createUser();
+    const paid = await createRide(driver, { costType: "paid" });
+    const free = await createRide(driver, { costType: "free" });
+    await requestSeat(passenger, paid);
+
+    const onlyPaid = await api(passenger).get("/api/rides?cost=paid&limit=50");
+    assert.ok(onlyPaid.body.rides.some((r) => r.id === paid.id));
+    assert.ok(onlyPaid.body.rides.every((r) => r.cost_type === "paid"));
+    const onlyFree = await api(passenger).get("/api/rides?cost=free&limit=50");
+    assert.ok(onlyFree.body.rides.some((r) => r.id === free.id));
+    assert.ok(!onlyFree.body.rides.some((r) => r.id === paid.id));
+    assert.equal((await api(passenger).get("/api/rides?cost=bedava")).status, 400);
+
+    const mine = await api(driver).get("/api/rides/mine");
+    assert.equal(mine.body.rides.find((r) => r.id === paid.id).cost_type, "paid");
+    const myBookings = await api(passenger).get("/api/bookings/mine");
+    assert.equal(myBookings.body.bookings[0].cost_type, "paid");
+  });
+});
+
 describe("Başlat / bitir / iptal", () => {
   it("ilanı sadece sahibi başlatabilir, bitirebilir ve iptal edebilir", async () => {
     const driver = await createUser();

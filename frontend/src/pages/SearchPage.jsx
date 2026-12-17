@@ -23,9 +23,9 @@ const SORT_OPTIONS = ["departure", "rating", "seats"];
 
 // URL'deki arama (?from=...&date=...) ↔ form değerleri
 // options: "large_items,no_smoking" (URL'de virgülle ayrılmış yolculuk seçenekleri)
-const FILTER_KEYS = ["from", "to", "date", "timeFrom", "timeTo", "seats", "minRating", "options", "sort", "radiusKm"];
+const FILTER_KEYS = ["from", "to", "date", "timeFrom", "timeTo", "seats", "minRating", "options", "cost", "sort", "radiusKm"];
 const EMPTY_FORM = {
-  from: "", to: "", date: "", timeFrom: "", timeTo: "", seats: "", minRating: "", options: "", sort: "departure", radiusKm: "3"
+  from: "", to: "", date: "", timeFrom: "", timeTo: "", seats: "", minRating: "", options: "", cost: "", sort: "departure", radiusKm: "3"
 };
 
 function formFromParams(params) {
@@ -44,7 +44,7 @@ export default function SearchPage() {
 
   const [form, setForm] = useState(() => formFromParams(searchParams));
   const [showFilters, setShowFilters] = useState(() =>
-    ["date", "timeFrom", "timeTo", "seats", "minRating", "options"].some((k) => searchParams.get(k))
+    ["date", "timeFrom", "timeTo", "seats", "minRating", "options", "cost"].some((k) => searchParams.get(k))
   );
   // Öneriler ve koordinat bulmak için: ilanlarda geçen yerler
   const [knownPlaces, setKnownPlaces] = useState(PLACES);
@@ -104,7 +104,7 @@ export default function SearchPage() {
         missing.push(values[side].trim());
       }
     }
-    for (const key of ["date", "timeFrom", "timeTo", "seats", "minRating", "options"]) {
+    for (const key of ["date", "timeFrom", "timeTo", "seats", "minRating", "options", "cost"]) {
       if (values[key]) filters[key] = values[key];
     }
     if (missing.length > 0) setNotice(t("search.placeNotFound", { places: missing.join(", ") }));
@@ -308,6 +308,18 @@ export default function SearchPage() {
                     ))}
                   </select>
                 </div>
+              </div>
+            </div>
+
+            <div className="field">
+              <span className="field-label">{t("cost.title")}</span>
+              <div className="chip-row">
+                {["", "free", "paid"].map((key) => (
+                  <button key={key || "any"} type="button" className="chip-button" aria-pressed={form.cost === key}
+                    onClick={() => set("cost", key)}>
+                    {key ? t(`cost.${key}`) : t("cost.any")}
+                  </button>
+                ))}
               </div>
             </div>
 

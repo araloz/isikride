@@ -13,7 +13,8 @@ router.use(requireAuth);
 // POST /api/bookings → koltuk iste (UC-04) — sadece e-postası doğrulanmış öğrenciler
 // body: { rideId, seats?, pickupPoint?, notes? }
 router.post("/", requireVerified, async (req, res) => {
-  const { rideId, seats = 1, pickupPoint, notes } = req.body;
+  // costAcknowledged: ücretli ilanda yolcu "elden ödeme" uyarısını okuyup "Anladım"ı işaretledi mi
+  const { rideId, seats = 1, pickupPoint, notes, costAcknowledged } = req.body;
 
   if (typeof rideId !== "string" || !UUID_REGEX.test(rideId)) {
     return res.status(404).json({ error: "Yolculuk bulunamadı.", code: "RIDE_NOT_FOUND" });
@@ -42,7 +43,7 @@ router.post("/", requireVerified, async (req, res) => {
     // FOR UPDATE: bu yolculuk satırını işlem bitene kadar KİLİTLE.
     // Aynı anda gelen diğer koltuk istekleri burada sırasını bekler.
     const rideResult = await client.query(
-      `SELECT id, driver_id, available_seats, status, departure_time
+      `SELECT id, driver_id, available_seats, status, departure_time, cost_type
        FROM rides
        WHERE id = $1
        FOR UPDATE`,
@@ -64,6 +65,14 @@ router.post("/", requireVerified, async (req, res) => {
     }
     if (ride.available_seats < seats) {
       return rollbackWith(409, "Yeterli boş koltuk kalmadı.", "SEATS_UNAVAILABLE");
+    }
+    // Ücretli yolculukta ödeme uygulamada değil, elden yapılır: yolcu bunu onaylamadan istek gönderemez.
+    if (ride.cost_type === "paid" && costAcknowledged !== true) {
+      return rollbackWith(
+        400,
+        "Bu yolculuk ücretli. Ödemenin elden yapılacağını onaylaman gerekiyor.",
+        "COST_NOT_ACKNOWLEDGED",
+      );
     }
 
     // Son yanıt zamanı: şimdi + 30 dk, ama kalkıştan sonra olamaz.
@@ -111,7 +120,7 @@ router.post("/", requireVerified, async (req, res) => {
 router.get("/mine", async (req, res) => {
   const result = await pool.query(
     `SELECT b.id, b.status, b.seats_requested, b.pickup_point, b.requested_at, b.expires_at, b.responded_at,
-            r.id AS ride_id, r.origin_name, r.destination_name, r.departure_time,
+            r.id AS ride_id, r.origin_name, r.destination_name, r.departure_time, r.cost_type,
             u.full_name AS driver_name, u.avg_rating AS driver_rating
      FROM bookings b
      JOIN rides r ON r.id = b.ride_id

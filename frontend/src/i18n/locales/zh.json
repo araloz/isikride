@@ -70,7 +70,8 @@
       "SIGNUP_NOT_FOUND": "未找到待完成的注册，请重新填写信息。",
       "REASON_NEEDS_RIDE": "在个人资料页只能举报不当或虚假资料。行程问题请在行程页面举报。",
       "NOT_IN_RIDE": "你举报的人不在此行程中。",
-      "RIDE_NOT_FINISHED": "行程完成后才能举报行程问题。"
+      "RIDE_NOT_FINISHED": "行程完成后才能举报行程问题。",
+      "COST_NOT_ACKNOWLEDGED": "此行程收费：请确认费用将直接付给司机。"
     }
   },
   "nav": {
@@ -220,7 +221,6 @@
     "note": "备注：",
     "createdAt": "发布日期：",
     "price": "费用：",
-    "priceText": "免费 / 现金分摊（无应用内支付）",
     "requestSeat": "申请座位",
     "plateHidden": "申请确认后可见车牌。"
   },
@@ -252,7 +252,8 @@
       "past": "所选时间已过，请选择更晚的时间。",
       "carModel": "填写车辆（品牌 / 型号）。",
       "carPlate": "填写车牌。",
-      "plateInvalid": "车牌无效（例如 34 ABC 123）。"
+      "plateInvalid": "车牌无效（例如 34 ABC 123）。",
+      "cost": "请选择费用：免费或收费。"
     },
     "carTitle": "你的车辆",
     "carModel": "车辆（品牌 / 型号）",
@@ -692,5 +693,21 @@
     "skip": "暂时跳过",
     "later": "你可以随时在 个人资料 → 编辑 中修改。",
     "saved": "偏好已保存"
+  },
+  "cost": {
+    "title": "费用",
+    "free": "免费",
+    "paid": "收费",
+    "freeHint": "乘客无需付费。",
+    "paidHint": "油费 + 高速/过桥费与乘客分摊。",
+    "noInApp": "应用内不进行支付。",
+    "any": "全部",
+    "detailFree": "免费 — 乘客无需付费。",
+    "detailPaid": "收费 — 分摊油费 + 高速/过桥费（应用内不支付）。",
+    "passengerNoticeTitle": "此行程收费",
+    "passengerNotice": "费用不在应用内支付，而是以现金或银行转账（IBAN）直接付给司机。请在出发前通过消息商定金额。",
+    "acknowledge": "明白了，我会直接付给司机。",
+    "driverNoticeTitle": "收费行程",
+    "driverNotice": "应用不收取任何款项。建议提前通过消息告诉乘客金额。以营利为目的载客是不合法的，只分摊费用即可。"
   }
 }

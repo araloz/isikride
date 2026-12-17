@@ -265,7 +265,7 @@ export default function RideDetailPage() {
           </p>
         )}
         <p className="detail-line">
-          <strong>{t("detail.price")}</strong> {t("detail.priceText")}
+          <strong>{t("detail.price")}</strong> {t(ride.costType === "paid" ? "cost.detailPaid" : "cost.detailFree")}
         </p>
 
         {isDone && pendingReviews.length > 0 && (

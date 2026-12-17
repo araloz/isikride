@@ -70,7 +70,8 @@
       "SIGNUP_NOT_FOUND": "No pending sign-up found. Enter your details again.",
       "REASON_NEEDS_RIDE": "From a profile you can only report an inappropriate or fake profile. Report trip problems on the trip's page.",
       "NOT_IN_RIDE": "The person you reported is not on this trip.",
-      "RIDE_NOT_FINISHED": "You can report trip problems after the trip is completed."
+      "RIDE_NOT_FINISHED": "You can report trip problems after the trip is completed.",
+      "COST_NOT_ACKNOWLEDGED": "This ride is paid: please confirm that payment is made directly to the driver."
     }
   },
   "nav": {
@@ -223,7 +224,6 @@
     "note": "Note:",
     "createdAt": "Posted on:",
     "price": "Price:",
-    "priceText": "free / split in cash (no in-app payment)",
     "requestSeat": "Request a seat",
     "plateHidden": "The plate is shown once your request is confirmed."
   },
@@ -255,7 +255,8 @@
       "past": "The time you chose is in the past; pick a later time.",
       "carModel": "Enter your car (make / model).",
       "carPlate": "Enter your plate.",
-      "plateInvalid": "The plate is not valid (e.g. 34 ABC 123)."
+      "plateInvalid": "The plate is not valid (e.g. 34 ABC 123).",
+      "cost": "Choose the cost: free or paid."
     },
     "carTitle": "Your car",
     "carModel": "Car (make / model)",
@@ -704,5 +705,21 @@
     "skip": "Skip for now",
     "later": "You can change them anytime from Profile → Edit.",
     "saved": "Your preferences were saved"
+  },
+  "cost": {
+    "title": "Cost",
+    "free": "Free",
+    "paid": "Paid",
+    "freeHint": "Passengers pay nothing.",
+    "paidHint": "Fuel + highway/bridge tolls are shared with passengers.",
+    "noInApp": "No payments are made in the app.",
+    "any": "All",
+    "detailFree": "Free — passengers pay nothing.",
+    "detailPaid": "Paid — fuel + highway/bridge tolls are shared (no in-app payment).",
+    "passengerNoticeTitle": "This ride is paid",
+    "passengerNotice": "Payment isn't made in the app; you pay the driver in cash or by bank transfer (IBAN). Agree on the amount by message before the ride.",
+    "acknowledge": "Got it, I'll pay the driver directly.",
+    "driverNoticeTitle": "Paid ride",
+    "driverNotice": "The app doesn't take payments. We recommend telling passengers the amount by message in advance. Carrying passengers for profit is not legal; only share the costs."
   }
 }

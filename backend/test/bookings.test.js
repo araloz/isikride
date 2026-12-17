@@ -106,6 +106,32 @@ describe("Koltuk isteği gönderme", () => {
   });
 });
 
+describe("Ücretli ilana koltuk isteği", () => {
+  it("yolcu elden ödemeyi onaylamadan istek gönderemez", async () => {
+    const driver = await createUser();
+    const passenger = await createUser();
+    const ride = await createRide(driver, { costType: "paid" });
+
+    for (const costAcknowledged of [undefined, false, "true"]) {
+      const res = await api(passenger).post("/api/bookings").send({ rideId: ride.id, seats: 1, costAcknowledged });
+      assert.equal(res.status, 400, String(costAcknowledged));
+      assert.equal(res.body.code, "COST_NOT_ACKNOWLEDGED");
+    }
+    assert.equal((await getRide(ride.id)).available_seats, 3); // koltuk ayrılmadı
+
+    const ok = await api(passenger).post("/api/bookings").send({ rideId: ride.id, seats: 1, costAcknowledged: true });
+    assert.equal(ok.status, 201);
+  });
+
+  it("ücretsiz ilanda onay gerekmez", async () => {
+    const driver = await createUser();
+    const passenger = await createUser();
+    const ride = await createRide(driver, { costType: "free" });
+    const res = await api(passenger).post("/api/bookings").send({ rideId: ride.id, seats: 1 });
+    assert.equal(res.status, 201);
+  });
+});
+
 describe("Sürücünün cevabı", () => {
   it("sürücü onaylar: istek 'onaylandı' olur, koltuk ayrılı kalır", async () => {
     const driver = await createUser();

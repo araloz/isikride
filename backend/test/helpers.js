@@ -57,6 +57,7 @@ export function rideBody(overrides = {}, minutesFromNow = 120) {
     destinationLng: 29.0291,
     departureTime: new Date(Date.now() + minutesFromNow * 60 * 1000).toISOString(),
     totalSeats: 3,
+    costType: "free",
     ...overrides,
   };
 }
@@ -68,9 +69,9 @@ export async function createRide(driver, overrides = {}, minutesFromNow = 120) {
   return res.body.ride;
 }
 
-// API ile koltuk isteği oluşturur.
+// API ile koltuk isteği oluşturur. (Ücretli ilanda yolcu "elden ödeme" uyarısını onaylamış sayılır.)
 export async function requestSeat(passenger, ride, seats = 1) {
-  const res = await api(passenger).post("/api/bookings").send({ rideId: ride.id, seats });
+  const res = await api(passenger).post("/api/bookings").send({ rideId: ride.id, seats, costAcknowledged: true });
   if (res.status !== 201) throw new Error(`İstek oluşturulamadı: ${res.status} ${JSON.stringify(res.body)}`);
   return res.body.booking;
 }

@@ -70,7 +70,8 @@
       "SIGNUP_NOT_FOUND": "Bekleyen bir kayıt bulunamadı. Bilgilerini yeniden gir.",
       "REASON_NEEDS_RIDE": "Profilden sadece uygunsuz ya da sahte profil bildirilebilir. Yolculukla ilgili sorunları yolculuğun sayfasından bildir.",
       "NOT_IN_RIDE": "Bildirdiğin kişi bu yolculukta değil.",
-      "RIDE_NOT_FINISHED": "Yolculuk tamamlandıktan sonra bildirebilirsin."
+      "RIDE_NOT_FINISHED": "Yolculuk tamamlandıktan sonra bildirebilirsin.",
+      "COST_NOT_ACKNOWLEDGED": "Bu yolculuk ücretli: ödemenin elden yapılacağını onaylaman gerekiyor."
     }
   },
   "nav": {
@@ -220,7 +221,6 @@
     "note": "Not:",
     "createdAt": "İlan tarihi:",
     "price": "Ücret:",
-    "priceText": "ücretsiz / nakit paylaşımlı (uygulama içi ödeme yok)",
     "requestSeat": "Koltuk İste",
     "plateHidden": "Plaka, isteğin onaylanınca görünür."
   },
@@ -252,7 +252,8 @@
       "past": "Seçtiğin saat geçmişte kaldı, ileri bir saat seç.",
       "carModel": "Araç bilgisini (marka / model) yaz.",
       "carPlate": "Plakanı yaz.",
-      "plateInvalid": "Plaka geçerli değil (ör. 34 ABC 123)."
+      "plateInvalid": "Plaka geçerli değil (ör. 34 ABC 123).",
+      "cost": "Ücret durumunu seç: ücretsiz ya da ücretli."
     },
     "carTitle": "Aracın",
     "carModel": "Araç bilgisi (marka / model)",
@@ -692,5 +693,21 @@
     "skip": "Şimdilik geç",
     "later": "İstediğin zaman Profil → Düzenle'den değiştirebilirsin.",
     "saved": "Tercihlerin kaydedildi"
+  },
+  "cost": {
+    "title": "Ücret",
+    "free": "Ücretsiz",
+    "paid": "Ücretli",
+    "freeHint": "Yolcular hiçbir şey ödemez.",
+    "paidHint": "Benzin + otoban/köprü masrafı yolcularla paylaşılır.",
+    "noInApp": "Uygulama içinde ödeme yapılmaz.",
+    "any": "Tümü",
+    "detailFree": "Ücretsiz — yolcular hiçbir şey ödemez.",
+    "detailPaid": "Ücretli — benzin + otoban/köprü masrafı paylaşılır (uygulama içinde ödeme yok).",
+    "passengerNoticeTitle": "Bu yolculuk ücretli",
+    "passengerNotice": "Ödeme uygulamada değil, elden ya da IBAN ile sürücüye yapılır. Tutarı yolculuktan önce mesajla konuşun.",
+    "acknowledge": "Anladım, ödemeyi sürücüyle elden yapacağım.",
+    "driverNoticeTitle": "Ücretli yolculuk",
+    "driverNotice": "Uygulama ödeme almaz. Yolculara tutarı önceden mesajla söylemeni öneririz. Kâr amaçlı taşımacılık yasal değildir; sadece masrafı paylaşın."
   }
 }

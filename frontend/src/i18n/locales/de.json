@@ -70,7 +70,8 @@
       "SIGNUP_NOT_FOUND": "Keine offene Registrierung gefunden. Gib deine Daten erneut ein.",
       "REASON_NEEDS_RIDE": "Über ein Profil kannst du nur ein unangemessenes oder gefälschtes Profil melden. Fahrtprobleme meldest du auf der Seite der Fahrt.",
       "NOT_IN_RIDE": "Die gemeldete Person ist nicht Teil dieser Fahrt.",
-      "RIDE_NOT_FINISHED": "Probleme mit einer Fahrt kannst du melden, nachdem sie abgeschlossen ist."
+      "RIDE_NOT_FINISHED": "Probleme mit einer Fahrt kannst du melden, nachdem sie abgeschlossen ist.",
+      "COST_NOT_ACKNOWLEDGED": "Diese Fahrt ist kostenpflichtig: Bitte bestätige, dass die Zahlung direkt an den Fahrer erfolgt."
     }
   },
   "nav": {
@@ -222,7 +223,6 @@
     "note": "Hinweis:",
     "createdAt": "Eingestellt am:",
     "price": "Preis:",
-    "priceText": "kostenlos / bar geteilt (keine Zahlung in der App)",
     "requestSeat": "Platz anfragen",
     "plateHidden": "Das Kennzeichen wird nach Bestätigung angezeigt."
   },
@@ -254,7 +254,8 @@
       "past": "Die gewählte Zeit liegt in der Vergangenheit; wähle eine spätere.",
       "carModel": "Gib dein Auto ein (Marke / Modell).",
       "carPlate": "Gib dein Kennzeichen ein.",
-      "plateInvalid": "Das Kennzeichen ist ungültig (z. B. 34 ABC 123)."
+      "plateInvalid": "Das Kennzeichen ist ungültig (z. B. 34 ABC 123).",
+      "cost": "Wähle die Kosten: kostenlos oder kostenpflichtig."
     },
     "carTitle": "Dein Auto",
     "carModel": "Auto (Marke / Modell)",
@@ -694,5 +695,21 @@
     "skip": "Jetzt überspringen",
     "later": "Du kannst sie jederzeit unter Profil → Bearbeiten ändern.",
     "saved": "Deine Präferenzen wurden gespeichert"
+  },
+  "cost": {
+    "title": "Kosten",
+    "free": "Kostenlos",
+    "paid": "Kostenpflichtig",
+    "freeHint": "Mitfahrende zahlen nichts.",
+    "paidHint": "Benzin + Autobahn-/Brückenmaut werden mit den Mitfahrenden geteilt.",
+    "noInApp": "In der App wird nicht bezahlt.",
+    "any": "Alle",
+    "detailFree": "Kostenlos – Mitfahrende zahlen nichts.",
+    "detailPaid": "Kostenpflichtig – Benzin + Autobahn-/Brückenmaut werden geteilt (keine Zahlung in der App).",
+    "passengerNoticeTitle": "Diese Fahrt ist kostenpflichtig",
+    "passengerNotice": "Bezahlt wird nicht in der App, sondern bar oder per Überweisung (IBAN) an den Fahrer. Klärt den Betrag vor der Fahrt per Nachricht.",
+    "acknowledge": "Verstanden, ich bezahle den Fahrer direkt.",
+    "driverNoticeTitle": "Kostenpflichtige Fahrt",
+    "driverNotice": "Die App nimmt keine Zahlungen an. Nenne den Mitfahrenden den Betrag am besten vorab per Nachricht. Personenbeförderung mit Gewinnabsicht ist nicht erlaubt; teilt nur die Kosten."
   }
 }

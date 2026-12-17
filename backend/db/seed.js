@@ -102,11 +102,11 @@ try {
   async function ride(driver, from, to, departure, seats, options = {}) {
     const result = await client.query(
       `INSERT INTO rides (driver_id, origin_name, origin_lat, origin_lng, destination_name, dest_lat, dest_lng,
-                          departure_time, total_seats, available_seats, status, notes, options)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9, $10, $11, $12)
+                          departure_time, total_seats, available_seats, status, notes, options, cost_type)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9, $10, $11, $12, $13)
        RETURNING id, departure_time`,
       [driver.id, from.name, from.lat, from.lng, to.name, to.lat, to.lng, departure, seats,
-       options.status || "active", options.notes || null, options.rideOptions || []],
+       options.status || "active", options.notes || null, options.rideOptions || [], options.costType || "free"],
     );
     const r = result.rows[0];
     for (const [i, stop] of (options.stops || []).entries()) {
@@ -146,7 +146,7 @@ try {
   // Yaklaşan ilanlar
   const r1 = await ride(ahmet, P.sile, P.kadikoy, at(1, "17:30"), 3, {
     stops: [P.umraniye], notes: "Ümraniye Metro'da da durabilirim.",
-    rideOptions: ["large_items", "no_smoking", "music"],
+    rideOptions: ["large_items", "no_smoking", "music"], costType: "paid",
   });
   const r1Elif = await booking(r1, elif, "confirmed", 1, "Kampüs ana kapı");
   await booking(r1, can, "pending", 1, "Kampüs otoparkı");
@@ -158,7 +158,7 @@ try {
   await booking(r2, ece, "confirmed");                       // → dolu
 
   await ride(mert, P.atasehir, P.sile, at(2, "08:15"), 4, {
-    stops: [P.cekmekoy], rideOptions: ["large_items", "pets_ok", "food_ok", "chatty"],
+    stops: [P.cekmekoy], rideOptions: ["large_items", "pets_ok", "food_ok", "chatty"], costType: "paid",
   });
   const r4 = await ride(ahmet, P.kadikoy, P.sile, at(1, "08:00"), 3, {
     stops: [P.uskudar, P.umraniye], rideOptions: ["no_luggage", "no_smoking", "music", "chatty"],

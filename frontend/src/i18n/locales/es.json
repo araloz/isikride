@@ -70,7 +70,8 @@
       "SIGNUP_NOT_FOUND": "No hay un registro pendiente. Vuelve a introducir tus datos.",
       "REASON_NEEDS_RIDE": "Desde un perfil solo puedes denunciar un perfil inapropiado o falso. Denuncia los problemas del viaje desde su página.",
       "NOT_IN_RIDE": "La persona denunciada no está en este viaje.",
-      "RIDE_NOT_FINISHED": "Puedes denunciar problemas del viaje cuando el viaje haya terminado."
+      "RIDE_NOT_FINISHED": "Puedes denunciar problemas del viaje cuando el viaje haya terminado.",
+      "COST_NOT_ACKNOWLEDGED": "Este viaje es de pago: confirma que el pago se hace directamente al conductor."
     }
   },
   "nav": {
@@ -222,7 +223,6 @@
     "note": "Nota:",
     "createdAt": "Publicado el:",
     "price": "Precio:",
-    "priceText": "gratis / compartido en efectivo (sin pago en la app)",
     "requestSeat": "Pedir plaza",
     "plateHidden": "La matrícula se muestra cuando se confirme tu solicitud."
   },
@@ -254,7 +254,8 @@
       "past": "La hora elegida ya pasó; elige una más tarde.",
       "carModel": "Escribe tu coche (marca / modelo).",
       "carPlate": "Escribe tu matrícula.",
-      "plateInvalid": "La matrícula no es válida (p. ej. 34 ABC 123)."
+      "plateInvalid": "La matrícula no es válida (p. ej. 34 ABC 123).",
+      "cost": "Elige el coste: gratis o de pago."
     },
     "carTitle": "Tu coche",
     "carModel": "Coche (marca / modelo)",
@@ -694,5 +695,21 @@
     "skip": "Omitir por ahora",
     "later": "Puedes cambiarlas cuando quieras en Perfil → Editar.",
     "saved": "Tus preferencias se guardaron"
+  },
+  "cost": {
+    "title": "Coste",
+    "free": "Gratis",
+    "paid": "De pago",
+    "freeHint": "Los pasajeros no pagan nada.",
+    "paidHint": "Gasolina + peajes de autopista/puente se comparten con los pasajeros.",
+    "noInApp": "No se paga dentro de la app.",
+    "any": "Todos",
+    "detailFree": "Gratis — los pasajeros no pagan nada.",
+    "detailPaid": "De pago — se comparten gasolina + peajes de autopista/puente (sin pago en la app).",
+    "passengerNoticeTitle": "Este viaje es de pago",
+    "passengerNotice": "El pago no se hace en la app: pagas al conductor en efectivo o por transferencia (IBAN). Acordad el importe por mensaje antes del viaje.",
+    "acknowledge": "Entendido, pagaré directamente al conductor.",
+    "driverNoticeTitle": "Viaje de pago",
+    "driverNotice": "La app no cobra pagos. Te recomendamos decir el importe a los pasajeros por mensaje con antelación. Transportar pasajeros con ánimo de lucro no es legal; solo compartid los gastos."
   }
 }

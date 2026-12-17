@@ -1,4 +1,4 @@
-import { EXCLUSIVE_RIDE_OPTIONS, RIDE_OPTIONS } from "./constants.js";
+import { COST_TYPES, EXCLUSIVE_RIDE_OPTIONS, RIDE_OPTIONS } from "./constants.js";
 
 const MAX_STOPS = 5;
 const MAX_NAME_LENGTH = 100;
@@ -31,6 +31,7 @@ export function validateRide(body){
         notes,
         stops = [],
         options = [],
+        costType,
     } = body;
 
     if(!isValidName(originName) || !isValidName(destinationName)){
@@ -67,6 +68,11 @@ export function validateRide(body){
         if(!isValidName(stop.name) || !isValidLat(stop.lat) || !isValidLng(stop.lng)){
             return "Duraklardan biri geçersiz bir ad veya koordinata sahip.";
         }
+    }
+
+    // Ücret durumu ilan verirken mutlaka seçilmeli (varsayılan yok).
+    if(!COST_TYPES.includes(costType)){
+        return "Ücret durumu seçilmeli: ücretsiz ya da ücretli (benzin + otoban/köprü).";
     }
 
     return validateRideOptions(options);

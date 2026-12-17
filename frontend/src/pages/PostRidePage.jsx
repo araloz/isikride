@@ -14,6 +14,7 @@ import PlacePicker from "../components/PlacePicker.jsx";
 import RouteMap from "../components/RouteMap.jsx";
 import SeatStepper from "../components/SeatStepper.jsx";
 import RideOptionPicker from "../components/RideOptionPicker.jsx";
+import CostTypePicker from "../components/CostTypePicker.jsx";
 import { rideOptionsFromProfile } from "../utils/rideOptions.js";
 import { LOOKING_UP_PLACE_NAME } from "../utils/geocode.js";
 import {
@@ -58,6 +59,8 @@ export default function PostRidePage() {
   const [date, setDate] = useState(todayInputValue());
   const [time, setTime] = useState("");
   const [seats, setSeats] = useState(DEFAULT_SEATS);
+  // Ücret: "free" | "paid". Varsayılan YOK: sürücü bilerek seçsin.
+  const [costType, setCostType] = useState("");
   const [notes, setNotes] = useState("");
   // Yolculuk seçenekleri (bagaj, sigara, müzik...): profildeki SÜRÜCÜ tercihleriyle önceden işaretli gelir.
   const [rideOptions, setRideOptions] = useState(() => rideOptionsFromProfile(user.driverPreferences));
@@ -106,6 +109,7 @@ export default function PostRidePage() {
   if (!date) blockers.push("date");
   if (!time) blockers.push("time");
   if (isPast) blockers.push("past");
+  if (!costType) blockers.push("cost");
   if (carModel.trim() === "") blockers.push("carModel");
   if (carPlate.trim() === "") blockers.push("carPlate");
   else if (!isValidPlate(carPlate)) blockers.push("plateInvalid");
@@ -172,7 +176,8 @@ export default function PostRidePage() {
       departureTime: departure.toISOString(), // UTC, ör. "2026-11-24T14:00:00.000Z"
       totalSeats: seats,
       stops: stops.map((s) => toApiPlace(s.place)),
-      options: rideOptions
+      options: rideOptions,
+      costType
     };
     if (notes.trim() !== "") body.notes = notes.trim();
 
@@ -274,6 +279,19 @@ export default function PostRidePage() {
         <div className="field">
           <label className="field-label" htmlFor="seats">{t("post.seats")}</label>
           <SeatStepper id="seats" value={seats} min={MIN_SEATS} max={MAX_SEATS} onChange={setSeats} />
+        </div>
+
+        <div className="field">
+          <span className="field-label">{t("cost.title")}</span>
+          <CostTypePicker value={costType} onChange={setCostType} />
+          {costType === "paid" ? (
+            <div className="cost-notice" role="note">
+              <p className="cost-notice-title">⚠️ {t("cost.driverNoticeTitle")}</p>
+              <p className="cost-notice-text">{t("cost.driverNotice")}</p>
+            </div>
+          ) : (
+            <p className="field-hint">{t("cost.noInApp")}</p>
+          )}
         </div>
 
         <h3 className="profile-subtitle">🚗 {t("post.carTitle")}</h3>

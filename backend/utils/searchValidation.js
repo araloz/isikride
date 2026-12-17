@@ -2,7 +2,7 @@
 // Adresteki (query string) her değer YAZI olarak gelir: "41.17", "2" gibi; burada sayıya çeviriyoruz.
 // Dönüş: { error } ya da { filters }
 
-import { RIDE_OPTIONS } from "./constants.js";
+import { COST_TYPES, RIDE_OPTIONS } from "./constants.js";
 
 const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;     // 2026-12-05
 const TIME_FORMAT = /^([01]\d|2[0-3]):[0-5]\d$/; // 00:00 – 23:59
@@ -88,6 +88,14 @@ export function parseSearchQuery(query) {
       return { error: `options şunlardan oluşmalı: ${RIDE_OPTIONS.join(", ")}` };
     }
     if (options.length > 0) filters.options = options;
+  }
+
+  // cost=free | paid
+  if (query.cost !== undefined && query.cost !== "") {
+    if (!COST_TYPES.includes(query.cost)) {
+      return { error: `cost şunlardan biri olmalı: ${COST_TYPES.join(", ")}` };
+    }
+    filters.costType = query.cost;
   }
 
   if (!SORT_OPTIONS.includes(filters.sort)) {

@@ -51,7 +51,9 @@ export default function TripCard({ ride }) {
           {pendingCount > 0 ? (
             <span className="tag tag--star">🔔 {t("booking.pendingCount", { count: pendingCount })}</span>
           ) : (
-            <span className="tag tag--success">{t("common.free")}</span>
+            <span className={`tag ${ride.costType === "paid" ? "tag--cost-paid" : "tag--success"}`}>
+              {ride.costType === "paid" ? `⛽ ${t("cost.paid")}` : t("common.free")}
+            </span>
           )}
           {distance && <span className="tag tag--muted">📍 {distance}</span>}
           <RideOptionTags options={ride.options} compact />
