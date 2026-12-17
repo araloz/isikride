@@ -183,7 +183,8 @@
     },
     "loadMore": "Daha çox göstər",
     "distanceKm": "{{km}} km uzaqda",
-    "placeNotFound": "“{{places}}” xəritədə tapılmadı; axtarışa daxil edilmədi."
+    "placeNotFound": "“{{places}}” xəritədə tapılmadı; axtarışa daxil edilmədi.",
+    "options": "Səfər xüsusiyyətləri"
   },
   "myRides": {
     "title": "Səfərlərim",
@@ -233,7 +234,7 @@
     "pastTime": "⚠ Keçmiş saat seçmisən. Zəhmət olmasa sonrakı vaxt seç.",
     "seats": "Boş yer",
     "notes": "Qeyd",
-    "notesPlaceholder": "Məs. Baqajda yer var, kampus qapısında gözləyirəm",
+    "notesPlaceholder": "məs. Kampus qapısında gözləyirəm",
     "preview": "Marşrut önizləməsi",
     "bookingWarning": "⚠ Yer sorğularına {{minutes}} dəqiqə ərzində cavab verməlisən.",
     "submit": "Elanı yayımla",
@@ -634,5 +635,23 @@
     "ctaTitle": "Yolun açıq olsun!",
     "ctaText": "Hesabın varsa daxil ol, yoxdursa bir dəqiqəyə qoşul.",
     "footer": "Işık Universiteti tələbələri tərəfindən, tələbələr üçün."
+  },
+  "rideOptions": {
+    "title": "Bu səfərdə",
+    "hint": "Sərnişinlərin bilməli olduqlarını işarələ. Profildəki seçimlərinə görə əvvəlcədən seçilib.",
+    "groups": {
+      "luggage": "Əşya (birini seç)",
+      "rules": "Avtomobil qaydaları",
+      "vibe": "Səfər mühiti"
+    },
+    "no_luggage": "Baqaj yeri yoxdur",
+    "small_bag_only": "Yalnız kiçik çanta",
+    "large_items": "Böyük əşya sığar (çamadan və s.)",
+    "no_smoking": "Siqaret çəkilmir",
+    "pets_ok": "Ev heyvanı ola bilər",
+    "food_ok": "Yemək-içmək olar",
+    "music": "Musiqi açıq",
+    "chatty": "Söhbətli səfər",
+    "quiet": "Sakit səfər"
   }
 }

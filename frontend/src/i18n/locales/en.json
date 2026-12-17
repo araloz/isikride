@@ -185,7 +185,8 @@
     },
     "loadMore": "Show more",
     "distanceKm": "{{km}} km away",
-    "placeNotFound": "“{{places}}” wasn't found on the map, so it was left out of the search."
+    "placeNotFound": "“{{places}}” wasn't found on the map, so it was left out of the search.",
+    "options": "Trip features"
   },
   "myRides": {
     "title": "My rides",
@@ -236,7 +237,7 @@
     "pastTime": "⚠ That time is in the past. Please pick a later time.",
     "seats": "Free seats",
     "notes": "Note",
-    "notesPlaceholder": "e.g. Room in the boot, I'll wait at the campus gate",
+    "notesPlaceholder": "e.g. I'll wait at the campus gate",
     "preview": "Route preview",
     "bookingWarning": "⚠ You must answer seat requests within {{minutes}} minutes.",
     "submit": "Publish ride",
@@ -646,5 +647,23 @@
     "ctaTitle": "Have a good ride!",
     "ctaText": "Log in if you have an account, or join us in a minute.",
     "footer": "Made by Işık University students, for students."
+  },
+  "rideOptions": {
+    "title": "On this trip",
+    "hint": "Tick what passengers should know. Pre-selected from your profile preferences.",
+    "groups": {
+      "luggage": "Luggage (pick one)",
+      "rules": "Car rules",
+      "vibe": "Trip vibe"
+    },
+    "no_luggage": "No luggage space",
+    "small_bag_only": "Small bag only",
+    "large_items": "Fits large items (suitcase etc.)",
+    "no_smoking": "No smoking",
+    "pets_ok": "Pets allowed",
+    "food_ok": "Food & drinks OK",
+    "music": "Music on",
+    "chatty": "Chatty ride",
+    "quiet": "Quiet ride"
   }
 }

@@ -15,6 +15,7 @@ import RideRequestsList from "../components/RideRequestsList.jsx";
 import RideActions from "../components/RideActions.jsx";
 import LiveTrackingPanel from "../components/LiveTrackingPanel.jsx";
 import ReportForm from "../components/ReportForm.jsx";
+import RideOptionTags from "../components/RideOptionTags.jsx";
 import { useLiveTracking, useShareLocation } from "../hooks/useTracking.js";
 import { useSocketEvent } from "../realtime/socket.js";
 import { getRideStatusInfo } from "../utils/rideStatus.js";
@@ -228,6 +229,12 @@ export default function RideDetailPage() {
           <p className="field-hint">{t("detail.plateHidden")}</p>
         )}
 
+        {ride.options.length > 0 && (
+          <div className="detail-line ride-options-detail">
+            <strong>{t("rideOptions.title")}</strong>
+            <RideOptionTags options={ride.options} />
+          </div>
+        )}
         {ride.notes && (
           <p className="detail-line">
             <strong>{t("detail.note")}</strong> {ride.notes}

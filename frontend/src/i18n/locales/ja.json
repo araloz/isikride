@@ -183,7 +183,8 @@
     },
     "loadMore": "もっと見る",
     "distanceKm": "{{km}} km 先",
-    "placeNotFound": "「{{places}}」は地図で見つからず、検索に含めませんでした。"
+    "placeNotFound": "「{{places}}」は地図で見つからず、検索に含めませんでした。",
+    "options": "ライドの特徴"
   },
   "myRides": {
     "title": "マイ相乗り",
@@ -233,7 +234,7 @@
     "pastTime": "⚠ 過去の時刻です。これから先の時刻を選んでください。",
     "seats": "空席数",
     "notes": "メモ",
-    "notesPlaceholder": "例：トランクに空きあり、キャンパスの門で待ちます",
+    "notesPlaceholder": "例：キャンパスの門で待っています",
     "preview": "ルートのプレビュー",
     "bookingWarning": "⚠ 座席リクエストには {{minutes}} 分以内に返信してください。",
     "submit": "投稿する",
@@ -634,5 +635,23 @@
     "ctaTitle": "よい旅を！",
     "ctaText": "アカウントをお持ちならログイン、なければ1分で参加できます。",
     "footer": "Işık大学の学生による、学生のためのアプリ。"
+  },
+  "rideOptions": {
+    "title": "このライドでは",
+    "hint": "同乗者に知ってほしいことにチェックを入れてください。プロフィールの好みから事前に選択されています。",
+    "groups": {
+      "luggage": "荷物（1つ選択）",
+      "rules": "車内ルール",
+      "vibe": "雰囲気"
+    },
+    "no_luggage": "荷物スペースなし",
+    "small_bag_only": "小さいバッグのみ",
+    "large_items": "大きな荷物OK（スーツケースなど）",
+    "no_smoking": "禁煙",
+    "pets_ok": "ペット可",
+    "food_ok": "飲食OK",
+    "music": "音楽あり",
+    "chatty": "おしゃべりOK",
+    "quiet": "静かに過ごしたい"
   }
 }

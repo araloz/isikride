@@ -98,11 +98,11 @@ try {
   async function ride(driver, from, to, departure, seats, options = {}) {
     const result = await client.query(
       `INSERT INTO rides (driver_id, origin_name, origin_lat, origin_lng, destination_name, dest_lat, dest_lng,
-                          departure_time, total_seats, available_seats, status, notes)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9, $10, $11)
+                          departure_time, total_seats, available_seats, status, notes, options)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9, $10, $11, $12)
        RETURNING id, departure_time`,
       [driver.id, from.name, from.lat, from.lng, to.name, to.lat, to.lng, departure, seats,
-       options.status || "active", options.notes || null],
+       options.status || "active", options.notes || null, options.rideOptions || []],
     );
     const r = result.rows[0];
     for (const [i, stop] of (options.stops || []).entries()) {
@@ -141,19 +141,26 @@ try {
 
   // Yaklaşan ilanlar
   const r1 = await ride(ahmet, P.sile, P.kadikoy, at(1, "17:30"), 3, {
-    stops: [P.umraniye], notes: "Bagajda yer var. Ümraniye Metro'da da durabilirim.",
+    stops: [P.umraniye], notes: "Ümraniye Metro'da da durabilirim.",
+    rideOptions: ["large_items", "no_smoking", "music"],
   });
   const r1Elif = await booking(r1, elif, "confirmed", 1, "Kampüs ana kapı");
   await booking(r1, can, "pending", 1, "Kampüs otoparkı");
 
-  const r2 = await ride(zeynep, P.maslak, P.taksim, at(2, "18:00"), 2, { notes: "Ders çıkışı 17:30 gibi." });
+  const r2 = await ride(zeynep, P.maslak, P.taksim, at(2, "18:00"), 2, {
+    notes: "Ders çıkışı 17:30 gibi.", rideOptions: ["small_bag_only", "no_smoking", "quiet"],
+  });
   await booking(r2, deniz, "confirmed");
   await booking(r2, ece, "confirmed");                       // → dolu
 
-  await ride(mert, P.atasehir, P.sile, at(2, "08:15"), 4, { stops: [P.cekmekoy] });
-  const r4 = await ride(ahmet, P.kadikoy, P.sile, at(1, "08:00"), 3, { stops: [P.uskudar, P.umraniye] });
+  await ride(mert, P.atasehir, P.sile, at(2, "08:15"), 4, {
+    stops: [P.cekmekoy], rideOptions: ["large_items", "pets_ok", "food_ok", "chatty"],
+  });
+  const r4 = await ride(ahmet, P.kadikoy, P.sile, at(1, "08:00"), 3, {
+    stops: [P.uskudar, P.umraniye], rideOptions: ["no_luggage", "no_smoking", "music", "chatty"],
+  });
   await booking(r4, ece, "pending", 1, "Üsküdar Marmaray çıkışı");
-  await ride(zeynep, P.levent, P.maslak, at(1, "08:30"), 3);
+  await ride(zeynep, P.levent, P.maslak, at(1, "08:30"), 3, { rideOptions: ["no_smoking", "food_ok"] });
 
   // İptal edilmiş ilan
   const cancelled = await ride(mert, P.taksim, P.sile, at(3, "09:00"), 3, { status: "cancelled" });

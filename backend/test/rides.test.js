@@ -110,6 +110,55 @@ describe("Arama ve detay", () => {
   });
 });
 
+describe("Yolculuk seçenekleri", () => {
+  it("ilan seçeneklerle kaydedilir; detayda ve aramada görünür", async () => {
+    const driver = await createUser();
+    const ride = await createRide(driver, { options: ["music", "no_smoking", "large_items", "music"] });
+    // Tekrar edilen bir kez kaydedilir, sıra sabit listedeki gibidir.
+    assert.deepEqual(ride.options, ["large_items", "no_smoking", "music"]);
+
+    const detail = await api(driver).get(`/api/rides/${ride.id}`);
+    assert.deepEqual(detail.body.ride.options, ["large_items", "no_smoking", "music"]);
+
+    const plain = await createRide(driver);
+    assert.deepEqual(plain.options, [], "seçenek verilmezse boş liste");
+  });
+
+  it("bilinmeyen ya da çelişen seçenekler reddedilir", async () => {
+    const driver = await createUser();
+    const conflicts = [
+      ["no_luggage", "small_bag_only"], ["no_luggage", "large_items"], ["small_bag_only", "large_items"],
+      ["chatty", "quiet"],
+    ];
+    for (const options of [["jakuzi"], ...conflicts, "music"]) {
+      const res = await api(driver).post("/api/rides").send(rideBody({ options }));
+      assert.equal(res.status, 400, JSON.stringify(options));
+    }
+  });
+
+  it("aramada seçenek filtresi: istenen seçeneklerin hepsi olan ilanlar gelir", async () => {
+    const driver = await createUser();
+    const searcher = await createUser();
+    const both = await createRide(driver, { options: ["large_items", "no_smoking"] });
+    const onlyLuggage = await createRide(driver, { options: ["large_items"] });
+    const none = await createRide(driver);
+
+    const res = await api(searcher).get("/api/rides?options=large_items,no_smoking");
+    assert.equal(res.status, 200);
+    const ids = res.body.rides.map((r) => r.id);
+    assert.ok(ids.includes(both.id));
+    assert.ok(!ids.includes(onlyLuggage.id));
+    assert.ok(!ids.includes(none.id));
+    assert.ok(res.body.rides.every((r) => r.options.includes("large_items") && r.options.includes("no_smoking")));
+
+    const one = await api(searcher).get("/api/rides?options=large_items");
+    const oneIds = one.body.rides.map((r) => r.id);
+    assert.ok(oneIds.includes(both.id) && oneIds.includes(onlyLuggage.id) && !oneIds.includes(none.id));
+
+    assert.equal((await api(searcher).get("/api/rides?options=jakuzi")).status, 400);
+  });
+});
+
 describe("Başlat / bitir / iptal", () => {
   it("ilanı sadece sahibi başlatabilir, bitirebilir ve iptal edebilir", async () => {
     const driver = await createUser();

@@ -10,6 +10,7 @@ import ErrorBox from "../components/ErrorBox.jsx";
 import SeatStepper from "../components/SeatStepper.jsx";
 import TripCard from "../components/TripCard.jsx";
 import TripCardSkeleton from "../components/TripCardSkeleton.jsx";
+import RideOptionPicker from "../components/RideOptionPicker.jsx";
 import { PLACES } from "../utils/places.js";
 import { normalizeText } from "../utils/search.js";
 import { forwardGeocode } from "../utils/geocode.js";
@@ -21,9 +22,10 @@ const RATING_OPTIONS = ["", "4", "4.5"];
 const SORT_OPTIONS = ["departure", "rating", "seats"];
 
 // URL'deki arama (?from=...&date=...) ↔ form değerleri
-const FILTER_KEYS = ["from", "to", "date", "timeFrom", "timeTo", "seats", "minRating", "sort", "radiusKm"];
+// options: "large_items,no_smoking" (URL'de virgülle ayrılmış yolculuk seçenekleri)
+const FILTER_KEYS = ["from", "to", "date", "timeFrom", "timeTo", "seats", "minRating", "options", "sort", "radiusKm"];
 const EMPTY_FORM = {
-  from: "", to: "", date: "", timeFrom: "", timeTo: "", seats: "", minRating: "", sort: "departure", radiusKm: "3"
+  from: "", to: "", date: "", timeFrom: "", timeTo: "", seats: "", minRating: "", options: "", sort: "departure", radiusKm: "3"
 };
 
 function formFromParams(params) {
@@ -42,7 +44,7 @@ export default function SearchPage() {
 
   const [form, setForm] = useState(() => formFromParams(searchParams));
   const [showFilters, setShowFilters] = useState(() =>
-    ["date", "timeFrom", "timeTo", "seats", "minRating"].some((k) => searchParams.get(k))
+    ["date", "timeFrom", "timeTo", "seats", "minRating", "options"].some((k) => searchParams.get(k))
   );
   // Öneriler ve koordinat bulmak için: ilanlarda geçen yerler
   const [knownPlaces, setKnownPlaces] = useState(PLACES);
@@ -102,7 +104,7 @@ export default function SearchPage() {
         missing.push(values[side].trim());
       }
     }
-    for (const key of ["date", "timeFrom", "timeTo", "seats", "minRating"]) {
+    for (const key of ["date", "timeFrom", "timeTo", "seats", "minRating", "options"]) {
       if (values[key]) filters[key] = values[key];
     }
     if (missing.length > 0) setNotice(t("search.placeNotFound", { places: missing.join(", ") }));
@@ -307,6 +309,14 @@ export default function SearchPage() {
                   </select>
                 </div>
               </div>
+            </div>
+
+            <div className="field">
+              <span className="field-label">{t("search.options")}</span>
+              <RideOptionPicker
+                selected={form.options ? form.options.split(",") : []}
+                onChange={(list) => set("options", list.join(","))}
+              />
             </div>
 
             <div className="field">

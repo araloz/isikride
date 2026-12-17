@@ -27,6 +27,8 @@ export function normalizeRide(raw) {
     availableSeats: Number(raw.available_seats),
     status: raw.status,
     notes: raw.notes ?? "",
+    // İlan verirken işaretlenen seçenekler: ["large_items", "no_smoking", ...]
+    options: raw.options ?? [],
     createdAt: raw.created_at ?? null,
     startedAt: raw.started_at ?? null,
     finishedAt: raw.finished_at ?? null,
@@ -47,7 +49,7 @@ export function normalizeRide(raw) {
 
 // GET /api/rides — yaklaşan, koltuk isteyebileceğin ilanlar.
 // filters: { fromLat, fromLng, toLat, toLng, radiusKm, date (YYYY-MM-DD),
-//            timeFrom, timeTo (HH:MM), seats, minRating, sort, limit, offset }
+//            timeFrom, timeTo (HH:MM), seats, minRating, options ("a,b"), sort, limit, offset }
 // → { rides, hasMore }
 export async function searchRides(filters = {}) {
   const data = await apiFetch(`/rides${toQuery(filters)}`);
@@ -71,7 +73,7 @@ export async function getRide(id) {
   return normalizeRide(data.ride);
 }
 
-// ride: { originName, originLat, ..., departureTime, totalSeats, notes, stops }
+// ride: { originName, originLat, ..., departureTime, totalSeats, notes, stops, options }
 export async function createRide(ride) {
   const data = await apiFetch("/rides", { method: "POST", body: ride });
   return normalizeRide(data.ride);

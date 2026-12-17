@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { getRideStatusInfo } from "../utils/rideStatus.js";
+import RideOptionTags from "./RideOptionTags.jsx";
 import { currentLocale } from "../i18n/index.js";
 import { formatDayLabel, formatRating, formatTime, getInitials } from "../utils/format.js";
 
@@ -53,6 +54,7 @@ export default function TripCard({ ride }) {
             <span className="tag tag--success">{t("common.free")}</span>
           )}
           {distance && <span className="tag tag--muted">📍 {distance}</span>}
+          <RideOptionTags options={ride.options} compact />
         </div>
       </div>
     </Link>

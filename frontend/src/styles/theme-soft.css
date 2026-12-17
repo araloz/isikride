@@ -614,6 +614,63 @@ form[role="search"] .btn {
   gap: 6px;
 }
 
+/* ---- Yolculuk seçenekleri (ilan ver / arama / ilan detayı / kart) ---- */
+.ride-option-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ride-option-group-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-text-muted, #6b6b80);
+}
+
+.ride-option-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ride-option-check {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  line-height: 1;
+  opacity: 0.55;
+}
+
+.ride-option-chip[aria-checked="true"] .ride-option-check {
+  opacity: 1;
+}
+
+/* Tek seçimli grup (eşya): kare kutu yerine yuvarlak seçim işareti */
+.ride-option-group--single .ride-option-check {
+  border-radius: 50%;
+}
+
+.ride-option-group--single .ride-option-chip[aria-checked="true"] .ride-option-check {
+  background: radial-gradient(circle, currentColor 0 38%, transparent 42%);
+}
+
+.ride-options-detail .pref-chips {
+  margin-top: 6px;
+}
+
+.ride-option-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.95rem;
+}
+
 .profile-car {
   display: flex;
   flex-wrap: wrap;

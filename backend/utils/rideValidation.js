@@ -1,3 +1,5 @@
+import { EXCLUSIVE_RIDE_OPTIONS, RIDE_OPTIONS } from "./constants.js";
+
 const MAX_STOPS = 5;
 const MAX_NAME_LENGTH = 100;
 const MAX_NOTES_LENGTH = 500;
@@ -28,6 +30,7 @@ export function validateRide(body){
         totalSeats,
         notes,
         stops = [],
+        options = [],
     } = body;
 
     if(!isValidName(originName) || !isValidName(destinationName)){
@@ -66,5 +69,19 @@ export function validateRide(body){
         }
     }
 
+    return validateRideOptions(options);
+}
+
+// İlan seçenekleri: liste olmalı, sadece bilinen değerler, çelişen ikisi birlikte olamaz.
+export function validateRideOptions(options){
+    if(!Array.isArray(options) || options.some((o) => !RIDE_OPTIONS.includes(o))){
+        return `Geçerli yolculuk seçenekleri: ${RIDE_OPTIONS.join(", ")}`;
+    }
+    for(const group of EXCLUSIVE_RIDE_OPTIONS){
+        const chosen = group.filter((o) => options.includes(o));
+        if(chosen.length > 1){
+            return `Şunlardan sadece biri seçilebilir: ${group.join(", ")}`;
+        }
+    }
     return null;
 }

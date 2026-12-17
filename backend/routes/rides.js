@@ -6,7 +6,7 @@ import { requireVerified } from "../middleware/requireVerified.js";
 import { validateRide } from "../utils/rideValidation.js";
 import { parseSearchQuery } from "../utils/searchValidation.js";
 import { RIDE_TRANSITIONS, RIDE_STATUS_LABELS } from "../utils/rideTransitions.js";
-import { RIDE_START_WINDOW_MINUTES } from "../utils/constants.js";
+import { RIDE_OPTIONS, RIDE_START_WINDOW_MINUTES } from "../utils/constants.js";
 import { broadcastRideEvent } from "../realtime/socket.js";
 
 const router = Router();
@@ -33,7 +33,7 @@ router.post("/", requireVerified, async (req, res) => {
   const {
     originName, originLat, originLng,
     destinationName, destinationLat, destinationLng,
-    departureTime, totalSeats, notes, stops = [],
+    departureTime, totalSeats, notes, stops = [], options = [],
   } = req.body;
 
   const client = await pool.connect();
@@ -43,13 +43,15 @@ router.post("/", requireVerified, async (req, res) => {
     const rideResult = await client.query(
       `INSERT INTO rides (driver_id, origin_name, origin_lat, origin_lng,
                           destination_name, dest_lat, dest_lng,
-                          departure_time, total_seats, available_seats, notes)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9, $10)
+                          departure_time, total_seats, available_seats, notes, options)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9, $10, $11)
        RETURNING *`,
       [
         req.user.id, originName.trim(), originLat, originLng,
         destinationName.trim(), destinationLat, destinationLng,
         departureTime, totalSeats, notes || null,
+        // Aynı seçenek iki kez gelirse bir kez kaydedilir; sıra RIDE_OPTIONS'taki gibi olur.
+        RIDE_OPTIONS.filter((o) => options.includes(o)),
       ],
     );
     const ride = rideResult.rows[0];
@@ -80,7 +82,8 @@ router.post("/", requireVerified, async (req, res) => {
 });
 
 // GET /api/rides → yaklaşan aktif yolculuklar (UC-03)
-// GET /api/rides?fromLat=&fromLng=&toLat=&toLng=&radiusKm=&date=&timeFrom=&timeTo=&seats=&minRating=&sort=&limit=&offset=
+// GET /api/rides?fromLat=&fromLng=&toLat=&toLng=&radiusKm=&date=&timeFrom=&timeTo=&seats=&minRating=&options=&sort=&limit=&offset=
+//   options=large_items,no_smoking → bu seçeneklerin HEPSİ işaretli ilanlar
 // Hiç filtre verilmezse: yaklaşan ilk 50 ilan (eskisi gibi). Bütün filtreler isteğe bağlı (Mockup S04).
 router.get("/", async (req, res) => {
   const parsed = parseSearchQuery(req.query);
@@ -129,6 +132,7 @@ router.get("/", async (req, res) => {
   if (f.timeTo) conditions.push(`${localTime}::time <= ${param(f.timeTo)}`);
   if (f.seats) conditions.push(`r.available_seats >= ${param(f.seats)}`);
   if (f.minRating) conditions.push(`u.avg_rating >= ${param(f.minRating)}`);
+  if (f.options) conditions.push(`r.options @> ${param(f.options)}::text[]`);
 
   const orderBy = {
     departure: "r.departure_time",
@@ -140,7 +144,7 @@ router.get("/", async (req, res) => {
   const result = await pool.query(
     `SELECT r.id, r.origin_name, r.origin_lat, r.origin_lng,
             r.destination_name, r.dest_lat, r.dest_lng,
-            r.departure_time, r.total_seats, r.available_seats, r.status,
+            r.departure_time, r.total_seats, r.available_seats, r.status, r.options,
             u.id AS driver_id, u.full_name AS driver_name, u.avg_rating AS driver_rating
             ${extraColumns.map((column) => `, ${column}`).join("")}
      FROM rides r
@@ -164,7 +168,7 @@ router.get("/", async (req, res) => {
 router.get("/mine", async (req, res) => {
   const ridesResult = await pool.query(
     `SELECT id, origin_name, destination_name, departure_time,
-            total_seats, available_seats, status
+            total_seats, available_seats, status, options
      FROM rides
      WHERE driver_id = $1
      ORDER BY departure_time DESC`,

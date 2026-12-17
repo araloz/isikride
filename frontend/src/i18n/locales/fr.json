@@ -184,7 +184,8 @@
     },
     "loadMore": "Voir plus",
     "distanceKm": "à {{km}} km",
-    "placeNotFound": "« {{places}} » introuvable sur la carte ; ignoré dans la recherche."
+    "placeNotFound": "« {{places}} » introuvable sur la carte ; ignoré dans la recherche.",
+    "options": "Caractéristiques du trajet"
   },
   "myRides": {
     "title": "Mes trajets",
@@ -235,7 +236,7 @@
     "pastTime": "⚠ Cette heure est passée. Choisis une heure plus tard.",
     "seats": "Places libres",
     "notes": "Note",
-    "notesPlaceholder": "ex. Place dans le coffre, j'attends à l'entrée du campus",
+    "notesPlaceholder": "ex. J'attends à l'entrée du campus",
     "preview": "Aperçu de l'itinéraire",
     "bookingWarning": "⚠ Tu dois répondre aux demandes de place sous {{minutes}} minutes.",
     "submit": "Publier le trajet",
@@ -636,5 +637,23 @@
     "ctaTitle": "Bonne route !",
     "ctaText": "Connecte-toi si tu as un compte, sinon rejoins-nous en une minute.",
     "footer": "Créé par des étudiants de l'Université Işık, pour les étudiants."
+  },
+  "rideOptions": {
+    "title": "Pour ce trajet",
+    "hint": "Coche ce que les passagers doivent savoir. Présélectionné selon les préférences de ton profil.",
+    "groups": {
+      "luggage": "Bagages (un seul choix)",
+      "rules": "Règles du véhicule",
+      "vibe": "Ambiance"
+    },
+    "no_luggage": "Pas de place pour les bagages",
+    "small_bag_only": "Petit sac seulement",
+    "large_items": "Objets volumineux possibles (valise, etc.)",
+    "no_smoking": "Non-fumeur",
+    "pets_ok": "Animaux acceptés",
+    "food_ok": "Nourriture et boissons OK",
+    "music": "Musique",
+    "chatty": "Trajet bavard",
+    "quiet": "Trajet calme"
   }
 }

@@ -25,6 +25,22 @@ export const PREFERENCES = [
 export const BIO_MAX_LENGTH = 300;
 
 
+// İlan verirken işaretlenebilen yolculuk seçenekleri (gruplar sadece ekranda başlık için).
+export const RIDE_OPTIONS = [
+  // Eşya (üçünden en fazla biri)
+  "no_luggage", "small_bag_only", "large_items",
+  // Araç kuralları
+  "no_smoking", "pets_ok", "food_ok",
+  // Yolculuk ortamı
+  "music", "chatty", "quiet",
+];
+// Her gruptan en fazla BİR seçenek seçilebilir (birbiriyle çelişenler).
+export const EXCLUSIVE_RIDE_OPTIONS = [
+  ["no_luggage", "small_bag_only", "large_items"],
+  ["chatty", "quiet"],
+];
+
+
 // Güvenlik bildirimi sebepleri.
 export const FLAG_REASONS = ["unsafe_driving", "no_show", "harassment", "fake_profile", "inappropriate_profile", "other"];
 // Yolculuk olmadan, sadece birinin profilinden yapılan şikâyette seçilebilenler:

@@ -183,7 +183,8 @@
     },
     "loadMore": "加载更多",
     "distanceKm": "距离 {{km}} 公里",
-    "placeNotFound": "地图上未找到“{{places}}”，未计入搜索。"
+    "placeNotFound": "地图上未找到“{{places}}”，未计入搜索。",
+    "options": "行程特点"
   },
   "myRides": {
     "title": "我的行程",
@@ -233,7 +234,7 @@
     "pastTime": "⚠ 这个时间已经过去了，请选择之后的时间。",
     "seats": "空座位",
     "notes": "备注",
-    "notesPlaceholder": "例如：后备箱有空间，我在校门口等",
+    "notesPlaceholder": "例如：我在校门口等",
     "preview": "路线预览",
     "bookingWarning": "⚠ 你需要在 {{minutes}} 分钟内回复座位申请。",
     "submit": "发布行程",
@@ -634,5 +635,23 @@
     "ctaTitle": "一路顺风！",
     "ctaText": "已有账号请登录，没有的话一分钟即可加入。",
     "footer": "由 Işık 大学学生打造，为学生服务。"
+  },
+  "rideOptions": {
+    "title": "本次行程",
+    "hint": "勾选乘客需要了解的事项。已根据你的个人偏好预先选择。",
+    "groups": {
+      "luggage": "行李（单选）",
+      "rules": "车内规则",
+      "vibe": "行程氛围"
+    },
+    "no_luggage": "没有行李空间",
+    "small_bag_only": "仅限小包",
+    "large_items": "可放大件（行李箱等）",
+    "no_smoking": "禁止吸烟",
+    "pets_ok": "可带宠物",
+    "food_ok": "可以吃喝",
+    "music": "播放音乐",
+    "chatty": "愿意聊天",
+    "quiet": "安静出行"
   }
 }

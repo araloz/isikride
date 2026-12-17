@@ -2,6 +2,8 @@
 // Adresteki (query string) her değer YAZI olarak gelir: "41.17", "2" gibi; burada sayıya çeviriyoruz.
 // Dönüş: { error } ya da { filters }
 
+import { RIDE_OPTIONS } from "./constants.js";
+
 const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;     // 2026-12-05
 const TIME_FORMAT = /^([01]\d|2[0-3]):[0-5]\d$/; // 00:00 – 23:59
 const SORT_OPTIONS = ["departure", "rating", "seats"];
@@ -77,6 +79,15 @@ export function parseSearchQuery(query) {
       return { error: "minRating 1 ile 5 arasında olmalı." };
     }
     filters.minRating = rating;
+  }
+
+  // options=large_items,no_smoking (virgülle ayrılmış)
+  if (query.options !== undefined && query.options !== "") {
+    const options = [...new Set(String(query.options).split(",").map((o) => o.trim()).filter(Boolean))];
+    if (options.some((o) => !RIDE_OPTIONS.includes(o))) {
+      return { error: `options şunlardan oluşmalı: ${RIDE_OPTIONS.join(", ")}` };
+    }
+    if (options.length > 0) filters.options = options;
   }
 
   if (!SORT_OPTIONS.includes(filters.sort)) {

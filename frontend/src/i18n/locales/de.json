@@ -184,7 +184,8 @@
     },
     "loadMore": "Mehr anzeigen",
     "distanceKm": "{{km}} km entfernt",
-    "placeNotFound": "„{{places}}“ wurde auf der Karte nicht gefunden und nicht berücksichtigt."
+    "placeNotFound": "„{{places}}“ wurde auf der Karte nicht gefunden und nicht berücksichtigt.",
+    "options": "Fahrtmerkmale"
   },
   "myRides": {
     "title": "Meine Fahrten",
@@ -235,7 +236,7 @@
     "pastTime": "⚠ Diese Zeit liegt in der Vergangenheit. Bitte wähle eine spätere.",
     "seats": "Freie Plätze",
     "notes": "Notiz",
-    "notesPlaceholder": "z. B. Platz im Kofferraum, ich warte am Campustor",
+    "notesPlaceholder": "z. B. Ich warte am Campustor",
     "preview": "Routenvorschau",
     "bookingWarning": "⚠ Du musst Platzanfragen innerhalb von {{minutes}} Minuten beantworten.",
     "submit": "Fahrt veröffentlichen",
@@ -636,5 +637,23 @@
     "ctaTitle": "Gute Fahrt!",
     "ctaText": "Melde dich an oder tritt in einer Minute bei.",
     "footer": "Von Studierenden der Işık-Universität, für Studierende."
+  },
+  "rideOptions": {
+    "title": "Auf dieser Fahrt",
+    "hint": "Markiere, was Mitfahrende wissen sollten. Vorausgewählt nach deinen Profil-Vorlieben.",
+    "groups": {
+      "luggage": "Gepäck (eins wählen)",
+      "rules": "Regeln im Auto",
+      "vibe": "Stimmung"
+    },
+    "no_luggage": "Kein Platz für Gepäck",
+    "small_bag_only": "Nur kleine Tasche",
+    "large_items": "Große Gegenstände passen (Koffer usw.)",
+    "no_smoking": "Nichtraucher",
+    "pets_ok": "Haustiere erlaubt",
+    "food_ok": "Essen & Trinken ok",
+    "music": "Musik an",
+    "chatty": "Gesprächige Fahrt",
+    "quiet": "Ruhige Fahrt"
   }
 }

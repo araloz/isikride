@@ -13,6 +13,8 @@ import ErrorBox from "../components/ErrorBox.jsx";
 import PlacePicker from "../components/PlacePicker.jsx";
 import RouteMap from "../components/RouteMap.jsx";
 import SeatStepper from "../components/SeatStepper.jsx";
+import RideOptionPicker from "../components/RideOptionPicker.jsx";
+import { rideOptionsFromProfile } from "../utils/rideOptions.js";
 import { LOOKING_UP_PLACE_NAME } from "../utils/geocode.js";
 import {
   BOOKING_TIMEOUT_MINUTES,
@@ -57,6 +59,8 @@ export default function PostRidePage() {
   const [time, setTime] = useState("");
   const [seats, setSeats] = useState(DEFAULT_SEATS);
   const [notes, setNotes] = useState("");
+  // Yolculuk seçenekleri (bagaj, sigara, müzik...): profildeki tercihlerle önceden işaretli gelir.
+  const [rideOptions, setRideOptions] = useState(() => rideOptionsFromProfile(user.preferences));
   // Araç bilgileri profilden gelir; burada değiştirilirse ilanla birlikte profile de kaydedilir
   // (ilan detayında sürücünün aracı profilden gösterilir).
   const [carModel, setCarModel] = useState(user.carModel || "");
@@ -144,7 +148,8 @@ export default function PostRidePage() {
       destinationLng: end.lng,
       departureTime: departure.toISOString(), // UTC, ör. "2026-11-24T14:00:00.000Z"
       totalSeats: seats,
-      stops: stops.map((s) => toApiPlace(s.place))
+      stops: stops.map((s) => toApiPlace(s.place)),
+      options: rideOptions
     };
     if (notes.trim() !== "") body.notes = notes.trim();
 
@@ -288,6 +293,12 @@ export default function PostRidePage() {
             />
           </div>
           <p className="field-hint">{t("post.carHint")}</p>
+        </div>
+
+        <div className="field">
+          <span className="field-label">{t("rideOptions.title")}</span>
+          <p className="field-hint">{t("rideOptions.hint")}</p>
+          <RideOptionPicker selected={rideOptions} onChange={setRideOptions} />
         </div>
 
         <div className="field">

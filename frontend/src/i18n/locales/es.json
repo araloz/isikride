@@ -184,7 +184,8 @@
     },
     "loadMore": "Ver más",
     "distanceKm": "a {{km}} km",
-    "placeNotFound": "No se encontró «{{places}}» en el mapa; no se tuvo en cuenta."
+    "placeNotFound": "No se encontró «{{places}}» en el mapa; no se tuvo en cuenta.",
+    "options": "Características del viaje"
   },
   "myRides": {
     "title": "Mis viajes",
@@ -235,7 +236,7 @@
     "pastTime": "⚠ Esa hora ya pasó. Elige una hora posterior.",
     "seats": "Plazas libres",
     "notes": "Nota",
-    "notesPlaceholder": "p. ej. Hay sitio en el maletero, espero en la puerta del campus",
+    "notesPlaceholder": "p. ej. Espero en la puerta del campus",
     "preview": "Vista previa de la ruta",
     "bookingWarning": "⚠ Debes responder a las solicitudes de plaza en {{minutes}} minutos.",
     "submit": "Publicar viaje",
@@ -636,5 +637,23 @@
     "ctaTitle": "¡Buen viaje!",
     "ctaText": "Inicia sesión si ya tienes cuenta, o únete en un minuto.",
     "footer": "Hecho por estudiantes de la Universidad Işık, para estudiantes."
+  },
+  "rideOptions": {
+    "title": "En este viaje",
+    "hint": "Marca lo que los pasajeros deben saber. Preseleccionado según las preferencias de tu perfil.",
+    "groups": {
+      "luggage": "Equipaje (elige uno)",
+      "rules": "Normas del coche",
+      "vibe": "Ambiente"
+    },
+    "no_luggage": "No hay sitio para equipaje",
+    "small_bag_only": "Solo bolso pequeño",
+    "large_items": "Caben objetos grandes (maleta, etc.)",
+    "no_smoking": "No se fuma",
+    "pets_ok": "Se admiten mascotas",
+    "food_ok": "Se puede comer y beber",
+    "music": "Música",
+    "chatty": "Viaje con charla",
+    "quiet": "Viaje tranquilo"
   }
 }
