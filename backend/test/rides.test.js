@@ -252,7 +252,7 @@ describe("Başlatılmayan ilan (kalkıştan 10 dk sonra)", () => {
   const moveDeparture = (rideId, minutesAgo) =>
     pool.query("UPDATE rides SET departure_time = now() - make_interval(mins => $2) WHERE id = $1", [rideId, minutesAgo]);
 
-  it("otomatik iptal edilir, istekler düşer, sürücüye 0 yıldız ceza yazılır", async () => {
+  it("onaylı yolcusu varsa: otomatik iptal edilir, istekler düşer, sürücüye 0 yıldız ceza yazılır", async () => {
     const { driver, passenger, ride, booking } = await confirmedTrip();
     const waiting = await createUser();
     const pending = await requestSeat(waiting, ride);
@@ -297,6 +297,9 @@ describe("Başlatılmayan ilan (kalkıştan 10 dk sonra)", () => {
     assert.equal((await api(passenger).post("/api/reviews").send({ rideId: ride.id, targetId: driver.id, rating: 5 })).status, 201);
 
     const missed = await createRide(driver, {}, 5);
+    const other = await createUser();
+    const otherBooking = await requestSeat(other, missed);
+    await api(driver).post(`/api/bookings/${otherBooking.id}/approve`);
     await moveDeparture(missed.id, 11);
     await sweepUnstartedRides();
 
@@ -318,6 +321,27 @@ describe("Başlatılmayan ilan (kalkıştan 10 dk sonra)", () => {
     assert.equal((await getRide(started.id)).status, "in_progress");
     const penalties = await pool.query("SELECT 1 FROM reviews WHERE target_id IN ($1, $2) AND is_penalty", [driver.id, d2.id]);
     assert.equal(penalties.rowCount, 0);
+  });
+
+  it("onaylı yolcusu yoksa (boş ya da sadece bekleyen istek): iptal edilir ama ceza verilmez", async () => {
+    const driver = await createUser();
+    const empty = await createRide(driver, {}, 5);
+    const onlyPending = await createRide(driver, {}, 5);
+    const waiting = await createUser();
+    const pending = await requestSeat(waiting, onlyPending);
+    await moveDeparture(empty.id, 11);
+    await moveDeparture(onlyPending.id, 11);
+
+    await sweepUnstartedRides();
+
+    assert.equal((await getRide(empty.id)).status, "cancelled");
+    assert.equal((await getRide(onlyPending.id)).status, "cancelled");
+    const booking = await pool.query("SELECT status FROM bookings WHERE id = $1", [pending.id]);
+    assert.equal(booking.rows[0].status, "ride_cancelled");
+    const penalties = await pool.query("SELECT 1 FROM reviews WHERE target_id = $1 AND is_penalty", [driver.id]);
+    assert.equal(penalties.rowCount, 0, "yolcusuz ilan için ceza olmamalı");
+    const user = await pool.query("SELECT avg_rating FROM users WHERE id = $1", [driver.id]);
+    assert.equal(user.rows[0].avg_rating, null, "puanı değişmemeli");
   });
 
   it("puanlamada 0 yıldız verilemez (0 sadece sistem cezası)", async () => {

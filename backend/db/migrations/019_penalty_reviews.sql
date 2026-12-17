@@ -1,5 +1,5 @@
 -- Sistem cezası: sürücü yolculuğu kalkıştan sonraki 10 dakika içinde başlatmazsa ilan
--- otomatik iptal edilir ve sürücüye 0 yıldızlık bir "ceza" değerlendirmesi yazılır
+-- otomatik iptal edilir; onaylı yolcusu varsa sürücüye 0 yıldızlık bir "ceza" değerlendirmesi yazılır
 -- (workers/timeoutWorker.js). Ceza bir kişiden gelmediği için yazarı yoktur (author_id NULL).
 ALTER TABLE reviews ADD COLUMN is_penalty BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE reviews ALTER COLUMN author_id DROP NOT NULL;

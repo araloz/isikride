@@ -53,8 +53,9 @@ export async function sweepExpiredBookings() {
 }
 
 // Kalkıştan RIDE_START_WINDOW_MINUTES (10) dakika geçtiği hâlde başlatılmamış ilanları
-// otomatik iptal eder (istekler "ilan iptal edildi" olur) ve sürücüye ceza olarak
-// 0 yıldızlık bir sistem değerlendirmesi yazar; sürücünün ortalama puanı güncellenir.
+// otomatik iptal eder (istekler "ilan iptal edildi" olur). İlanın ONAYLI yolcusu varsa
+// (yani birileri gerçekten bekletildiyse) sürücüye ceza olarak 0 yıldızlık bir sistem
+// değerlendirmesi yazar ve ortalama puanını günceller. Yolcusuz ilan cezasız iptal edilir.
 // (Testler de doğrudan çağırabilsin diye dışa açık.)
 let ridesRunning = false;
 export async function sweepUnstartedRides() {
@@ -81,36 +82,53 @@ export async function sweepUnstartedRides() {
     cancelledRides = unstarted.rows;
 
     for (const ride of cancelledRides) {
+      // İptalden ÖNCE: kaç onaylı yolcu bekletildi?
+      const confirmed = await client.query(
+        "SELECT count(*)::int AS n FROM bookings WHERE ride_id = $1 AND status = 'confirmed'",
+        [ride.id],
+      );
+      const confirmedPassengers = confirmed.rows[0].n;
+
       const bookings = await client.query(
         `UPDATE bookings SET status = 'ride_cancelled', responded_at = now()
          WHERE ride_id = $1 AND status IN ('pending', 'confirmed')`,
         [ride.id],
       );
 
-      // Ceza: yazarı olmayan (sistem) 0 yıldızlık değerlendirme. Aynı ilan için ikinci kez yazılmaz.
-      await client.query(
-        `INSERT INTO reviews (ride_id, author_id, target_id, rating_score, is_penalty)
-         VALUES ($1, NULL, $2, 0, true)
-         ON CONFLICT DO NOTHING`,
-        [ride.id, ride.driver_id],
-      );
-      await client.query(
-        `UPDATE users
-         SET avg_rating = (SELECT ROUND(AVG(rating_score), 2) FROM reviews WHERE target_id = $1)
-         WHERE id = $1`,
-        [ride.driver_id],
-      );
+      // Ceza (sadece onaylı yolcu varsa): yazarı olmayan (sistem) 0 yıldızlık değerlendirme.
+      // Aynı ilan için ikinci kez yazılmaz.
+      const penalized = confirmedPassengers > 0;
+      if (penalized) {
+        await client.query(
+          `INSERT INTO reviews (ride_id, author_id, target_id, rating_score, is_penalty)
+           VALUES ($1, NULL, $2, 0, true)
+           ON CONFLICT DO NOTHING`,
+          [ride.id, ride.driver_id],
+        );
+        await client.query(
+          `UPDATE users
+           SET avg_rating = (SELECT ROUND(AVG(rating_score), 2) FROM reviews WHERE target_id = $1)
+           WHERE id = $1`,
+          [ride.driver_id],
+        );
+      }
 
       await logAction(client, {
         action: "ride.auto_cancelled",
-        details: { rideId: ride.id, driverId: ride.driver_id, affectedBookings: bookings.rowCount, penalty: 0 },
+        details: {
+          rideId: ride.id,
+          driverId: ride.driver_id,
+          affectedBookings: bookings.rowCount,
+          confirmedPassengers,
+          penalty: penalized ? 0 : null,
+        },
       });
     }
 
     await client.query("COMMIT");
     status.lastAutoCancelledRides = cancelledRides.length;
     if (cancelledRides.length > 0) {
-      console.log(`🚫 ${cancelledRides.length} ilan başlatılmadığı için otomatik iptal edildi (sürücüye 0 yıldız).`);
+      console.log(`🚫 ${cancelledRides.length} ilan başlatılmadığı için otomatik iptal edildi.`);
     }
   } catch (err) {
     await client.query("ROLLBACK");
