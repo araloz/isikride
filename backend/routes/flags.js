@@ -10,7 +10,8 @@ router.use(requireAuth);
 
 // POST /api/flags → güvenlik sorunu bildir (Mockup S11 "Report a safety issue")
 // body: { rideId?, reportedUserId?, reason, description? }  — rideId ve reportedUserId'den en az biri
-//  - rideId ile (yolculuk sayfasından): o yolculuğa katılan biri, yolculuktaki birini her sebeple bildirebilir.
+//  - rideId ile (yolculuk sayfasından): sadece TAMAMLANMIŞ bir yolculuktan sonra; o yolculuğun sürücüsü
+//    ya da onaylı yolcusu, yolculuktaki birini her sebeple bildirebilir. Yolculuktan önce bildirim yapılamaz.
 //  - rideId olmadan (profil sayfasından): sadece profille ilgili sebepler (uygunsuz / sahte profil).
 router.post("/", async (req, res) => {
   const { rideId, reportedUserId, reason, description } = req.body;
@@ -46,11 +47,13 @@ router.post("/", async (req, res) => {
   }
 
   if (rideId) {
-    // Sadece o yolculuğun sürücüsü ya da o yolculuğa istek göndermiş biri bildirebilir.
+    // Sadece o yolculuğun sürücüsü ya da onaylı yolcusu (yani gerçekten birlikte yolculuk yapanlar) bildirebilir.
     const rideResult = await pool.query(
-      `SELECT r.driver_id,
-              EXISTS (SELECT 1 FROM bookings b WHERE b.ride_id = r.id AND b.passenger_id = $2) AS has_booking,
-              EXISTS (SELECT 1 FROM bookings b WHERE b.ride_id = r.id AND b.passenger_id = $3) AS target_has_booking
+      `SELECT r.driver_id, r.status,
+              EXISTS (SELECT 1 FROM bookings b
+                      WHERE b.ride_id = r.id AND b.passenger_id = $2 AND b.status = 'confirmed') AS has_booking,
+              EXISTS (SELECT 1 FROM bookings b
+                      WHERE b.ride_id = r.id AND b.passenger_id = $3 AND b.status = 'confirmed') AS target_has_booking
        FROM rides r
        WHERE r.id = $1`,
       [rideId, reporterId, reportedUserId || null],
@@ -62,7 +65,14 @@ router.post("/", async (req, res) => {
     if (ride.driver_id !== reporterId && !ride.has_booking) {
       return res.status(403).json({ error: "Sadece katıldığın yolculukları bildirebilirsin.", code: "NOT_PARTICIPANT" });
     }
-    // Yolculuk üzerinden sadece o yolculuktaki biri (sürücü ya da istek göndermiş yolcu) bildirilebilir.
+    // Yolculuk sorunu ancak yolculuk bittikten sonra bildirilebilir (önceden "olmamış" bir şey bildirilmesin).
+    if (ride.status !== "done") {
+      return res.status(409).json({
+        error: "Yolculukla ilgili sorunları yolculuk tamamlandıktan sonra bildirebilirsin.",
+        code: "RIDE_NOT_FINISHED",
+      });
+    }
+    // Yolculuk üzerinden sadece o yolculuktaki biri (sürücü ya da onaylı yolcu) bildirilebilir.
     if (reportedUserId && reportedUserId !== ride.driver_id && !ride.target_has_booking) {
       return res.status(400).json({ error: "Bildirdiğin kişi bu yolculukta değil.", code: "NOT_IN_RIDE" });
     }

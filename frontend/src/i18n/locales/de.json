@@ -68,7 +68,8 @@
       "TOO_MANY_ATTEMPTS": "Zu viele Fehlversuche. Fordere einen neuen Code an.",
       "SIGNUP_NOT_FOUND": "Keine offene Registrierung gefunden. Gib deine Daten erneut ein.",
       "REASON_NEEDS_RIDE": "Über ein Profil kannst du nur ein unangemessenes oder gefälschtes Profil melden. Fahrtprobleme meldest du auf der Seite der Fahrt.",
-      "NOT_IN_RIDE": "Die gemeldete Person ist nicht Teil dieser Fahrt."
+      "NOT_IN_RIDE": "Die gemeldete Person ist nicht Teil dieser Fahrt.",
+      "RIDE_NOT_FINISHED": "Probleme mit einer Fahrt kannst du melden, nachdem sie abgeschlossen ist."
     }
   },
   "nav": {

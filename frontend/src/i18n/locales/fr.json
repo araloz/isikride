@@ -68,7 +68,8 @@
       "TOO_MANY_ATTEMPTS": "Trop d'essais. Demande un nouveau code.",
       "SIGNUP_NOT_FOUND": "Aucune inscription en attente. Saisis à nouveau tes informations.",
       "REASON_NEEDS_RIDE": "Depuis un profil, tu peux seulement signaler un profil inapproprié ou faux. Signale les problèmes de trajet sur la page du trajet.",
-      "NOT_IN_RIDE": "La personne signalée ne fait pas partie de ce trajet."
+      "NOT_IN_RIDE": "La personne signalée ne fait pas partie de ce trajet.",
+      "RIDE_NOT_FINISHED": "Tu peux signaler un problème de trajet une fois le trajet terminé."
     }
   },
   "nav": {

@@ -68,7 +68,8 @@
       "TOO_MANY_ATTEMPTS": "错误次数过多，请重新获取验证码。",
       "SIGNUP_NOT_FOUND": "未找到待完成的注册，请重新填写信息。",
       "REASON_NEEDS_RIDE": "在个人资料页只能举报不当或虚假资料。行程问题请在行程页面举报。",
-      "NOT_IN_RIDE": "你举报的人不在此行程中。"
+      "NOT_IN_RIDE": "你举报的人不在此行程中。",
+      "RIDE_NOT_FINISHED": "行程完成后才能举报行程问题。"
     }
   },
   "nav": {

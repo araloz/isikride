@@ -68,7 +68,8 @@
       "TOO_MANY_ATTEMPTS": "Demasiados intentos. Pide un código nuevo.",
       "SIGNUP_NOT_FOUND": "No hay un registro pendiente. Vuelve a introducir tus datos.",
       "REASON_NEEDS_RIDE": "Desde un perfil solo puedes denunciar un perfil inapropiado o falso. Denuncia los problemas del viaje desde su página.",
-      "NOT_IN_RIDE": "La persona denunciada no está en este viaje."
+      "NOT_IN_RIDE": "La persona denunciada no está en este viaje.",
+      "RIDE_NOT_FINISHED": "Puedes denunciar problemas del viaje cuando el viaje haya terminado."
     }
   },
   "nav": {

@@ -153,7 +153,8 @@ export default function RideDetailPage() {
   const status = getRideStatusInfo(ride);
   const car = [ride.driverCarColor, ride.driverCarModel].filter(Boolean).join(" ");
   const pendingCount = bookings.filter((b) => b.status === "pending").length;
-  const canReport = !isMine && Boolean(myBooking);
+  // "Sorun bildir" sadece yolculuk tamamlandıktan sonra ve sadece birlikte yolculuk yapan yolcuya görünür.
+  const canReport = !isMine && isDone && isConfirmedPassenger;
 
   return (
     <div className="page page--with-nav">

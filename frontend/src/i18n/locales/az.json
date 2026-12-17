@@ -68,7 +68,8 @@
       "TOO_MANY_ATTEMPTS": "Çox səhv cəhd. Yeni kod istə.",
       "SIGNUP_NOT_FOUND": "Gözləyən qeydiyyat tapılmadı. Məlumatlarını yenidən daxil et.",
       "REASON_NEEDS_RIDE": "Profildən yalnız uyğunsuz və ya saxta profil bildirilə bilər. Səfər problemlərini səfərin səhifəsindən bildir.",
-      "NOT_IN_RIDE": "Bildirdiyin şəxs bu səfərdə deyil."
+      "NOT_IN_RIDE": "Bildirdiyin şəxs bu səfərdə deyil.",
+      "RIDE_NOT_FINISHED": "Səfər problemlərini səfər tamamlandıqdan sonra bildirə bilərsən."
     }
   },
   "nav": {

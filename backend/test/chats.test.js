@@ -1,7 +1,7 @@
 // Sürücü-yolcu sohbeti: kim okuyabilir, kim yazabilir, "benim" mesajlarım doğru mu.
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { api, confirmedTrip, createRide, createUser, pool, requestSeat } from "./helpers.js";
+import { api, confirmedTrip, finishedTrip, createRide, createUser, pool, requestSeat } from "./helpers.js";
 
 const send = (user, bookingId, body) => api(user).post(`/api/chats/${bookingId}/messages`).send({ body });
 const read = (user, bookingId) => api(user).get(`/api/chats/${bookingId}/messages`);
@@ -39,7 +39,7 @@ describe("Sohbet", () => {
   });
 
   it("yönetici sadece şikâyet konusu sohbeti okuyabilir, yazamaz", async () => {
-    const { driver, passenger, ride, booking } = await confirmedTrip();
+    const { driver, passenger, ride, booking } = await finishedTrip();
     const admin = await createUser({ role: "admin" });
     assert.equal((await read(admin, booking.id)).status, 403, "şikâyet yokken okuyamamalı");
 

@@ -68,7 +68,8 @@
       "TOO_MANY_ATTEMPTS": "Çok fazla yanlış deneme. Yeni kod iste.",
       "SIGNUP_NOT_FOUND": "Bekleyen bir kayıt bulunamadı. Bilgilerini yeniden gir.",
       "REASON_NEEDS_RIDE": "Profilden sadece uygunsuz ya da sahte profil bildirilebilir. Yolculukla ilgili sorunları yolculuğun sayfasından bildir.",
-      "NOT_IN_RIDE": "Bildirdiğin kişi bu yolculukta değil."
+      "NOT_IN_RIDE": "Bildirdiğin kişi bu yolculukta değil.",
+      "RIDE_NOT_FINISHED": "Yolculuk tamamlandıktan sonra bildirebilirsin."
     }
   },
   "nav": {

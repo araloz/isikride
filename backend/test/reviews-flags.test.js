@@ -98,8 +98,21 @@ describe("Değerlendirme", () => {
 });
 
 describe("Güvenlik bildirimi", () => {
-  it("yolculuğa katılan biri sürücüyü bildirebilir; bildirim yönetici panelinde görünür", async () => {
+  it("yolculuk bitmeden (başlamadan ya da yoldayken) yolculuk bildirilemez", async () => {
     const { driver, passenger, ride } = await confirmedTrip();
+    const body = { rideId: ride.id, reportedUserId: driver.id, reason: "unsafe_driving" };
+    const before = await api(passenger).post("/api/flags").send(body);
+    assert.equal(before.status, 409);
+    assert.equal(before.body.code, "RIDE_NOT_FINISHED");
+
+    await api(driver).post(`/api/rides/${ride.id}/start`);
+    const during = await api(passenger).post("/api/flags").send(body);
+    assert.equal(during.status, 409);
+    assert.equal(during.body.code, "RIDE_NOT_FINISHED");
+  });
+
+  it("tamamlanan yolculuğun yolcusu sürücüyü bildirebilir; bildirim yönetici panelinde görünür", async () => {
+    const { driver, passenger, ride } = await finishedTrip();
     const admin = await createUser({ role: "admin" });
 
     const res = await api(passenger).post("/api/flags")
@@ -112,7 +125,7 @@ describe("Güvenlik bildirimi", () => {
   });
 
   it("katılmadığı yolculuğu bildiremez", async () => {
-    const { ride } = await confirmedTrip();
+    const { ride } = await finishedTrip();
     const outsider = await createUser();
     const res = await api(outsider).post("/api/flags").send({ rideId: ride.id, reason: "other" });
     assert.equal(res.status, 403);
@@ -153,7 +166,7 @@ describe("Güvenlik bildirimi", () => {
   });
 
   it("yolculuk üzerinden sadece o yolculuktaki biri bildirilebilir", async () => {
-    const { passenger, ride } = await confirmedTrip();
+    const { passenger, ride } = await finishedTrip();
     const stranger = await createUser();
     const res = await api(passenger).post("/api/flags").send({ rideId: ride.id, reportedUserId: stranger.id, reason: "harassment" });
     assert.equal(res.status, 400);
