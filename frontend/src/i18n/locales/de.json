@@ -139,7 +139,9 @@
     "resend": "Code erneut senden",
     "resendIn": "Code erneut senden ({{seconds}} s)",
     "changeInfo": "Angaben bearbeiten",
-    "attemptsLeft": "Noch {{count}} Versuche."
+    "attemptsLeft": "Noch {{count}} Versuche.",
+    "staff": "Lehrpersonal",
+    "staffHint": "Für @isikun.edu.tr-Konten ist keine Matrikelnummer nötig."
   },
   "home": {
     "searchPlaceholder": "Wohin?",
@@ -337,7 +339,8 @@
       "luggage": "Ich habe Gepäck dabei"
     },
     "noPreferences": "Du hast noch keine Präferenzen gewählt.",
-    "driverPrefsHint": "Beim Erstellen einer Fahrt werden die Fahrtoptionen danach vorausgewählt."
+    "driverPrefsHint": "Beim Erstellen einer Fahrt werden die Fahrtoptionen danach vorausgewählt.",
+    "verifiedStaff": "✓ Verifiziertes Lehrpersonal"
   },
   "date": {
     "today": "Heute",

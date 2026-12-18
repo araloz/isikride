@@ -32,6 +32,7 @@ export function normalizeUser(raw) {
 export async function register({ fullName, studentNumber, email, password }) {
   return apiFetch("/auth/register", {
     method: "POST",
+    // Eğitim görevlisinde (@isikun.edu.tr) studentNumber undefined → gönderilmez.
     body: { fullName, studentNumber, email, password }
   });
 }

@@ -139,7 +139,9 @@
     "resend": "コードを再送信",
     "resendIn": "再送信（{{seconds}}秒）",
     "changeInfo": "入力内容を修正",
-    "attemptsLeft": "残り{{count}}回。"
+    "attemptsLeft": "残り{{count}}回。",
+    "staff": "教職員",
+    "staffHint": "@isikun.edu.tr のアカウントには学籍番号は不要です。"
   },
   "home": {
     "searchPlaceholder": "どこへ行く？",
@@ -335,7 +337,8 @@
       "luggage": "荷物があります"
     },
     "noPreferences": "まだ設定が選ばれていません。",
-    "driverPrefsHint": "ライドを投稿するとき、これに基づいてオプションが事前に選択されます。"
+    "driverPrefsHint": "ライドを投稿するとき、これに基づいてオプションが事前に選択されます。",
+    "verifiedStaff": "✓ 認証済み教職員"
   },
   "date": {
     "today": "今日",

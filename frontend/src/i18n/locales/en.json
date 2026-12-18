@@ -140,7 +140,9 @@
     "resendIn": "Resend code ({{seconds}} s)",
     "changeInfo": "Edit my details",
     "attemptsLeft_one": "{{count}} attempt left.",
-    "attemptsLeft_other": "{{count}} attempts left."
+    "attemptsLeft_other": "{{count}} attempts left.",
+    "staff": "Academic Staff",
+    "staffHint": "@isikun.edu.tr accounts don't need a student number."
   },
   "home": {
     "searchPlaceholder": "Where to?",
@@ -339,7 +341,8 @@
       "luggage": "I bring luggage"
     },
     "noPreferences": "You haven't picked any preferences yet.",
-    "driverPrefsHint": "Ride options are pre-selected from these when you post a ride."
+    "driverPrefsHint": "Ride options are pre-selected from these when you post a ride.",
+    "verifiedStaff": "✓ Verified academic staff"
   },
   "date": {
     "today": "Today",

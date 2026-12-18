@@ -15,7 +15,11 @@ export default function Input({ label, id, icon, hint, hintType, type, ...inputP
       <label className="field-label" htmlFor={id}>
         {label}
       </label>
-      <div className={`field-box ${hintType ? `field-box--${hintType}` : ""}`}>
+      <div
+        className={`field-box ${hintType ? `field-box--${hintType}` : ""} ${
+          inputProps.disabled ? "field-box--disabled" : ""
+        }`}
+      >
         {icon && <span className="field-icon" aria-hidden="true">{icon}</span>}
         <input id={id} className="field-input" type={inputType} {...inputProps} />
         {isPassword && (

@@ -14,6 +14,8 @@ export async function getUser(id) {
     avgRating: num(raw.avg_rating),
     createdAt: raw.created_at ?? null,
     emailVerified: Boolean(raw.email_verified),
+    // @isikun.edu.tr → eğitim görevlisi
+    isStaff: Boolean(raw.is_staff),
     bio: raw.bio ?? "",
     preferences: fromApiPreferences(raw.preferences),
     driverPreferences: fromApiPreferences(raw.driver_preferences),

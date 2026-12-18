@@ -139,7 +139,9 @@
     "resend": "إعادة إرسال الرمز",
     "resendIn": "إعادة الإرسال ({{seconds}} ث)",
     "changeInfo": "تعديل بياناتي",
-    "attemptsLeft": "المحاولات المتبقية: {{count}}."
+    "attemptsLeft": "المحاولات المتبقية: {{count}}.",
+    "staff": "عضو هيئة التدريس",
+    "staffHint": "حسابات @isikun.edu.tr لا تحتاج إلى رقم طالب."
   },
   "home": {
     "searchPlaceholder": "إلى أين؟",
@@ -335,7 +337,8 @@
       "luggage": "أحمل أمتعة"
     },
     "noPreferences": "لم تختر أي تفضيلات بعد.",
-    "driverPrefsHint": "عند نشر رحلة تُحدَّد خياراتها مسبقًا وفقًا لهذه التفضيلات."
+    "driverPrefsHint": "عند نشر رحلة تُحدَّد خياراتها مسبقًا وفقًا لهذه التفضيلات.",
+    "verifiedStaff": "✓ عضو هيئة تدريس موثَّق"
   },
   "date": {
     "today": "اليوم",

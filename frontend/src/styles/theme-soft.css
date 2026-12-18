@@ -163,6 +163,19 @@ body {
   transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
 }
 
+.field-box--disabled {
+  opacity: 0.55;
+  background: #f1f2f7;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.field-box--disabled .field-input {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+  -webkit-text-fill-color: var(--color-text-muted);
+}
+
 .field-box:focus-within,
 .select:focus,
 .textarea:focus {

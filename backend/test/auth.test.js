@@ -35,8 +35,34 @@ describe("Kayıt", () => {
     assert.equal(user.rows[0].role, "student");
   });
 
-  it("@isikun.edu.tr adresi de kabul edilir", async () => {
-    await startRegistration(newEmail("isikun.edu.tr"));
+  it("@isikun.edu.tr (eğitim görevlisi) öğrenci numarasız kayıt olur; gönderilen numara kaydedilmez", async () => {
+    // Numara hiç gönderilmeden
+    const email = newEmail("isikun.edu.tr");
+    const res = await api().post("/api/auth/register").send({ fullName: "Dr. Hoca", email, password: PASSWORD });
+    assert.equal(res.status, 202, JSON.stringify(res.body));
+    const code = (await lastMailTo(email)).subject.match(/\d{6}/)[0];
+    const verified = await api().post("/api/auth/register/verify").send({ email, code });
+    assert.equal(verified.status, 201);
+    const user = await pool.query("SELECT id, student_id FROM users WHERE email = $1", [email]);
+    assert.equal(user.rows[0].student_id, null);
+
+    // Herkese açık profilde "eğitim görevlisi" bilgisi var, e-posta yok.
+    const pub = await api({ token: verified.body.token }).get(`/api/users/${user.rows[0].id}`);
+    assert.equal(pub.body.user.is_staff, true);
+    assert.equal(pub.body.user.email, undefined);
+
+    // İkinci eğitim görevlisi de (iki NULL çakışmaz); numara gönderse bile boş kalır.
+    const email2 = newEmail("isikun.edu.tr");
+    const code2 = await startRegistration(email2, "HOCA123");
+    assert.equal((await api().post("/api/auth/register/verify").send({ email: email2, code: code2 })).status, 201);
+    const user2 = await pool.query("SELECT student_id FROM users WHERE email = $1", [email2]);
+    assert.equal(user2.rows[0].student_id, null);
+  });
+
+  it("@isik.edu.tr (öğrenci) için öğrenci numarası zorunlu", async () => {
+    const res = await api().post("/api/auth/register").send({ fullName: "Öğrenci", email: newEmail(), password: PASSWORD });
+    assert.equal(res.status, 400);
+    assert.equal(res.body.code, "MISSING_FIELDS");
   });
 
   it("üniversite dışı adres (gmail) reddedilir", async () => {

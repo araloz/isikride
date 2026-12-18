@@ -10,7 +10,7 @@ import Input from "../components/Input.jsx";
 import Button from "../components/Button.jsx";
 import ErrorBox from "../components/ErrorBox.jsx";
 import KvkkModal from "../components/KvkkModal.jsx";
-import { isUniversityEmail, MIN_PASSWORD_LENGTH } from "../utils/validation.js";
+import { isStaffEmail, isUniversityEmail, MIN_PASSWORD_LENGTH } from "../utils/validation.js";
 import { clearOnboarding, startOnboarding } from "../utils/onboarding.js";
 
 // S02 - Kayıt ekranı
@@ -48,12 +48,14 @@ export default function RegisterPage() {
   }
 
   const emailValid = isUniversityEmail(form.email.trim());
+  // @isikun.edu.tr → eğitim görevlisi: öğrenci numarası alanı kilitli, gönderilmez.
+  const isStaff = isStaffEmail(form.email);
   const passwordShort =
     form.password.length > 0 && form.password.length < MIN_PASSWORD_LENGTH;
   // Backend kuralları (routes/auth.js): tüm alanlar zorunlu, şifre en az 8 karakter.
   const canSubmit =
     form.fullName.trim() !== "" &&
-    form.studentNumber.trim() !== "" &&
+    (isStaff || form.studentNumber.trim() !== "") &&
     emailValid &&
     form.password.length >= MIN_PASSWORD_LENGTH &&
     kvkkAccepted;
@@ -66,7 +68,7 @@ export default function RegisterPage() {
     try {
       const result = await register({
         fullName: form.fullName.trim(),
-        studentNumber: form.studentNumber.trim(),
+        studentNumber: isStaff ? undefined : form.studentNumber.trim(),
         email: form.email.trim(),
         password: form.password
       });
@@ -184,6 +186,12 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit} noValidate>
           <ErrorBox message={error} />
 
+          {/* Önce e-posta: @isikun.edu.tr ise öğrenci numarası alanı kilitlenir. */}
+          <EmailInput
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+          />
+
           <Input
             label={t("register.fullName")}
             id="fullName"
@@ -202,14 +210,12 @@ export default function RegisterPage() {
             name="studentNumber"
             icon="#"
             placeholder="22SOFT1005"
-            value={form.studentNumber}
+            value={isStaff ? t("register.staff") : form.studentNumber}
             onChange={handleChange}
-            required
-          />
-
-          <EmailInput
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            disabled={isStaff}
+            aria-disabled={isStaff || undefined}
+            hint={isStaff ? t("register.staffHint") : ""}
+            required={!isStaff}
           />
 
           <Input

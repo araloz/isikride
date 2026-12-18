@@ -6,6 +6,11 @@ export function isUniversityEmail(email) {
   return UNIVERSITY_EMAIL_REGEX.test(email);
 }
 
+// @isikun.edu.tr → eğitim görevlisi: öğrenci numarası yok (backend: utils/validation.js isStaffEmail).
+export function isStaffEmail(email) {
+  return /@isikun\.edu\.tr$/i.test(email.trim());
+}
+
 export const MIN_PASSWORD_LENGTH = 8;
 
 // Profil alanları — backend: utils/profileValidation.js ile AYNI kurallar.

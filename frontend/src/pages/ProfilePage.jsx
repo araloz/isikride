@@ -134,11 +134,11 @@ export default function ProfilePage() {
         </div>
         <h1 className="profile-name">{user.fullName}</h1>
         <p className="profile-meta">
-          {user.studentNumber} · {user.email}
+          {user.studentNumber || t("register.staff")} · {user.email}
         </p>
         <div>
           {user.emailVerified ? (
-            <span className="badge">{t("profile.verified")}</span>
+            <span className="badge">{t(user.studentNumber ? "profile.verified" : "profile.verifiedStaff")}</span>
           ) : (
             <span className="badge badge--warning">{t("profile.notVerified")}</span>
           )}

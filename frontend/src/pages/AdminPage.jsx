@@ -417,7 +417,7 @@ function Users({ filter, setFilter }) {
                 {user.suspended_at && <span className="tag tag--error">{t("admin.users.suspended")}</span>}
                 {user.open_flags > 0 && <span className="tag tag--star">🚩 {user.open_flags}</span>}
               </div>
-              <p className="muted-text">{user.student_id} · {user.email}</p>
+              <p className="muted-text">{user.student_id || t("register.staff")} · {user.email}</p>
               {user.suspension_reason && <p className="field-hint">📝 {user.suspension_reason}</p>}
               {user.role !== "admin" &&
                 (user.suspended_at ? (

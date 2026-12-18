@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 import {pool} from "../db.js";
 import { logAction } from "../utils/audit.js";
 import {createToken} from "../utils/token.js";
-import {isUniversityEmail} from "../utils/validation.js";
+import {isStaffEmail, isUniversityEmail} from "../utils/validation.js";
 import {requireAuth} from "../middleware/requireAuth.js";
 import { buildProfileUpdates } from "../utils/profileValidation.js";
 import { config } from "../config.js";
@@ -69,7 +69,11 @@ router.post("/register", async (req, res) => {
     const {fullName, studentNumber, password} = req.body;
     const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
 
-    if (!fullName || !studentNumber || !email || !password) {
+    // Eğitim görevlisinin (@isikun.edu.tr) öğrenci numarası yok: gönderilse bile kaydedilmez.
+    const isStaff = isStaffEmail(email);
+    const studentId = isStaff ? null : (typeof studentNumber === "string" ? studentNumber.trim() : "");
+
+    if (!fullName || (!isStaff && !studentId) || !email || !password) {
         return res.status(400).json({error: "Tüm alanlar zorunludur.", code: "MISSING_FIELDS"});
     }
 
@@ -84,8 +88,8 @@ router.post("/register", async (req, res) => {
     }
 
     const existing = await pool.query(
-        "SELECT 1 FROM users WHERE email = $1 OR student_id = $2",
-        [email, studentNumber.trim()],
+        "SELECT 1 FROM users WHERE email = $1 OR ($2::text IS NOT NULL AND student_id = $2)",
+        [email, studentId],
     );
     if (existing.rowCount > 0) {
         return res.status(409).json({error: "Bu e-posta veya öğrenci numarası zaten kayıtlı.", code: "ACCOUNT_EXISTS"});
@@ -104,7 +108,7 @@ router.post("/register", async (req, res) => {
          ON CONFLICT (email) DO UPDATE
            SET full_name = EXCLUDED.full_name, student_id = EXCLUDED.student_id,
                password_hash = EXCLUDED.password_hash`,
-        [email, fullName.trim(), studentNumber.trim(), passwordHash],
+        [email, fullName.trim(), studentId, passwordHash],
     );
 
     const emailSent = await sendSignupCode(email, fullName.trim());

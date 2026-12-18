@@ -139,7 +139,9 @@
     "resend": "Renvoyer le code",
     "resendIn": "Renvoyer le code ({{seconds}} s)",
     "changeInfo": "Modifier mes informations",
-    "attemptsLeft": "Il te reste {{count}} essai(s)."
+    "attemptsLeft": "Il te reste {{count}} essai(s).",
+    "staff": "Personnel enseignant",
+    "staffHint": "Les comptes @isikun.edu.tr n'ont pas besoin de numéro étudiant."
   },
   "home": {
     "searchPlaceholder": "Où vas-tu ?",
@@ -337,7 +339,8 @@
       "luggage": "J'ai des bagages"
     },
     "noPreferences": "Tu n'as encore choisi aucune préférence.",
-    "driverPrefsHint": "Les options du trajet sont présélectionnées d'après celles-ci quand tu publies un trajet."
+    "driverPrefsHint": "Les options du trajet sont présélectionnées d'après celles-ci quand tu publies un trajet.",
+    "verifiedStaff": "✓ Personnel enseignant vérifié"
   },
   "date": {
     "today": "Aujourd'hui",

@@ -139,7 +139,9 @@
     "resend": "Reenviar código",
     "resendIn": "Reenviar código ({{seconds}} s)",
     "changeInfo": "Editar mis datos",
-    "attemptsLeft": "Te quedan {{count}} intentos."
+    "attemptsLeft": "Te quedan {{count}} intentos.",
+    "staff": "Personal docente",
+    "staffHint": "Las cuentas @isikun.edu.tr no necesitan número de estudiante."
   },
   "home": {
     "searchPlaceholder": "¿A dónde vas?",
@@ -337,7 +339,8 @@
       "luggage": "Llevo equipaje"
     },
     "noPreferences": "Aún no has elegido preferencias.",
-    "driverPrefsHint": "Al publicar un viaje, las opciones se preseleccionan según estas."
+    "driverPrefsHint": "Al publicar un viaje, las opciones se preseleccionan según estas.",
+    "verifiedStaff": "✓ Personal docente verificado"
   },
   "date": {
     "today": "Hoy",

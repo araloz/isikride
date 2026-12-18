@@ -4,3 +4,8 @@ const UNIVERSITY_EMAIL_REGEX =
 export function isUniversityEmail(email) {
   return UNIVERSITY_EMAIL_REGEX.test(email);
 }
+
+// @isikun.edu.tr → eğitim görevlisi (öğrenci numarası yok). @isik.edu.tr → öğrenci.
+export function isStaffEmail(email) {
+  return /@isikun\.edu\.tr$/i.test(email);
+}

@@ -139,7 +139,9 @@
     "resend": "Kodu yenidən göndər",
     "resendIn": "Yenidən göndər ({{seconds}} san)",
     "changeInfo": "Məlumatlarımı düzəlt",
-    "attemptsLeft": "{{count}} cəhd haqqın qaldı."
+    "attemptsLeft": "{{count}} cəhd haqqın qaldı.",
+    "staff": "Təhsil işçisi",
+    "staffHint": "@isikun.edu.tr hesablarında tələbə nömrəsi tələb olunmur."
   },
   "home": {
     "searchPlaceholder": "Hara?",
@@ -335,7 +337,8 @@
       "luggage": "Yanımda baqaj olur"
     },
     "noPreferences": "Hələ seçim etməmisən.",
-    "driverPrefsHint": "Elan verərkən səfər seçimləri bunlara görə əvvəlcədən işarələnir."
+    "driverPrefsHint": "Elan verərkən səfər seçimləri bunlara görə əvvəlcədən işarələnir.",
+    "verifiedStaff": "✓ Təsdiqlənmiş təhsil işçisi"
   },
   "date": {
     "today": "Bu gün",

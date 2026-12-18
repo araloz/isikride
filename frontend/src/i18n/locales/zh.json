@@ -139,7 +139,9 @@
     "resend": "重新发送验证码",
     "resendIn": "重新发送（{{seconds}} 秒）",
     "changeInfo": "修改我的信息",
-    "attemptsLeft": "还剩 {{count}} 次机会。"
+    "attemptsLeft": "还剩 {{count}} 次机会。",
+    "staff": "教职人员",
+    "staffHint": "@isikun.edu.tr 账户无需学号。"
   },
   "home": {
     "searchPlaceholder": "去哪里？",
@@ -335,7 +337,8 @@
       "luggage": "我带行李"
     },
     "noPreferences": "你还没有选择偏好。",
-    "driverPrefsHint": "发布行程时，会根据这些偏好预先勾选行程选项。"
+    "driverPrefsHint": "发布行程时，会根据这些偏好预先勾选行程选项。",
+    "verifiedStaff": "✓ 已验证教职人员"
   },
   "date": {
     "today": "今天",

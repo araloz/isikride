@@ -57,7 +57,9 @@ export default function UserProfilePage() {
         <div className="avatar" aria-hidden="true">{getInitials(person.fullName)}</div>
         <h1 className="profile-name">{person.fullName}</h1>
         <p className="profile-meta">{t("publicProfile.memberSince", { date: formatDate(person.createdAt) })}</p>
-        {person.emailVerified && <span className="badge">{t("profile.verified")}</span>}
+        {person.emailVerified && (
+          <span className="badge">{t(person.isStaff ? "profile.verifiedStaff" : "profile.verified")}</span>
+        )}
       </header>
 
       <main className="card">
